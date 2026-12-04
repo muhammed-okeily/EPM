@@ -7,72 +7,98 @@
   <style>
     :root {
       --primary: #0f3d5e;
-      --secondary: #1e6b9b;
-      --bg: #f4f7fa;
+      --secondary: #1b6ca8;
+      --accent: #0ea5e9;
+      --bg: #f1f5f9;
       --card: #ffffff;
-      --text: #1b263b;
-      --muted: #5c6f82;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --success-bg: #dcfce7;
+      --success-text: #166534;
     }
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 76px; }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 84px; }
     header {
       background: var(--primary); color: #fff; padding: 14px 16px;
       display: flex; justify-content: space-between; align-items: center;
-      position: sticky; top: 0; z-index: 10;
+      position: sticky; top: 0; z-index: 20; box-shadow: 0 2px 8px rgba(15,61,94,0.18);
     }
-    header h1 { margin: 0; font-size: 18px; }
+    header h1 { margin: 0; font-size: 17px; font-weight: 700; letter-spacing: 0.2px; }
+    .header-actions { display: flex; gap: 8px; }
     .header-actions button {
-      background: rgba(255,255,255,0.16); color: #fff; border: none;
-      padding: 6px 10px; border-radius: 8px; margin-inline-start: 6px; cursor: pointer; font-weight: bold;
+      background: rgba(255,255,255,0.16); color: #fff; border: 1px solid rgba(255,255,255,0.2);
+      padding: 6px 11px; border-radius: 8px; cursor: pointer; font-weight: 700; font-size: 12px;
     }
-    .container { padding: 14px; max-width: 900px; margin: auto; }
+    .container { padding: 14px; max-width: 960px; margin: auto; }
     .banner {
       background: linear-gradient(135deg, var(--primary), var(--secondary));
       color: #fff; padding: 16px; border-radius: 14px; margin-bottom: 14px;
+      box-shadow: 0 4px 12px rgba(15,61,94,0.15);
     }
     .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 16px; }
+    @media (min-width: 700px) { .grid { grid-template-columns: repeat(4, 1fr); } }
     .stat-card {
       background: var(--card); border-radius: 12px; padding: 14px;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+      border: 1px solid var(--border); box-shadow: 0 1px 4px rgba(0,0,0,0.04);
     }
     .stat-num { font-size: 22px; font-weight: 800; color: var(--primary); }
-    .stat-label { font-size: 13px; color: var(--muted); margin-top: 4px; }
+    .stat-label { font-size: 12px; color: var(--muted); margin-top: 4px; font-weight: 600; }
+    .search-box {
+      width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--card); margin-bottom: 12px; font-size: 14px;
+    }
+    .sub-pills { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 10px; }
+    .pill {
+      background: var(--card); color: var(--muted); border: 1px solid var(--border);
+      padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 700;
+      white-space: nowrap; cursor: pointer;
+    }
+    .pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
     .card {
       background: var(--card); border-radius: 12px; padding: 14px;
-      margin-bottom: 10px; box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+      margin-bottom: 10px; border: 1px solid var(--border); box-shadow: 0 1px 4px rgba(0,0,0,0.04);
     }
-    .card-title { font-weight: 700; font-size: 15px; margin-bottom: 4px; }
-    .card-sub { font-size: 13px; color: var(--muted); }
+    .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .card-title { font-weight: 700; font-size: 15px; color: var(--text); }
+    .card-code { font-size: 11px; font-weight: 700; color: var(--secondary); background: #eff6ff; padding: 2px 8px; border-radius: 6px; }
+    .card-sub { font-size: 13px; color: var(--muted); margin-top: 4px; line-height: 1.45; }
     .badge {
-      display: inline-block; margin-top: 8px; background: #e6f4ea; color: #137333;
-      padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 700;
+      display: inline-block; margin-top: 8px; background: var(--success-bg); color: var(--success-text);
+      padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 700;
     }
     .fab {
-      position: fixed; bottom: 72px; inset-inline-end: 16px;
+      position: fixed; bottom: 74px; inset-inline-end: 16px;
       background: var(--primary); color: #fff; border: none;
-      padding: 12px 18px; border-radius: 999px; font-weight: bold;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.2); cursor: pointer;
+      padding: 12px 18px; border-radius: 999px; font-weight: 700; font-size: 13px;
+      box-shadow: 0 6px 16px rgba(15,61,94,0.28); cursor: pointer; z-index: 15;
     }
     nav {
-      position: fixed; bottom: 0; left: 0; right: 0; background: #fff;
-      border-top: 1px solid #e2e8f0; display: flex; justify-content: space-around; padding: 8px 0;
+      position: fixed; bottom: 0; left: 0; right: 0; background: var(--card);
+      border-top: 1px solid var(--border); display: flex; justify-content: space-around;
+      padding: 8px 4px; z-index: 20;
     }
     nav button {
-      background: none; border: none; color: var(--muted); font-size: 12px;
-      display: flex; flex-direction: column; align-items: center; cursor: pointer; font-weight: 600;
+      background: none; border: none; color: var(--muted); font-size: 11px;
+      display: flex; flex-direction: column; align-items: center; cursor: pointer;
+      font-weight: 700; padding: 4px 6px; border-radius: 8px;
     }
-    nav button.active { color: var(--primary); }
+    nav button.active { color: var(--primary); background: #eff6ff; }
     .modal-bg {
-      display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.45);
-      align-items: center; justify-content: center; padding: 16px; z-index: 30;
+      display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.5);
+      align-items: center; justify-content: center; padding: 16px; z-index: 40;
     }
-    .modal { background: #fff; width: 100%; max-width: 420px; border-radius: 14px; padding: 16px; }
-    .modal input, .modal textarea {
-      width: 100%; padding: 10px; margin: 6px 0 12px; border: 1px solid #cbd5e1; border-radius: 8px;
+    .modal {
+      background: var(--card); width: 100%; max-width: 440px; border-radius: 14px;
+      padding: 18px; box-shadow: 0 12px 30px rgba(0,0,0,0.2);
+    }
+    .modal input, .modal select, .modal textarea {
+      width: 100%; padding: 10px; margin: 6px 0 12px; border: 1px solid #cbd5e1;
+      border-radius: 8px; font-size: 14px; background: #fff;
     }
     .modal-actions { display: flex; justify-content: flex-end; gap: 8px; }
-    .btn-primary { background: var(--primary); color: #fff; border: none; padding: 8px 14px; border-radius: 8px; cursor: pointer; }
-    .btn-cancel { background: #e2e8f0; color: #1e293b; border: none; padding: 8px 14px; border-radius: 8px; cursor: pointer; }
+    .btn-primary { background: var(--primary); color: #fff; border: none; padding: 9px 15px; border-radius: 8px; cursor: pointer; font-weight: 700; }
+    .btn-cancel { background: #e2e8f0; color: #1e293b; border: none; padding: 9px 15px; border-radius: 8px; cursor: pointer; font-weight: 700; }
     .hidden { display: none; }
   </style>
 </head>
@@ -80,57 +106,83 @@
   <header>
     <h1>EPM Business Hub</h1>
     <div class="header-actions">
-      <button onclick="loadData()" id="syncBtn">مزامنة</button>
+      <button onclick="syncData()" id="syncBtn">مزامنة</button>
       <button onclick="toggleLang()" id="langBtn">EN</button>
     </div>
   </header>
 
   <div class="container">
+    <input class="search-box" id="searchInput" oninput="renderAll()" placeholder="بحث باسم الشركة، رقم RFQ، أو المواصفات..." />
+
     <!-- Dashboard -->
     <section id="tab-dashboard">
       <div class="banner">
-        <div id="bannerTitle" style="font-size:13px;opacity:0.85;">حالة الربط التلقائي مع Gmail</div>
-        <div id="bannerText" style="font-weight:700;margin-top:6px;">النظام جاهز لاستقبال طلبات الأسعار والعملاء ومزامنتها</div>
+        <div id="bannerTitle" style="font-size:12px;opacity:0.88;">EPM Sales & Industrial Services Assistant</div>
+        <div id="bannerText" style="font-weight:700;font-size:15px;margin-top:6px;">متابعة العملاء، طلبات الأسعار، عروض الأسعار، والمهام في مكان واحد</div>
       </div>
+
       <div class="grid">
         <div class="stat-card"><div class="stat-num" id="statRfqs">0</div><div class="stat-label" id="lblRfqs">طلبات الأسعار (RFQs)</div></div>
-        <div class="stat-card"><div class="stat-num" id="statDrafts">0</div><div class="stat-label" id="lblDrafts">مسودات جاهزة</div></div>
-        <div class="stat-card"><div class="stat-num" id="statCust">0</div><div class="stat-label" id="lblCust">العملاء</div></div>
+        <div class="stat-card"><div class="stat-num" id="statQuotes">0</div><div class="stat-label" id="lblQuotes">عروض الأسعار</div></div>
+        <div class="stat-card"><div class="stat-num" id="statOrders">0</div><div class="stat-label" id="lblOrders">أوامر الشراء والمشروعات</div></div>
         <div class="stat-card"><div class="stat-num" id="statTasks">0</div><div class="stat-label" id="lblTasks">مهام المتابعة</div></div>
       </div>
-      <h3 id="latestTitle" style="margin:6px 0 10px;">أحدث الفرص وطلبات الأسعار</h3>
+
+      <h3 id="latestTitle" style="margin:6px 0 10px;font-size:16px;">أحدث الفرص وطلبات الأسعار</h3>
       <div id="latestList"></div>
     </section>
 
-    <!-- RFQs -->
-    <section id="tab-rfqs" class="hidden"><div id="rfqsList"></div></section>
+    <!-- RFQs & Technical -->
+    <section id="tab-rfqs" class="hidden">
+      <div class="sub-pills">
+        <button class="pill active" onclick="setCategoryFilter('ALL', this)" id="pillAll">الكل</button>
+        <button class="pill" onclick="setCategoryFilter('RFQ', this)">RFQs</button>
+        <button class="pill" onclick="setCategoryFilter('Technical', this)" id="pillTech">فني / Technical</button>
+      </div>
+      <div id="rfqsList"></div>
+    </section>
+
+    <!-- Quotes, Orders & Projects -->
+    <section id="tab-deals" class="hidden">
+      <div id="dealsList"></div>
+    </section>
 
     <!-- Customers -->
-    <section id="tab-customers" class="hidden"><div id="customersList"></div></section>
+    <section id="tab-customers" class="hidden">
+      <div id="customersList"></div>
+    </section>
 
     <!-- Follow-ups -->
-    <section id="tab-followups" class="hidden"><div id="followupsList"></div></section>
+    <section id="tab-followups" class="hidden">
+      <div id="followupsList"></div>
+    </section>
   </div>
 
-  <button class="fab" onclick="openModal()" id="fabBtn">+ طلب جديد</button>
+  <button class="fab" onclick="openModal()" id="fabBtn">+ إضافة عنصر</button>
 
   <nav>
     <button class="active" onclick="switchTab('dashboard', this)" id="navDash">الرئيسية</button>
     <button onclick="switchTab('rfqs', this)" id="navRfqs">الطلبات</button>
+    <button onclick="switchTab('deals', this)" id="navDeals">العروض/الأوامر</button>
     <button onclick="switchTab('customers', this)" id="navCust">العملاء</button>
     <button onclick="switchTab('followups', this)" id="navTasks">المتابعة</button>
   </nav>
 
-  <!-- Add RFQ Modal -->
+  <!-- Add Modal -->
   <div class="modal-bg" id="modalBg">
     <div class="modal">
-      <h3 id="modalTitle" style="margin-top:0;">إضافة طلب سعر (RFQ)</h3>
-      <input id="inpCompany" placeholder="اسم الشركة / Company Name" />
-      <input id="inpSubject" placeholder="الموضوع / Subject" />
-      <textarea id="inpSpecs" rows="3" placeholder="المواصفات الفنية / Technical Specs"></textarea>
+      <h3 id="modalTitle" style="margin-top:0;">إضافة سجل جديد</h3>
+      <select id="inpType">
+        <option value="RFQ">طلب سعر / استفسار فني (RFQ / Technical)</option>
+        <option value="DEAL">عرض سعر / أمر شراء / مشروع (Quote / Order / Project)</option>
+        <option value="TASK">مهمة متابعة (Follow-up)</option>
+      </select>
+      <input id="inpCompany" placeholder="اسم الشركة / العنوان" />
+      <input id="inpSubject" placeholder="الموضوع / رقم العرض أو الأمر" />
+      <textarea id="inpSpecs" rows="3" placeholder="المواصفات الفنية / القيمة / ملاحظات المتابعة"></textarea>
       <div class="modal-actions">
         <button class="btn-cancel" onclick="closeModal()" id="btnCancel">إلغاء</button>
-        <button class="btn-primary" onclick="saveRfq()" id="btnSave">حفظ</button>
+        <button class="btn-primary" onclick="saveRecord()" id="btnSave">حفظ</button>
       </div>
     </div>
   </div>
@@ -138,32 +190,66 @@
   <script>
     const SUPABASE_URL = 'YOUR_SUPABASE_URL';
     const SUPABASE_KEY = 'YOUR_SUPABASE_ANON_KEY';
+    const STORAGE_KEY = 'epm_business_hub_v2';
 
     let isAr = true;
-    let rfqs = [
-      {
-        company_name: 'Petrojet Engineering',
-        rfq_number: 'RFQ-2026-884',
-        subject: 'Plate Heat Exchanger Gaskets & Plates',
-        equipment_specs: 'TRANTER GLD 145 - 310 Plates + 990 Gaskets',
-        draft_reply_created: true
-      },
-      {
-        company_name: 'El Sewedy Industrial',
-        rfq_number: 'RFQ-2026-891',
-        subject: 'Chilled Water Cooling Coils Inquiry',
-        equipment_specs: '4 Rows Copper/Aluminum Coils',
-        draft_reply_created: true
-      }
-    ];
-    let customers = [
-      { company_name: 'Petrojet Engineering', contact_name: 'Eng. Ahmed Hassan', email: 'a.hassan@petrojet.com' },
-      { company_name: 'El Sewedy Industrial', contact_name: 'Eng. Sara Mahmoud', email: 's.mahmoud@elsewedy.com' }
-    ];
-    let followUps = [
-      { title: 'متابعة عرض سعر TRANTER GLD 145', done: false },
-      { title: 'مراجعة المواصفات الفنية لملفات التبريد', done: false }
-    ];
+    let activeTab = 'dashboard';
+    let categoryFilter = 'ALL';
+
+    let state = {
+      rfqs: [
+        {
+          company_name: 'Petrojet Engineering',
+          rfq_number: 'RFQ-2026-884',
+          subject: 'Plate Heat Exchanger Gaskets & Spare Plates',
+          equipment_specs: 'TRANTER GLD 145 - 310 Active Plates, 36 Spare Plates, 990 Gaskets, 15L Glue',
+          category: 'RFQ',
+          draft_reply_created: true
+        },
+        {
+          company_name: 'El Sewedy Industrial',
+          rfq_number: 'TECH-2026-109',
+          subject: 'Chilled Water Cooling Coil Thermal Audit',
+          equipment_specs: '4 Rows Copper/Aluminum Coils - Air & Fluid Sizing Parameters',
+          category: 'Technical',
+          draft_reply_created: true
+        }
+      ],
+      deals: [
+        {
+          title: 'QT-2026-302 • Petrojet Engineering',
+          kind: 'Quotation',
+          details: 'Plate Heat Exchanger Gaskets & Spare Plates - Status: Sent'
+        },
+        {
+          title: 'PO-2026-118 • Delta Industrial Project',
+          kind: 'Order / Project',
+          details: 'Heat Exchanger MX25-BFD Supply & Gasket Verification - Status: In Progress'
+        }
+      ],
+      customers: [
+        { company_name: 'Petrojet Engineering', contact_name: 'Eng. Ahmed Hassan', email: 'a.hassan@petrojet.com' },
+        { company_name: 'El Sewedy Industrial', contact_name: 'Eng. Sara Mahmoud', email: 's.mahmoud@elsewedy.com' }
+      ],
+      followUps: [
+        { title: 'متابعة عرض سعر QT-2026-302 مع Petrojet', done: false },
+        { title: 'مراجعة مسودة الرد الإنجليزية لطلب المواصفات الفنية', done: false }
+      ]
+    };
+
+    function saveLocal() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
+    }
+
+    function loadLocal() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.rfqs)) state = parsed;
+        }
+      } catch (_) {}
+    }
 
     function toggleLang() {
       isAr = !isAr;
@@ -171,103 +257,170 @@
       document.documentElement.dir = isAr ? 'rtl' : 'ltr';
       document.getElementById('langBtn').innerText = isAr ? 'EN' : 'عربي';
       document.getElementById('syncBtn').innerText = isAr ? 'مزامنة' : 'Sync';
-      document.getElementById('bannerTitle').innerText = isAr ? 'حالة الربط التلقائي مع Gmail' : 'Gmail Automation Status';
-      document.getElementById('bannerText').innerText = isAr ? 'النظام جاهز لاستقبال طلبات الأسعار والعملاء ومزامنتها' : 'Ready to track RFQs, customers & sync data';
-      document.getElementById('lblRfqs').innerText = isAr ? 'طلبات الأسعار (RFQs)' : 'Active RFQs';
-      document.getElementById('lblDrafts').innerText = isAr ? 'مسودات جاهزة' : 'Drafts Ready';
-      document.getElementById('lblCust').innerText = isAr ? 'العملاء' : 'Customers';
+      document.getElementById('searchInput').placeholder = isAr
+        ? 'بحث باسم الشركة، رقم RFQ، أو المواصفات...'
+        : 'Search company, RFQ number, or specs...';
+      document.getElementById('lblRfqs').innerText = isAr ? 'طلبات الأسعار (RFQs)' : 'RFQs & Tech';
+      document.getElementById('lblQuotes').innerText = isAr ? 'عروض الأسعار' : 'Quotations';
+      document.getElementById('lblOrders').innerText = isAr ? 'الأوامر والمشروعات' : 'Orders & Projects';
       document.getElementById('lblTasks').innerText = isAr ? 'مهام المتابعة' : 'Follow-ups';
-      document.getElementById('latestTitle').innerText = isAr ? 'أحدث الفرص وطلبات الأسعار' : 'Latest RFQs';
-      document.getElementById('fabBtn').innerText = isAr ? '+ طلب جديد' : '+ New RFQ';
+      document.getElementById('latestTitle').innerText = isAr ? 'أحدث الفرص وطلبات الأسعار' : 'Latest Opportunities & RFQs';
+      document.getElementById('fabBtn').innerText = isAr ? '+ إضافة عنصر' : '+ Add Item';
       document.getElementById('navDash').innerText = isAr ? 'الرئيسية' : 'Dashboard';
       document.getElementById('navRfqs').innerText = isAr ? 'الطلبات' : 'RFQs';
+      document.getElementById('navDeals').innerText = isAr ? 'العروض/الأوامر' : 'Deals';
       document.getElementById('navCust').innerText = isAr ? 'العملاء' : 'Customers';
       document.getElementById('navTasks').innerText = isAr ? 'المتابعة' : 'Follow-ups';
       renderAll();
     }
 
     function switchTab(tab, btn) {
-      ['dashboard', 'rfqs', 'customers', 'followups'].forEach(t => {
+      activeTab = tab;
+      ['dashboard', 'rfqs', 'deals', 'customers', 'followups'].forEach(t => {
         document.getElementById('tab-' + t).classList.toggle('hidden', t !== tab);
       });
       document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
+      if (btn) btn.classList.add('active');
+    }
+
+    function setCategoryFilter(cat, btn) {
+      categoryFilter = cat;
+      document.querySelectorAll('.sub-pills .pill').forEach(p => p.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      renderAll();
     }
 
     function openModal() { document.getElementById('modalBg').style.display = 'flex'; }
     function closeModal() { document.getElementById('modalBg').style.display = 'none'; }
 
-    async function saveRfq() {
+    async function saveRecord() {
+      const type = document.getElementById('inpType').value;
       const company = document.getElementById('inpCompany').value.trim();
       const subject = document.getElementById('inpSubject').value.trim();
       const specs = document.getElementById('inpSpecs').value.trim();
       if (!company) return;
 
-      const item = {
-        company_name: company,
-        rfq_number: 'RFQ-' + String(Date.now()).slice(-4),
-        subject: subject || 'New Inquiry',
-        equipment_specs: specs,
-        draft_reply_created: false
-      };
-      rfqs.unshift(item);
+      if (type === 'RFQ') {
+        const item = {
+          company_name: company,
+          rfq_number: 'RFQ-' + String(Date.now()).slice(-4),
+          subject: subject || 'Inquiry',
+          equipment_specs: specs,
+          category: 'RFQ',
+          draft_reply_created: false
+        };
+        state.rfqs.unshift(item);
+        if (!state.customers.some(c => c.company_name.toLowerCase() === company.toLowerCase())) {
+          state.customers.unshift({ company_name: company, contact_name: '', email: '' });
+        }
+        if (!SUPABASE_URL.includes('YOUR_SUPABASE')) {
+          await fetch(`${SUPABASE_URL}/rest/v1/rfqs`, {
+            method: 'POST',
+            headers: { 'apikey': SUPABASE_KEY, 'Authorization': `Bearer ${SUPABASE_KEY}`, 'Content-Type': 'application/json' },
+            body: JSON.stringify(item)
+          });
+        }
+      } else if (type === 'DEAL') {
+        state.deals.unshift({
+          title: `${subject || 'Quote/Order'} • ${company}`,
+          kind: 'Quote / Order / Project',
+          details: specs
+        });
+      } else {
+        state.followUps.unshift({
+          title: `${company}${subject ? ' - ' + subject : ''}${specs ? ' (' + specs + ')' : ''}`,
+          done: false
+        });
+      }
+
       document.getElementById('inpCompany').value = '';
       document.getElementById('inpSubject').value = '';
       document.getElementById('inpSpecs').value = '';
+      saveLocal();
       closeModal();
       renderAll();
-
-      if (!SUPABASE_URL.includes('YOUR_SUPABASE')) {
-        await fetch(`${SUPABASE_URL}/rest/v1/rfqs`, {
-          method: 'POST',
-          headers: {
-            'apikey': SUPABASE_KEY,
-            'Authorization': `Bearer ${SUPABASE_KEY}`,
-            'Content-Type': 'application/json'
-          },
-          body: JSON.stringify(item)
-        });
-      }
     }
 
-    async function loadData() {
-      if (SUPABASE_URL.includes('YOUR_SUPABASE')) { renderAll(); return; }
+    async function syncData() {
+      if (SUPABASE_URL.includes('YOUR_SUPABASE')) {
+        renderAll();
+        return;
+      }
       const headers = { 'apikey': SUPABASE_KEY, 'Authorization': `Bearer ${SUPABASE_KEY}` };
       const r1 = await fetch(`${SUPABASE_URL}/rest/v1/rfqs?order=received_at.desc`, { headers });
-      if (r1.ok) rfqs = await r1.json();
+      if (r1.ok) state.rfqs = await r1.json();
       const r2 = await fetch(`${SUPABASE_URL}/rest/v1/customers?order=created_at.desc`, { headers });
-      if (r2.ok) customers = await r2.json();
+      if (r2.ok) state.customers = await r2.json();
+      saveLocal();
       renderAll();
     }
 
-    function rfqHtml(r) {
+    function matchesQuery(text, q) {
+      if (!q) return true;
+      return String(text || '').toLowerCase().includes(q.toLowerCase());
+    }
+
+    function rfqCardHtml(r) {
       return `<div class="card">
-        <div class="card-title">${r.company_name} • ${r.rfq_number || ''}</div>
+        <div class="card-top">
+          <div class="card-title">${r.company_name}</div>
+          <span class="card-code">${r.rfq_number || r.category || 'RFQ'}</span>
+        </div>
         <div class="card-sub">${r.subject || ''}</div>
-        ${r.equipment_specs ? `<div class="card-sub" style="margin-top:4px;">${r.equipment_specs}</div>` : ''}
+        ${r.equipment_specs ? `<div class="card-sub">${r.equipment_specs}</div>` : ''}
         ${r.draft_reply_created ? `<span class="badge">${isAr ? 'مسودة رد جاهزة في Gmail' : 'Draft Ready in Gmail'}</span>` : ''}
       </div>`;
     }
 
     function renderAll() {
-      document.getElementById('statRfqs').innerText = rfqs.length;
-      document.getElementById('statDrafts').innerText = rfqs.filter(x => x.draft_reply_created).length;
-      document.getElementById('statCust').innerText = customers.length;
-      document.getElementById('statTasks').innerText = followUps.filter(x => !x.done).length;
+      const q = document.getElementById('searchInput').value.trim();
 
-      document.getElementById('latestList').innerHTML = rfqs.slice(0, 4).map(rfqHtml).join('');
-      document.getElementById('rfqsList').innerHTML = rfqs.map(rfqHtml).join('');
-      document.getElementById('customersList').innerHTML = customers.map(c =>
-        `<div class="card"><div class="card-title">${c.company_name}</div><div class="card-sub">${c.contact_name || ''} • ${c.email || ''}</div></div>`
+      document.getElementById('statRfqs').innerText = state.rfqs.length;
+      document.getElementById('statQuotes').innerText = state.deals.filter(d => String(d.title).includes('QT')).length || state.deals.length;
+      document.getElementById('statOrders').innerText = state.deals.length;
+      document.getElementById('statTasks').innerText = state.followUps.filter(t => !t.done).length;
+
+      const filteredRfqs = state.rfqs.filter(r => {
+        const catOk = categoryFilter === 'ALL' || r.category === categoryFilter;
+        const qOk = matchesQuery(`${r.company_name} ${r.rfq_number} ${r.subject} ${r.equipment_specs}`, q);
+        return catOk && qOk;
+      });
+
+      document.getElementById('latestList').innerHTML = filteredRfqs.slice(0, 4).map(rfqCardHtml).join('');
+      document.getElementById('rfqsList').innerHTML = filteredRfqs.map(rfqCardHtml).join('');
+
+      const filteredDeals = state.deals.filter(d => matchesQuery(`${d.title} ${d.details}`, q));
+      document.getElementById('dealsList').innerHTML = filteredDeals.map(d =>
+        `<div class="card">
+          <div class="card-top"><div class="card-title">${d.title}</div><span class="card-code">${d.kind}</span></div>
+          <div class="card-sub">${d.details || ''}</div>
+        </div>`
       ).join('');
-      document.getElementById('followupsList').innerHTML = followUps.map((f, i) =>
-        `<div class="card"><label><input type="checkbox" ${f.done ? 'checked' : ''} onchange="followUps[${i}].done=this.checked;renderAll()"> ${f.title}</label></div>`
+
+      const filteredCust = state.customers.filter(c => matchesQuery(`${c.company_name} ${c.contact_name} ${c.email}`, q));
+      document.getElementById('customersList').innerHTML = filteredCust.map(c =>
+        `<div class="card">
+          <div class="card-title">${c.company_name}</div>
+          <div class="card-sub">${c.contact_name || ''} ${c.email ? '• ' + c.email : ''}</div>
+        </div>`
+      ).join('');
+
+      const filteredTasks = state.followUps.filter(f => matchesQuery(f.title, q));
+      document.getElementById('followupsList').innerHTML = filteredTasks.map((f, i) =>
+        `<div class="card">
+          <label style="display:flex;align-items:center;gap:10px;cursor:pointer;">
+            <input type="checkbox" ${f.done ? 'checked' : ''} onchange="state.followUps[${i}].done=this.checked;saveLocal();renderAll()">
+            <span style="${f.done ? 'text-decoration:line-through;color:var(--muted)' : 'font-weight:600'}">${f.title}</span>
+          </label>
+        </div>`
       ).join('');
     }
 
+    loadLocal();
     renderAll();
-    loadData();
+    syncData();
   </script>
 </body>
-</html>
+  </html>
+
 
