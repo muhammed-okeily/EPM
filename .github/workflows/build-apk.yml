@@ -1,5 +1,5 @@
 
-name: Build EPM Android APK
+name: Build EPM Android APK v2
 
 on:
   workflow_dispatch:
