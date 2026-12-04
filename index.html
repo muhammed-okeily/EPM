@@ -1,71 +1,273 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="manifest" href="./manifest.json">
-<meta name="theme-color" content="#12345a">
-<title>EPM Business Manager</title>
-<style>
-body{font-family:Arial;background:#f1f4f8;margin:0;color:#172b4d}
-header{background:#12345a;color:white;padding:22px;text-align:center}
-main{padding:16px;max-width:650px;margin:auto}
-.card{background:white;padding:16px;margin:12px 0;border-radius:12px}
-input,select,textarea,button{width:100%;box-sizing:border-box;padding:12px;margin:7px 0;border:1px solid #ccd4df;border-radius:7px;font-size:16px}
-button{background:#12345a;color:white;border:0;font-weight:bold}
-h3{margin-top:0}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EPM Business Hub</title>
+  <style>
+    :root {
+      --primary: #0f3d5e;
+      --secondary: #1e6b9b;
+      --bg: #f4f7fa;
+      --card: #ffffff;
+      --text: #1b263b;
+      --muted: #5c6f82;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 76px; }
+    header {
+      background: var(--primary); color: #fff; padding: 14px 16px;
+      display: flex; justify-content: space-between; align-items: center;
+      position: sticky; top: 0; z-index: 10;
+    }
+    header h1 { margin: 0; font-size: 18px; }
+    .header-actions button {
+      background: rgba(255,255,255,0.16); color: #fff; border: none;
+      padding: 6px 10px; border-radius: 8px; margin-inline-start: 6px; cursor: pointer; font-weight: bold;
+    }
+    .container { padding: 14px; max-width: 900px; margin: auto; }
+    .banner {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: #fff; padding: 16px; border-radius: 14px; margin-bottom: 14px;
+    }
+    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 16px; }
+    .stat-card {
+      background: var(--card); border-radius: 12px; padding: 14px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    }
+    .stat-num { font-size: 22px; font-weight: 800; color: var(--primary); }
+    .stat-label { font-size: 13px; color: var(--muted); margin-top: 4px; }
+    .card {
+      background: var(--card); border-radius: 12px; padding: 14px;
+      margin-bottom: 10px; box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    }
+    .card-title { font-weight: 700; font-size: 15px; margin-bottom: 4px; }
+    .card-sub { font-size: 13px; color: var(--muted); }
+    .badge {
+      display: inline-block; margin-top: 8px; background: #e6f4ea; color: #137333;
+      padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 700;
+    }
+    .fab {
+      position: fixed; bottom: 72px; inset-inline-end: 16px;
+      background: var(--primary); color: #fff; border: none;
+      padding: 12px 18px; border-radius: 999px; font-weight: bold;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2); cursor: pointer;
+    }
+    nav {
+      position: fixed; bottom: 0; left: 0; right: 0; background: #fff;
+      border-top: 1px solid #e2e8f0; display: flex; justify-content: space-around; padding: 8px 0;
+    }
+    nav button {
+      background: none; border: none; color: var(--muted); font-size: 12px;
+      display: flex; flex-direction: column; align-items: center; cursor: pointer; font-weight: 600;
+    }
+    nav button.active { color: var(--primary); }
+    .modal-bg {
+      display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.45);
+      align-items: center; justify-content: center; padding: 16px; z-index: 30;
+    }
+    .modal { background: #fff; width: 100%; max-width: 420px; border-radius: 14px; padding: 16px; }
+    .modal input, .modal textarea {
+      width: 100%; padding: 10px; margin: 6px 0 12px; border: 1px solid #cbd5e1; border-radius: 8px;
+    }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; }
+    .btn-primary { background: var(--primary); color: #fff; border: none; padding: 8px 14px; border-radius: 8px; cursor: pointer; }
+    .btn-cancel { background: #e2e8f0; color: #1e293b; border: none; padding: 8px 14px; border-radius: 8px; cursor: pointer; }
+    .hidden { display: none; }
+  </style>
 </head>
 <body>
-<header>
-<h2>EPM Business Manager</h2>
-<p>إدارة العملاء والمبيعات والمتابعات</p>
-</header>
-<main>
-<div class="card">
-<h3>إضافة سجل جديد</h3>
-<input id="customer" placeholder="اسم العميل / الشركة">
-<input id="contact" placeholder="اسم الشخص المسؤول">
-<select id="type">
-<option>Customer</option>
-<option>Sales Opportunity</option>
-<option>Quotation</option>
-<option>Technical Inquiry</option>
-<option>Follow-up</option>
-</select>
-<input id="product" placeholder="المنتج (Tranter / Freudenberg / Other)">
-<input id="value" placeholder="قيمة الفرصة بالجنيه أو اليورو">
-<input id="date" type="date">
-<textarea id="notes" placeholder="التفاصيل والملاحظات"></textarea>
-<button onclick="save()">حفظ البيانات</button>
-</div>
-<div class="card">
-<h3>سجلات العمل</h3>
-<div id="records">لا توجد سجلات حتى الآن</div>
-</div>
-</main>
-<script>
-function save(){
-let r={customer:customer.value,contact:contact.value,type:type.value,product:product.value,value:value.value,date:date.value,notes:notes.value};
-if(!r.customer){alert("اكتب اسم العميل أولاً");return}
-let a=JSON.parse(localStorage.getItem("epm_records")||"[]");
-a.unshift(r);
-localStorage.setItem("epm_records",JSON.stringify(a));
-show();
-alert("تم حفظ البيانات");
-}
-function show(){
-let a=JSON.parse(localStorage.getItem("epm_records")||"[]");
-records.innerHTML=a.length?a.map(r=>`<p><b>${r.customer}</b><br>${r.type} — ${r.product}<br>${r.contact} — ${r.value}<br>${r.date}<br>${r.notes}</p><hr>`).join(""):"لا توجد سجلات حتى الآن";
-}
-show();
-</script>
-    <script>
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./service-worker.js");
-  });
-}
-    </script>
+  <header>
+    <h1>EPM Business Hub</h1>
+    <div class="header-actions">
+      <button onclick="loadData()" id="syncBtn">مزامنة</button>
+      <button onclick="toggleLang()" id="langBtn">EN</button>
+    </div>
+  </header>
+
+  <div class="container">
+    <!-- Dashboard -->
+    <section id="tab-dashboard">
+      <div class="banner">
+        <div id="bannerTitle" style="font-size:13px;opacity:0.85;">حالة الربط التلقائي مع Gmail</div>
+        <div id="bannerText" style="font-weight:700;margin-top:6px;">النظام جاهز لاستقبال طلبات الأسعار والعملاء ومزامنتها</div>
+      </div>
+      <div class="grid">
+        <div class="stat-card"><div class="stat-num" id="statRfqs">0</div><div class="stat-label" id="lblRfqs">طلبات الأسعار (RFQs)</div></div>
+        <div class="stat-card"><div class="stat-num" id="statDrafts">0</div><div class="stat-label" id="lblDrafts">مسودات جاهزة</div></div>
+        <div class="stat-card"><div class="stat-num" id="statCust">0</div><div class="stat-label" id="lblCust">العملاء</div></div>
+        <div class="stat-card"><div class="stat-num" id="statTasks">0</div><div class="stat-label" id="lblTasks">مهام المتابعة</div></div>
+      </div>
+      <h3 id="latestTitle" style="margin:6px 0 10px;">أحدث الفرص وطلبات الأسعار</h3>
+      <div id="latestList"></div>
+    </section>
+
+    <!-- RFQs -->
+    <section id="tab-rfqs" class="hidden"><div id="rfqsList"></div></section>
+
+    <!-- Customers -->
+    <section id="tab-customers" class="hidden"><div id="customersList"></div></section>
+
+    <!-- Follow-ups -->
+    <section id="tab-followups" class="hidden"><div id="followupsList"></div></section>
+  </div>
+
+  <button class="fab" onclick="openModal()" id="fabBtn">+ طلب جديد</button>
+
+  <nav>
+    <button class="active" onclick="switchTab('dashboard', this)" id="navDash">الرئيسية</button>
+    <button onclick="switchTab('rfqs', this)" id="navRfqs">الطلبات</button>
+    <button onclick="switchTab('customers', this)" id="navCust">العملاء</button>
+    <button onclick="switchTab('followups', this)" id="navTasks">المتابعة</button>
+  </nav>
+
+  <!-- Add RFQ Modal -->
+  <div class="modal-bg" id="modalBg">
+    <div class="modal">
+      <h3 id="modalTitle" style="margin-top:0;">إضافة طلب سعر (RFQ)</h3>
+      <input id="inpCompany" placeholder="اسم الشركة / Company Name" />
+      <input id="inpSubject" placeholder="الموضوع / Subject" />
+      <textarea id="inpSpecs" rows="3" placeholder="المواصفات الفنية / Technical Specs"></textarea>
+      <div class="modal-actions">
+        <button class="btn-cancel" onclick="closeModal()" id="btnCancel">إلغاء</button>
+        <button class="btn-primary" onclick="saveRfq()" id="btnSave">حفظ</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const SUPABASE_URL = 'YOUR_SUPABASE_URL';
+    const SUPABASE_KEY = 'YOUR_SUPABASE_ANON_KEY';
+
+    let isAr = true;
+    let rfqs = [
+      {
+        company_name: 'Petrojet Engineering',
+        rfq_number: 'RFQ-2026-884',
+        subject: 'Plate Heat Exchanger Gaskets & Plates',
+        equipment_specs: 'TRANTER GLD 145 - 310 Plates + 990 Gaskets',
+        draft_reply_created: true
+      },
+      {
+        company_name: 'El Sewedy Industrial',
+        rfq_number: 'RFQ-2026-891',
+        subject: 'Chilled Water Cooling Coils Inquiry',
+        equipment_specs: '4 Rows Copper/Aluminum Coils',
+        draft_reply_created: true
+      }
+    ];
+    let customers = [
+      { company_name: 'Petrojet Engineering', contact_name: 'Eng. Ahmed Hassan', email: 'a.hassan@petrojet.com' },
+      { company_name: 'El Sewedy Industrial', contact_name: 'Eng. Sara Mahmoud', email: 's.mahmoud@elsewedy.com' }
+    ];
+    let followUps = [
+      { title: 'متابعة عرض سعر TRANTER GLD 145', done: false },
+      { title: 'مراجعة المواصفات الفنية لملفات التبريد', done: false }
+    ];
+
+    function toggleLang() {
+      isAr = !isAr;
+      document.documentElement.lang = isAr ? 'ar' : 'en';
+      document.documentElement.dir = isAr ? 'rtl' : 'ltr';
+      document.getElementById('langBtn').innerText = isAr ? 'EN' : 'عربي';
+      document.getElementById('syncBtn').innerText = isAr ? 'مزامنة' : 'Sync';
+      document.getElementById('bannerTitle').innerText = isAr ? 'حالة الربط التلقائي مع Gmail' : 'Gmail Automation Status';
+      document.getElementById('bannerText').innerText = isAr ? 'النظام جاهز لاستقبال طلبات الأسعار والعملاء ومزامنتها' : 'Ready to track RFQs, customers & sync data';
+      document.getElementById('lblRfqs').innerText = isAr ? 'طلبات الأسعار (RFQs)' : 'Active RFQs';
+      document.getElementById('lblDrafts').innerText = isAr ? 'مسودات جاهزة' : 'Drafts Ready';
+      document.getElementById('lblCust').innerText = isAr ? 'العملاء' : 'Customers';
+      document.getElementById('lblTasks').innerText = isAr ? 'مهام المتابعة' : 'Follow-ups';
+      document.getElementById('latestTitle').innerText = isAr ? 'أحدث الفرص وطلبات الأسعار' : 'Latest RFQs';
+      document.getElementById('fabBtn').innerText = isAr ? '+ طلب جديد' : '+ New RFQ';
+      document.getElementById('navDash').innerText = isAr ? 'الرئيسية' : 'Dashboard';
+      document.getElementById('navRfqs').innerText = isAr ? 'الطلبات' : 'RFQs';
+      document.getElementById('navCust').innerText = isAr ? 'العملاء' : 'Customers';
+      document.getElementById('navTasks').innerText = isAr ? 'المتابعة' : 'Follow-ups';
+      renderAll();
+    }
+
+    function switchTab(tab, btn) {
+      ['dashboard', 'rfqs', 'customers', 'followups'].forEach(t => {
+        document.getElementById('tab-' + t).classList.toggle('hidden', t !== tab);
+      });
+      document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    function openModal() { document.getElementById('modalBg').style.display = 'flex'; }
+    function closeModal() { document.getElementById('modalBg').style.display = 'none'; }
+
+    async function saveRfq() {
+      const company = document.getElementById('inpCompany').value.trim();
+      const subject = document.getElementById('inpSubject').value.trim();
+      const specs = document.getElementById('inpSpecs').value.trim();
+      if (!company) return;
+
+      const item = {
+        company_name: company,
+        rfq_number: 'RFQ-' + String(Date.now()).slice(-4),
+        subject: subject || 'New Inquiry',
+        equipment_specs: specs,
+        draft_reply_created: false
+      };
+      rfqs.unshift(item);
+      document.getElementById('inpCompany').value = '';
+      document.getElementById('inpSubject').value = '';
+      document.getElementById('inpSpecs').value = '';
+      closeModal();
+      renderAll();
+
+      if (!SUPABASE_URL.includes('YOUR_SUPABASE')) {
+        await fetch(`${SUPABASE_URL}/rest/v1/rfqs`, {
+          method: 'POST',
+          headers: {
+            'apikey': SUPABASE_KEY,
+            'Authorization': `Bearer ${SUPABASE_KEY}`,
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify(item)
+        });
+      }
+    }
+
+    async function loadData() {
+      if (SUPABASE_URL.includes('YOUR_SUPABASE')) { renderAll(); return; }
+      const headers = { 'apikey': SUPABASE_KEY, 'Authorization': `Bearer ${SUPABASE_KEY}` };
+      const r1 = await fetch(`${SUPABASE_URL}/rest/v1/rfqs?order=received_at.desc`, { headers });
+      if (r1.ok) rfqs = await r1.json();
+      const r2 = await fetch(`${SUPABASE_URL}/rest/v1/customers?order=created_at.desc`, { headers });
+      if (r2.ok) customers = await r2.json();
+      renderAll();
+    }
+
+    function rfqHtml(r) {
+      return `<div class="card">
+        <div class="card-title">${r.company_name} • ${r.rfq_number || ''}</div>
+        <div class="card-sub">${r.subject || ''}</div>
+        ${r.equipment_specs ? `<div class="card-sub" style="margin-top:4px;">${r.equipment_specs}</div>` : ''}
+        ${r.draft_reply_created ? `<span class="badge">${isAr ? 'مسودة رد جاهزة في Gmail' : 'Draft Ready in Gmail'}</span>` : ''}
+      </div>`;
+    }
+
+    function renderAll() {
+      document.getElementById('statRfqs').innerText = rfqs.length;
+      document.getElementById('statDrafts').innerText = rfqs.filter(x => x.draft_reply_created).length;
+      document.getElementById('statCust').innerText = customers.length;
+      document.getElementById('statTasks').innerText = followUps.filter(x => !x.done).length;
+
+      document.getElementById('latestList').innerHTML = rfqs.slice(0, 4).map(rfqHtml).join('');
+      document.getElementById('rfqsList').innerHTML = rfqs.map(rfqHtml).join('');
+      document.getElementById('customersList').innerHTML = customers.map(c =>
+        `<div class="card"><div class="card-title">${c.company_name}</div><div class="card-sub">${c.contact_name || ''} • ${c.email || ''}</div></div>`
+      ).join('');
+      document.getElementById('followupsList').innerHTML = followUps.map((f, i) =>
+        `<div class="card"><label><input type="checkbox" ${f.done ? 'checked' : ''} onchange="followUps[${i}].done=this.checked;renderAll()"> ${f.title}</label></div>`
+      ).join('');
+    }
+
+    renderAll();
+    loadData();
+  </script>
 </body>
 </html>
+
