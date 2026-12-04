@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EPM Business Manager</title>
+<style>
+body{font-family:Arial;background:#f1f4f8;margin:0;color:#172b4d}
+header{background:#12345a;color:white;padding:22px;text-align:center}
+main{padding:16px;max-width:650px;margin:auto}
+.card{background:white;padding:16px;margin:12px 0;border-radius:12px}
+input,select,textarea,button{width:100%;box-sizing:border-box;padding:12px;margin:7px 0;border:1px solid #ccd4df;border-radius:7px;font-size:16px}
+button{background:#12345a;color:white;border:0;font-weight:bold}
+h3{margin-top:0}
+</style>
+</head>
+<body>
+<header>
+<h2>EPM Business Manager</h2>
+<p>إدارة العملاء والمبيعات والمتابعات</p>
+</header>
+<main>
+<div class="card">
+<h3>إضافة سجل جديد</h3>
+<input id="customer" placeholder="اسم العميل / الشركة">
+<input id="contact" placeholder="اسم الشخص المسؤول">
+<select id="type">
+<option>Customer</option>
+<option>Sales Opportunity</option>
+<option>Quotation</option>
+<option>Technical Inquiry</option>
+<option>Follow-up</option>
+</select>
+<input id="product" placeholder="المنتج (Tranter / Freudenberg / Other)">
+<input id="value" placeholder="قيمة الفرصة بالجنيه أو اليورو">
+<input id="date" type="date">
+<textarea id="notes" placeholder="التفاصيل والملاحظات"></textarea>
+<button onclick="save()">حفظ البيانات</button>
+</div>
+<div class="card">
+<h3>سجلات العمل</h3>
+<div id="records">لا توجد سجلات حتى الآن</div>
+</div>
+</main>
+<script>
+function save(){
+let r={customer:customer.value,contact:contact.value,type:type.value,product:product.value,value:value.value,date:date.value,notes:notes.value};
+if(!r.customer){alert("اكتب اسم العميل أولاً");return}
+let a=JSON.parse(localStorage.getItem("epm_records")||"[]");
+a.unshift(r);
+localStorage.setItem("epm_records",JSON.stringify(a));
+show();
+alert("تم حفظ البيانات");
+}
+function show(){
+let a=JSON.parse(localStorage.getItem("epm_records")||"[]");
+records.innerHTML=a.length?a.map(r=>`<p><b>${r.customer}</b><br>${r.type} — ${r.product}<br>${r.contact} — ${r.value}<br>${r.date}<br>${r.notes}</p><hr>`).join(""):"لا توجد سجلات حتى الآن";
+}
+show();
+</script>
+</body>
+</html>
