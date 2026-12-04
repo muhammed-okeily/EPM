@@ -18,6 +18,16 @@
       --success-text: #166534;
     }
     * { box-sizing: border-box; font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif; }
+  <script>
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.getRegistrations().then(function(registrations) {
+      for (let registration of registrations) {
+        registration.update();
+      }
+    });
+  }
+</script>
+        
     body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 84px; }
     header {
       background: var(--primary); color: #fff; padding: 14px 16px;
