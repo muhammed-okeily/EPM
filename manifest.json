@@ -1,0 +1,11 @@
+{
+  "name": "EPM Business Manager",
+  "short_name": "EPM",
+  "description": "EPM Sales and Business Management",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f1f4f8",
+  "theme_color": "#12345a",
+  "orientation": "portrait",
+  "icons": []
+}
