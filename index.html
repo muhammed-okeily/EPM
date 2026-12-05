@@ -6,36 +6,39 @@
   <title>EPM Business Hub</title>
   <style>
     :root {
-      --primary: #0a2540;
-      --primary-light: #133b63;
-      --accent: #c59b27;
-      --accent-soft: rgba(197, 155, 39, 0.14);
-      --bg: #f4f6f9;
-      --card: #ffffff;
-      --text: #0f172a;
-      --muted: #64748b;
-      --border: #e2e8f0;
-      --input-bg: #ffffff;
-      --nav-bg: #ffffff;
-      --badge-bg: #dcfce7;
-      --badge-text: #166534;
-      --danger: #dc2626;
+      --navy: #0e3a6d;
+      --navy-dark: #092648;
+      --navy-soft: rgba(14, 58, 109, 0.09);
+      --gold: #c59b27;
+      --bg: #eef1f5;
+      --surface: #ffffff;
+      --text: #162233;
+      --muted: #6c7a8d;
+      --line: #dce3ec;
+      --ok-bg: #e3f5ea;
+      --ok-text: #166534;
+      --warn-bg: #fff4d6;
+      --warn-text: #92400e;
       --danger-bg: #fee2e2;
-      --shadow: 0 4px 14px rgba(10, 37, 64, 0.06);
+      --danger-text: #b91c1c;
+      --radius: 14px;
+      --shadow: 0 8px 24px rgba(14, 58, 109, 0.08);
     }
 
     body.dark {
-      --accent-soft: rgba(234, 179, 8, 0.18);
+      --bg: #0a1220;
+      --surface: #121d33;
       --text: #f1f5f9;
       --muted: #94a3b8;
-      --border: #1e293b;
-      --input-bg: #1e293b;
-      --nav-bg: #111827;
-      --badge-bg: rgba(22, 101, 52, 0.35);
-      --badge-text: #86efac;
-      --danger: #f87171;
-      --danger-bg: rgba(220, 38, 38, 0.2);
-      --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+      --line: #223252;
+      --navy-soft: rgba(59, 130, 246, 0.14);
+      --ok-bg: rgba(22, 101, 52, 0.35);
+      --ok-text: #86efac;
+      --warn-bg: rgba(180, 83, 9, 0.35);
+      --warn-text: #fde68a;
+      --danger-bg: rgba(185, 28, 28, 0.32);
+      --danger-text: #fca5a5;
+      --shadow: 0 10px 26px rgba(0, 0, 0, 0.4);
     }
 
     * {
@@ -47,241 +50,290 @@
       margin: 0;
       background: var(--bg);
       color: var(--text);
-      padding-bottom: 88px;
+      padding-bottom: 84px;
       transition: background 0.25s, color 0.25s;
     }
 
-    header {
-      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+    /* شريط علوي مستوحى من شاشات التطبيق في الصورة */
+    .top-bar {
+      background: var(--navy);
       color: #fff;
-      padding: 14px 16px;
+      padding: 13px 16px;
       display: flex;
-      justify-content: space-between;
       align-items: center;
+      justify-content: space-between;
       position: sticky;
       top: 0;
       z-index: 30;
-      border-bottom: 2px solid var(--accent);
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+      box-shadow: 0 3px 12px rgba(9, 38, 72, 0.22);
     }
 
-    .brand-box {
+    .top-left {
       display: flex;
       align-items: center;
       gap: 10px;
     }
 
-    .brand-mark {
+    .logo-badge {
       width: 34px;
       height: 34px;
-      border-radius: 8px;
-      background: var(--accent);
-      color: #0a2540;
+      border-radius: 9px;
+      background: #fff;
+      color: var(--navy);
       font-weight: 900;
-      font-size: 13px;
+      font-size: 12px;
       display: flex;
       align-items: center;
       justify-content: center;
-      letter-spacing: 0.5px;
+      border: 2px solid var(--gold);
     }
 
-    header h1 {
+    .top-title {
       margin: 0;
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 800;
-      letter-spacing: 0.2px;
     }
 
-    .header-sub {
+    .top-sub {
       font-size: 11px;
       opacity: 0.82;
     }
 
-    .header-actions {
+    .top-actions {
       display: flex;
       gap: 6px;
     }
 
-    .header-actions button {
+    .icon-btn {
       background: rgba(255, 255, 255, 0.14);
       color: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      padding: 6px 10px;
+      border: 1px solid rgba(255, 255, 255, 0.24);
       border-radius: 8px;
-      cursor: pointer;
-      font-weight: 700;
+      padding: 6px 9px;
       font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
     }
 
-    .container {
+    .wrap {
+      max-width: 960px;
+      margin: 0 auto;
       padding: 14px;
-      max-width: 980px;
-      margin: auto;
     }
 
-    .toolbar {
+    /* شريط البحث و QR */
+    .search-row {
       display: flex;
       gap: 8px;
       margin-bottom: 14px;
     }
 
-    .search-box {
+    .search-input {
       flex: 1;
-      padding: 11px 13px;
+      padding: 11px 14px;
       border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--input-bg);
+      border: 1px solid var(--line);
+      background: var(--surface);
       color: var(--text);
       font-size: 14px;
+      outline: none;
     }
 
-    .qr-btn {
-      background: var(--primary);
+    .search-input:focus {
+      border-color: var(--navy);
+    }
+
+    .qr-trigger {
+      background: var(--navy);
       color: #fff;
-      border: 1px solid var(--accent);
+      border: none;
       border-radius: 10px;
       padding: 0 14px;
-      font-weight: 700;
+      font-weight: 800;
       font-size: 13px;
       cursor: pointer;
-      white-space: nowrap;
     }
 
-    .hero-banner {
-      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 70%, #1e4d7b 100%);
+    /* كارت الرصيد / الملخص العلوي بأسلوب الصورة */
+    .summary-hero {
+      background: var(--navy);
       color: #fff;
-      padding: 18px;
-      border-radius: 14px;
-      margin-bottom: 16px;
-      border-inline-start: 4px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 18px 16px 46px;
       box-shadow: var(--shadow);
+      text-align: center;
     }
 
-    .hero-tag {
-      display: inline-block;
-      background: var(--accent-soft);
-      color: #fde047;
-      border: 1px solid rgba(234, 179, 8, 0.4);
-      padding: 3px 10px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 700;
-      margin-bottom: 8px;
+    .avatar-circle {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.16);
+      border: 2px solid rgba(255, 255, 255, 0.45);
+      margin: 0 auto 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      font-weight: 900;
     }
 
-    .hero-title {
-      font-size: 18px;
+    .hero-name {
+      font-size: 17px;
       font-weight: 800;
-      margin: 0 0 6px;
-    }
-
-    .hero-desc {
-      font-size: 13px;
-      opacity: 0.9;
-      line-height: 1.5;
       margin: 0;
     }
 
-    .sectors-strip {
-      display: flex;
+    .hero-role {
+      font-size: 12px;
+      opacity: 0.8;
+      margin-top: 2px;
+    }
+
+    .floating-kpi-box {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      margin: -32px 10px 14px;
+      padding: 14px;
+      box-shadow: var(--shadow);
+      position: relative;
+      z-index: 5;
+    }
+
+    .kpi-top-label {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--muted);
+      text-align: center;
+      letter-spacing: 0.4px;
+    }
+
+    .kpi-main-val {
+      font-size: 24px;
+      font-weight: 900;
+      color: var(--navy);
+      text-align: center;
+      margin: 4px 0 10px;
+    }
+
+    body.dark .kpi-main-val {
+      color: #93c5fd;
+    }
+
+    .kpi-mini-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
       gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 8px;
+      text-align: center;
+      border-top: 1px solid var(--line);
+      padding-top: 10px;
+    }
+
+    .mini-num {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .mini-lbl {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    /* أزرار اختصار سريعة بأيقونات دائرية مثل شاشة الدفع في الصورة */
+    .quick-strip {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
       margin-bottom: 14px;
     }
 
-    .sector-chip {
-      background: var(--card);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 6px 12px;
-      border-radius: 8px;
+    .quick-item {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 10px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(14, 58, 109, 0.04);
+    }
+
+    .quick-dot {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--navy-soft);
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 14px;
+    }
+
+    body.dark .quick-dot {
+      color: #93c5fd;
+    }
+
+    .quick-text {
       font-size: 11px;
       font-weight: 700;
-      white-space: nowrap;
-      border-bottom: 2px solid var(--accent);
+      color: var(--text);
+      text-align: center;
     }
 
-    .grid {
+    /* تبويبات فرعية شبيهة بـ COMPLETE / IN PROGRESS */
+    .seg-tabs {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-      margin-bottom: 16px;
+      grid-template-columns: repeat(3, 1fr);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 4px;
+      gap: 4px;
+      margin-bottom: 12px;
     }
 
-    @media (min-width: 700px) {
-      .grid { grid-template-columns: repeat(4, 1fr); }
-    }
-
-    .stat-card {
-      background: var(--card);
-      border-radius: 12px;
-      padding: 14px;
-      border: 1px solid var(--border);
-      box-shadow: var(--shadow);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .stat-card::after {
-      content: "";
-      position: absolute;
-      top: 0;
-      inset-inline-start: 0;
-      width: 100%;
-      height: 3px;
-      background: var(--accent);
-    }
-
-    .stat-num {
-      font-size: 23px;
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 8px 6px;
+      border-radius: 8px;
+      font-size: 12px;
       font-weight: 800;
-      color: var(--accent);
-    }
-
-    .stat-label {
-      font-size: 12px;
-      color: var(--muted);
-      margin-top: 4px;
-      font-weight: 700;
-    }
-
-    .sub-pills {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 8px;
-      margin-bottom: 10px;
-    }
-
-    .pill {
-      background: var(--card);
-      color: var(--muted);
-      border: 1px solid var(--border);
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 700;
-      white-space: nowrap;
       cursor: pointer;
     }
 
-    .pill.active {
-      background: var(--primary);
+    .seg-btn.active {
+      background: var(--navy);
       color: #fff;
-      border-color: var(--accent);
+    }
+
+    .section-heading {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--muted);
+      margin: 12px 2px 8px;
+      text-transform: uppercase;
     }
 
     .card {
-      background: var(--card);
-      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
       padding: 14px;
       margin-bottom: 10px;
-      border: 1px solid var(--border);
-      box-shadow: var(--shadow);
+      box-shadow: 0 3px 12px rgba(14, 58, 109, 0.05);
     }
 
-    .card-top {
+    .card-head {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
@@ -289,702 +341,485 @@
     }
 
     .card-title {
-      font-weight: 800;
       font-size: 15px;
-      color: var(--text);
+      font-weight: 800;
     }
 
-    .card-code {
+    .code-tag {
+      background: var(--navy-soft);
+      color: var(--navy);
       font-size: 11px;
       font-weight: 800;
-      color: var(--accent);
-      background: var(--accent-soft);
       padding: 3px 8px;
       border-radius: 6px;
       white-space: nowrap;
     }
 
-    .card-sub {
-      font-size: 13px;
-      color: var(--muted);
-      margin-top: 5px;
-      line-height: 1.45;
+    body.dark .code-tag {
+      color: #93c5fd;
     }
 
-    .card-footer {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+    .card-notes {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 6px;
+      line-height: 1.5;
+    }
+
+    .card-foot {
       margin-top: 10px;
       padding-top: 8px;
-      border-top: 1px dashed var(--border);
+      border-top: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
       gap: 8px;
       flex-wrap: wrap;
     }
 
-    .badge {
-      display: inline-block;
-      background: var(--badge-bg);
-      color: var(--badge-text);
-      padding: 3px 9px;
-      border-radius: 999px;
+    .status-pill {
       font-size: 11px;
-      font-weight: 700;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--ok-bg);
+      color: var(--ok-text);
     }
 
-    .card-actions {
+    .status-pill.pending {
+      background: var(--warn-bg);
+      color: var(--warn-text);
+    }
+
+    .card-btns {
       display: flex;
       gap: 6px;
       margin-inline-start: auto;
     }
 
-    .btn-sm {
-      border: 1px solid var(--border);
+    .mini-btn {
+      border: 1px solid var(--line);
       background: var(--bg);
       color: var(--text);
+      border-radius: 7px;
       padding: 4px 10px;
-      border-radius: 6px;
       font-size: 11px;
       font-weight: 700;
       cursor: pointer;
     }
 
-    .btn-sm.del {
-      color: var(--danger);
+    .mini-btn.del {
       background: var(--danger-bg);
+      color: var(--danger-text);
       border-color: transparent;
     }
 
-    .color-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-      margin: 10px 0 14px;
-    }
-
-    .color-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 8px 10px;
+    /* حقول الإعدادات */
+    .field-label {
+      display: block;
       font-size: 12px;
       font-weight: 700;
+      color: var(--muted);
+      margin-top: 8px;
     }
 
-    .color-item input[type="color"] {
-      width: 34px;
-      height: 28px;
-      border: none;
-      background: transparent;
-      cursor: pointer;
-      padding: 0;
-    }
-
-    .presets-row {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 12px;
-    }
-
-    .preset-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 7px 11px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
+    .input-ctrl {
+      width: 100%;
+      padding: 10px 12px;
+      margin-top: 5px;
+      border-radius: 9px;
+      border: 1px solid var(--line);
       background: var(--bg);
       color: var(--text);
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
+      font-size: 14px;
     }
 
-    .swatch {
-      width: 12px;
-      height: 12px;
+    .palette-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin: 10px 0 12px;
+    }
+
+    .swatch-btn {
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--text);
+      border-radius: 9px;
+      padding: 8px 6px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+
+    .dot {
+      width: 11px;
+      height: 11px;
       border-radius: 50%;
       display: inline-block;
-      border: 1px solid rgba(0, 0, 0, 0.2);
     }
 
-    .fab {
+    /* زر إضافة عائم وشريط تنقل سفلي */
+    .fab-add {
       position: fixed;
-      bottom: 76px;
+      bottom: 72px;
       inset-inline-end: 16px;
-      background: var(--accent);
-      color: #0a2540;
-      border: none;
-      padding: 12px 18px;
+      background: var(--navy);
+      color: #fff;
+      border: 2px solid var(--gold);
       border-radius: 999px;
-      font-weight: 800;
+      padding: 11px 18px;
       font-size: 13px;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+      font-weight: 800;
+      box-shadow: var(--shadow);
       cursor: pointer;
-      z-index: 20;
+      z-index: 25;
     }
 
-    nav {
+    .bottom-nav {
       position: fixed;
       bottom: 0;
       left: 0;
       right: 0;
-      background: var(--nav-bg);
-      border-top: 1px solid var(--border);
+      background: var(--surface);
+      border-top: 1px solid var(--line);
       display: flex;
       justify-content: space-around;
-      padding: 8px 4px;
+      padding: 6px 4px;
       z-index: 30;
     }
 
-    nav button {
+    .bottom-nav button {
       background: none;
       border: none;
       color: var(--muted);
       font-size: 11px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      cursor: pointer;
-      font-weight: 700;
-      padding: 5px 6px;
+      font-weight: 800;
+      padding: 6px 8px;
       border-radius: 8px;
+      cursor: pointer;
     }
 
-    nav button.active {
-      color: var(--accent);
-      background: var(--accent-soft);
+    .bottom-nav button.active {
+      color: var(--navy);
+      background: var(--navy-soft);
     }
 
-    .modal-bg {
+    body.dark .bottom-nav button.active {
+      color: #93c5fd;
+    }
+
+    /* النوافذ المنبثقة */
+    .modal-backdrop {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(2, 6, 23, 0.65);
+      background: rgba(9, 20, 38, 0.65);
       align-items: center;
       justify-content: center;
       padding: 16px;
       z-index: 50;
     }
 
-    .modal-bg.open {
+    .modal-backdrop.open {
       display: flex;
     }
 
-    .modal {
-      background: var(--card);
+    .modal-box {
+      background: var(--surface);
       color: var(--text);
       width: 100%;
-      max-width: 450px;
-      border-radius: 14px;
+      max-width: 440px;
+      border-radius: var(--radius);
       padding: 18px;
-      border: 1px solid var(--border);
-      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.35);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
       max-height: 90vh;
       overflow-y: auto;
     }
 
-    .modal input, .modal select, .modal textarea, .settings-input {
-      width: 100%;
-      padding: 10px;
-      margin: 6px 0 12px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      font-size: 14px;
-      background: var(--input-bg);
-      color: var(--text);
-    }
-
-    .modal-actions {
+    .modal-foot {
       display: flex;
       justify-content: flex-end;
       gap: 8px;
-      flex-wrap: wrap;
+      margin-top: 14px;
     }
 
-    .btn-primary {
-      background: var(--accent);
-      color: #0a2540;
-      border: none;
-      padding: 9px 16px;
-      border-radius: 8px;
-      cursor: pointer;
-      font-weight: 800;
-    }
-
-    .btn-secondary {
-      background: var(--primary);
+    .btn-main {
+      background: var(--navy);
       color: #fff;
-      border: 1px solid var(--border);
-      padding: 9px 14px;
-      border-radius: 8px;
+      border: none;
+      border-radius: 9px;
+      padding: 9px 15px;
+      font-size: 13px;
+      font-weight: 800;
       cursor: pointer;
-      font-weight: 700;
     }
 
-    .btn-cancel {
+    .btn-ghost {
       background: var(--bg);
       color: var(--text);
-      border: 1px solid var(--border);
+      border: 1px solid var(--line);
+      border-radius: 9px;
       padding: 9px 14px;
-      border-radius: 8px;
-      cursor: pointer;
+      font-size: 13px;
       font-weight: 700;
+      cursor: pointer;
     }
 
     #qrVideo {
       width: 100%;
       border-radius: 10px;
       background: #000;
-      max-height: 240px;
+      max-height: 220px;
       object-fit: cover;
       margin: 8px 0;
     }
 
-    .qr-status {
-      font-size: 12px;
-      color: var(--muted);
-      margin-bottom: 8px;
-      line-height: 1.4;
+    .hidden {
+      display: none;
     }
-
-    .hidden { display: none; }
   </style>
-  <script>
-    if ("serviceWorker" in navigator) {
-      window.addEventListener("load", () => {
-        navigator.serviceWorker.getRegistrations().then((registrations) => {
-          for (const registration of registrations) {
-            registration.update();
-          }
-        }).catch(() => {});
-      });
-    }
-  </script>
 </head>
 <body>
-  <header>
-    <div class="brand-box">
-      <div class="brand-mark" id="brandShort">EPM</div>
+  <header class="top-bar">
+    <div class="top-left">
+      <div class="logo-badge" id="brandBadge">EPM</div>
       <div>
-        <h1 id="headerCompanyName">EPM • Enjaz Holdings</h1>
-        <div class="header-sub" id="headerSubtitle">Industrial & Energy Solutions</div>
+        <h1 class="top-title" id="topCompanyName">EPM • Enjaz Holdings</h1>
+        <div class="top-sub" id="topCompanySub">Industrial & Energy Solutions</div>
       </div>
     </div>
-    <div class="header-actions">
-      <button type="button" onclick="toggleDarkMode()" id="themeBtn" title="Dark Mode">🌙</button>
-      <button type="button" onclick="syncData()" id="syncBtn">مزامنة</button>
-      <button type="button" onclick="toggleLang()" id="langBtn">EN</button>
+    <div class="top-actions">
+      <button type="button" class="icon-btn" onclick="toggleTheme()" id="themeToggle">🌙</button>
+      <button type="button" class="icon-btn" onclick="quickSync()" id="syncBtn">مزامنة</button>
+      <button type="button" class="icon-btn" onclick="toggleLang()" id="langBtn">EN</button>
     </div>
   </header>
 
-  <div class="container">
-    <div class="toolbar">
-      <input class="search-box" id="searchInput" oninput="renderAll()" placeholder="بحث باسم الشركة، رقم RFQ، أو المواصفات..." />
-      <button type="button" class="qr-btn" onclick="openQrScanner()" id="qrOpenBtn">📷 QR</button>
+  <main class="wrap">
+    <div class="search-row">
+      <input id="searchBox" class="search-input" oninput="renderView()" placeholder="بحث بالاسم، رقم RFQ، أو المواصفات..." />
+      <button type="button" class="qr-trigger" onclick="openQrModal()">📷 QR</button>
     </div>
 
-    <section id="tab-dashboard">
-      <div class="hero-banner">
-        <span class="hero-tag" id="heroTag">ENGINEERING • PROCUREMENT • MAINTENANCE</span>
-        <h2 class="hero-title" id="heroCompanyTitle">EPM • Enjaz Holdings</h2>
-        <p class="hero-desc" id="heroCompanyDesc">حلول هندسية متكاملة لقطاعات النفط والغاز، البتروكيماويات، الطاقة، والمبادلات الحرارية والمعدات الصناعية.</p>
+    <!-- الشاشة الرئيسية -->
+    <section id="view-home">
+      <div class="summary-hero">
+        <div class="avatar-circle" id="avatarInitials">EPM</div>
+        <h2 class="hero-name" id="heroName">EPM • Enjaz Holdings</h2>
+        <div class="hero-role" id="heroDesc">هندسة • توريدات • صيانة — مبادلات حرارية ومعدات صناعية</div>
       </div>
 
-      <div class="sectors-strip">
-        <span class="sector-chip">Oil & Gas</span>
-        <span class="sector-chip">Refineries & Chemicals</span>
-        <span class="sector-chip">Energy & Power</span>
-        <span class="sector-chip">Heat Exchangers & Coils</span>
-        <span class="sector-chip">Heavy Industries</span>
+      <div class="floating-kpi-box">
+        <div class="kpi-top-label">إجمالي السجلات النشطة</div>
+        <div class="kpi-main-val" id="kpiTotal">0</div>
+        <div class="kpi-mini-grid">
+          <div><div class="mini-num" id="kpiRfq">0</div><div class="mini-lbl">RFQs</div></div>
+          <div><div class="mini-num" id="kpiQuote">0</div><div class="mini-lbl">عروض</div></div>
+          <div><div class="mini-num" id="kpiOrder">0</div><div class="mini-lbl">أوامر</div></div>
+          <div><div class="mini-num" id="kpiTask">0</div><div class="mini-lbl">متابعة</div></div>
+        </div>
       </div>
 
-      <div class="grid">
-        <div class="stat-card"><div class="stat-num" id="statRfqs">0</div><div class="stat-label" id="lblRfqs">طلبات الأسعار (RFQs)</div></div>
-        <div class="stat-card"><div class="stat-num" id="statQuotes">0</div><div class="stat-label" id="lblQuotes">عروض الأسعار</div></div>
-        <div class="stat-card"><div class="stat-num" id="statOrders">0</div><div class="stat-label" id="lblOrders">الأوامر والمشروعات</div></div>
-        <div class="stat-card"><div class="stat-num" id="statTasks">0</div><div class="stat-label" id="lblTasks">مهام المتابعة</div></div>
+      <div class="quick-strip">
+        <button type="button" class="quick-item" onclick="openFormModal('RFQ')"><span class="quick-dot">+</span><span class="quick-text">طلب RFQ</span></button>
+        <button type="button" class="quick-item" onclick="openFormModal('Quote')"><span class="quick-dot">₪</span><span class="quick-text">عرض سعر</span></button>
+        <button type="button" class="quick-item" onclick="openFormModal('Order')"><span class="quick-dot">⇄</span><span class="quick-text">أمر توريد</span></button>
+        <button type="button" class="quick-item" onclick="openQrModal()"><span class="quick-dot">QR</span><span class="quick-text">مسح كود</span></button>
+        <button type="button" class="quick-item" onclick="exportVault()"><span class="quick-dot">↓</span><span class="quick-text">نسخة JSON</span></button>
       </div>
 
-      <h3 id="latestTitle" style="margin:6px 0 10px;font-size:16px;">أحدث الفرص وطلبات الأسعار</h3>
-      <div id="latestList"></div>
-    </section>
-
-    <section id="tab-rfqs" class="hidden">
-      <div class="sub-pills">
-        <button type="button" class="pill active" onclick="setCategoryFilter('ALL', this)" id="pillAll">الكل</button>
-        <button type="button" class="pill" onclick="setCategoryFilter('RFQ', this)">RFQs</button>
-        <button type="button" class="pill" onclick="setCategoryFilter('Technical', this)" id="pillTech">فني / Technical</button>
+      <div class="seg-tabs">
+        <button type="button" class="seg-btn active" onclick="setStatusFilter('ALL', this)">الكل</button>
+        <button type="button" class="seg-btn" onclick="setStatusFilter('ACTIVE', this)">قيد المتابعة</button>
+        <button type="button" class="seg-btn" onclick="setStatusFilter('DONE', this)">مكتمل / مرسل</button>
       </div>
-      <div id="rfqsList"></div>
+
+      <div class="section-heading">أحدث المعاملات والطلبات</div>
+      <div id="homeFeed"></div>
     </section>
 
-    <section id="tab-deals" class="hidden">
-      <div id="dealsList"></div>
+    <!-- شاشة الطلبات الفنية والـ RFQs -->
+    <section id="view-rfqs" class="hidden">
+      <div class="section-heading">طلبات الأسعار والدراسات الفنية</div>
+      <div id="rfqsFeed"></div>
     </section>
 
-    <section id="tab-customers" class="hidden">
-      <div id="customersList"></div>
+    <!-- شاشة العروض والأوامر -->
+    <section id="view-deals" class="hidden">
+      <div class="section-heading">عروض الأسعار وأوامر التوريد</div>
+      <div id="dealsFeed"></div>
     </section>
 
-    <section id="tab-followups" class="hidden">
-      <div id="followupsList"></div>
+    <!-- شاشة العملاء والمتابعة -->
+    <section id="view-network" class="hidden">
+      <div class="section-heading">العملاء ومهام المتابعة</div>
+      <div id="networkFeed"></div>
     </section>
 
-    <section id="tab-settings" class="hidden">
+    <!-- شاشة الإعدادات والنسخ الاحتياطي -->
+    <section id="view-account" class="hidden">
       <div class="card">
-        <h3 style="margin-top:0;" id="colorHeading">تخصيص ألوان التطبيق</h3>
-        <div class="presets-row">
-          <button type="button" class="preset-btn" onclick="applyColorPreset('enjaz')"><span class="swatch" style="background:#0a2540"></span>إنجاز ذهبي</button>
-          <button type="button" class="preset-btn" onclick="applyColorPreset('ocean')"><span class="swatch" style="background:#0f4c81"></span>أزرق صناعي</button>
-          <button type="button" class="preset-btn" onclick="applyColorPreset('emerald')"><span class="swatch" style="background:#065f46"></span>أخضر هندسي</button>
-          <button type="button" class="preset-btn" onclick="applyColorPreset('slate')"><span class="swatch" style="background:#1e293b"></span>فولاذي داكن</button>
+        <h3 style="margin:0 0 6px;font-size:15px;">المظهر والألوان</h3>
+        <div class="palette-row">
+          <button type="button" class="swatch-btn" onclick="applyPalette('#0e3a6d','#c59b27')"><span class="dot" style="background:#0e3a6d"></span>كحلي</button>
+          <button type="button" class="swatch-btn" onclick="applyPalette('#0f4c81','#d97706')"><span class="dot" style="background:#0f4c81"></span>أزرق</button>
+          <button type="button" class="swatch-btn" onclick="applyPalette('#065f46','#eab308')"><span class="dot" style="background:#065f46"></span>أخضر</button>
+          <button type="button" class="swatch-btn" onclick="applyPalette('#1e293b','#f59e0b')"><span class="dot" style="background:#1e293b"></span>فولاذي</button>
         </div>
 
-        <div class="color-grid">
-          <label class="color-item">
-            <span>اللون الأساسي (Primary)</span>
-            <input type="color" id="pickPrimary" onchange="updateColorsFromPickers()" />
-          </label>
-          <label class="color-item">
-            <span>لون التمييز (Accent)</span>
-            <input type="color" id="pickAccent" onchange="updateColorsFromPickers()" />
-          </label>
-          <label class="color-item">
-            <span>لون الخلفية (Background)</span>
-            <input type="color" id="pickBg" onchange="updateColorsFromPickers()" />
-          </label>
-          <label class="color-item">
-            <span>لون البطاقات (Card)</span>
-            <input type="color" id="pickCard" onchange="updateColorsFromPickers()" />
-          </label>
+        <label class="field-label">اسم الشركة</label>
+        <input id="cfgName" class="input-ctrl" />
+
+        <label class="field-label">الاختصار (Logo)</label>
+        <input id="cfgShort" class="input-ctrl" maxlength="5" />
+
+        <label class="field-label">الوصف الفرعي</label>
+        <input id="cfgSub" class="input-ctrl" />
+
+        <label class="field-label">نبذة مختصرة</label>
+        <input id="cfgDesc" class="input-ctrl" />
+
+        <div class="modal-foot">
+          <button type="button" class="btn-main" onclick="saveAccountSettings()">حفظ الإعدادات</button>
         </div>
-
-        <button type="button" class="btn-cancel" onclick="resetColors()" id="btnResetColors">استعادة الألوان الافتراضية</button>
-      </div>
-
-      <div class="card">
-        <h3 style="margin-top:0;" id="setCompanyHeading">إعدادات وهوية الشركة</h3>
-        <label style="font-size:12px;font-weight:700;color:var(--muted);" id="lblSetCompName">اسم الشركة المعروض في التطبيق</label>
-        <input class="settings-input" id="setCompanyName" placeholder="EPM • Enjaz Holdings" />
-
-        <label style="font-size:12px;font-weight:700;color:var(--muted);" id="lblSetCompShort">الاختصار (Logo Mark)</label>
-        <input class="settings-input" id="setCompanyShort" maxlength="5" placeholder="EPM" />
-
-        <label style="font-size:12px;font-weight:700;color:var(--muted);" id="lblSetCompSub">الوصف الفرعي</label>
-        <input class="settings-input" id="setCompanySub" placeholder="Industrial & Energy Solutions" />
-
-        <label style="font-size:12px;font-weight:700;color:var(--muted);" id="lblSetCompDesc">نبذة الشركة في الواجهة الرئيسية</label>
-        <textarea class="settings-input" id="setCompanyDesc" rows="2"></textarea>
-
-        <button type="button" class="btn-primary" onclick="saveCompanySettings()" id="btnSaveCompany">حفظ بيانات الشركة</button>
       </div>
 
       <div class="card">
-        <h3 style="margin-top:0;" id="backupHeading">خزنة البيانات والنسخ الاحتياطي (Data Vault)</h3>
-        <p class="card-sub" id="backupDesc">احفظ نسخة مستقلة من جميع الطلبات، العملاء، العروض، والمهام في ملف JSON على جهازك أو استعدها في أي وقت.</p>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
-          <button type="button" class="btn-primary" onclick="exportBackup()" id="btnExport">⬇️ تصدير نسخة احتياطية (JSON)</button>
-          <button type="button" class="btn-secondary" onclick="document.getElementById('importFile').click()" id="btnImport">⬆️ استيراد نسخة محفوظة</button>
-          <input type="file" id="importFile" accept=".json" class="hidden" onchange="importBackup(event)" />
+        <h3 style="margin:0 0 6px;font-size:15px;">خزنة البيانات (Data Vault)</h3>
+        <div id="vaultCount" class="card-notes"></div>
+        <div class="modal-foot" style="justify-content:flex-start;">
+          <button type="button" class="btn-main" onclick="exportVault()">تصدير JSON</button>
+          <button type="button" class="btn-ghost" onclick="document.getElementById('vaultFileInput').click()">استيراد JSON</button>
+          <input type="file" id="vaultFileInput" accept=".json" class="hidden" onchange="importVault(event)" />
         </div>
-        <div id="vaultStats" class="card-sub" style="margin-top:10px;font-weight:700;"></div>
       </div>
     </section>
-  </div>
+  </main>
 
-  <button type="button" class="fab" onclick="openAddModal()" id="fabBtn">+ إضافة عنصر</button>
+  <button type="button" class="fab-add" onclick="openFormModal()">+ إضافة</button>
 
-  <nav>
-    <button type="button" class="active" onclick="switchTab('dashboard', this)" id="navDash">الرئيسية</button>
-    <button type="button" onclick="switchTab('rfqs', this)" id="navRfqs">الطلبات</button>
-    <button type="button" onclick="switchTab('deals', this)" id="navDeals">العروض/الأوامر</button>
-    <button type="button" onclick="switchTab('customers', this)" id="navCust">العملاء</button>
-    <button type="button" onclick="switchTab('followups', this)" id="navTasks">المتابعة</button>
-    <button type="button" onclick="switchTab('settings', this)" id="navSet">الإعدادات</button>
- </nav>
-   <div class="modal-bg" id="modalBg">
-    <div class="modal">
-      <h3 id="modalTitle" style="margin-top:0;">إضافة سجل جديد</h3>
-      <form onsubmit="saveRecord(event)">
-        <label style="font-size:12px;font-weight:700;">النوع</label>
-        <select id="recType">
+  <nav class="bottom-nav">
+    <button type="button" class="active" onclick="switchView('home', this)">الرئيسية</button>
+    <button type="button" onclick="switchView('rfqs', this)">الطلبات</button>
+    <button type="button" onclick="switchView('deals', this)">العروض</button>
+    <button type="button" onclick="switchView('network', this)">العملاء</button>
+    <button type="button" onclick="switchView('account', this)">الحساب</button>
+      </nav>
+        <!-- نافذة إضافة وتعديل السجلات -->
+  <div class="modal-backdrop" id="formModal">
+    <div class="modal-box">
+      <h3 id="formTitle" style="margin:0 0 8px;">إضافة سجل جديد</h3>
+      <form onsubmit="submitRecord(event)">
+        <label class="field-label">النوع</label>
+        <select id="fType" class="input-ctrl">
           <option value="RFQ">طلب سعر / RFQ</option>
           <option value="Technical">دراسة فنية / Technical</option>
           <option value="Quote">عرض سعر / Quote</option>
-          <option value="Order">أمر توريد أو مشروع / Order</option>
+          <option value="Order">أمر توريد / Order</option>
           <option value="Customer">عميل / Customer</option>
-          <option value="Followup">مهمة متابعة / Follow-up</option>
+          <option value="Followup">متابعة / Follow-up</option>
         </select>
 
-        <label style="font-size:12px;font-weight:700;">العنوان أو اسم الجهة</label>
-        <input id="recTitle" required placeholder="مثال: مبادل حراري TRANTER GLD 145" />
+        <label class="field-label">العنوان أو الجهة</label>
+        <input id="fTitle" class="input-ctrl" required placeholder="مثال: مبادل حراري TRANTER GLD 145" />
 
-        <label style="font-size:12px;font-weight:700;">الكود أو المرجع</label>
-        <input id="recCode" placeholder="مثال: RFQ-2026-014" />
+        <label class="field-label">الكود / المرجع</label>
+        <input id="fCode" class="input-ctrl" placeholder="مثال: RFQ-2026-101" />
 
-        <label style="font-size:12px;font-weight:700;">التفاصيل أو المواصفات</label>
-        <textarea id="recNotes" rows="3" placeholder="أدخل المواصفات الفنية، الكميات، أو ملاحظات المتابعة..."></textarea>
+        <label class="field-label">التفاصيل أو المواصفات</label>
+        <textarea id="fNotes" class="input-ctrl" rows="3" placeholder="مواصفات، كميات، أو ملاحظات..."></textarea>
 
-        <label style="font-size:12px;font-weight:700;">الحالة</label>
-        <input id="recStatus" value="قيد المتابعة" />
+        <label class="field-label">الحالة</label>
+        <select id="fStatus" class="input-ctrl">
+          <option value="قيد المتابعة">قيد المتابعة</option>
+          <option value="جديد">جديد</option>
+          <option value="مرسل">مرسل</option>
+          <option value="مكتمل">مكتمل</option>
+        </select>
 
-        <div class="modal-actions">
-          <button type="button" class="btn-cancel" onclick="closeAddModal()">إلغاء</button>
-          <button type="submit" class="btn-primary">حفظ</button>
+        <div class="modal-foot">
+          <button type="button" class="btn-ghost" onclick="closeFormModal()">إلغاء</button>
+          <button type="submit" class="btn-main">حفظ</button>
         </div>
       </form>
     </div>
   </div>
 
-  <div class="modal-bg" id="qrModalBg">
-    <div class="modal">
-      <h3 style="margin-top:0;">مسح أو إدخال رمز QR</h3>
-      <p class="qr-status" id="qrStatus">جاري تجهيز الكاميرا، أو يمكنك إدخال الكود أو رقم المرجع يدوياً بالأسفل.</p>
+  <!-- نافذة مسح أو إدخال QR -->
+  <div class="modal-backdrop" id="qrModal">
+    <div class="modal-box">
+      <h3 style="margin:0 0 6px;">مسح رمز QR أو البحث بالكود</h3>
+      <div id="qrHint" class="card-notes">وجّه الكاميرا نحو الكود أو اكتب رقم المرجع يدوياً.</div>
       <video id="qrVideo" playsinline muted></video>
-      <label style="font-size:12px;font-weight:700;">رمز QR أو رقم المرجع</label>
-      <input id="qrManualInput" placeholder="مثال: RFQ-2026-014 أو اسم المعدة..." />
-      <div class="modal-actions">
-        <button type="button" class="btn-cancel" onclick="closeQrModal()">إغلاق</button>
-        <button type="button" class="btn-primary" onclick="applyScannedQr()">بحث بالرمز</button>
+      <label class="field-label">الكود أو المرجع</label>
+      <input id="qrCodeInput" class="input-ctrl" placeholder="مثال: RFQ-2026-101 أو MX25-BFD" />
+      <div class="modal-foot">
+        <button type="button" class="btn-ghost" onclick="closeQrModal()">إغلاق</button>
+        <button type="button" class="btn-main" onclick="applyQrSearch()">بحث</button>
       </div>
     </div>
   </div>
 
   <script>
-    const STORAGE_KEY = "epm_business_hub_v4";
-    const PRESETS = {
-      enjaz: { primary: "#0a2540", primaryLight: "#133b63", accent: "#c59b27", bg: "#f4f6f9", card: "#ffffff" },
-      ocean: { primary: "#0f4c81", primaryLight: "#1d6fa5", accent: "#d97706", bg: "#f0f6fc", card: "#ffffff" },
-      emerald: { primary: "#065f46", primaryLight: "#047857", accent: "#eab308", bg: "#f2fbf7", card: "#ffffff" },
-      slate: { primary: "#1e293b", primaryLight: "#334155", accent: "#f59e0b", bg: "#eef2f6", card: "#ffffff" }
-    };
+    const VAULT_KEY = "epm_hub_clean_v1";
 
-    const defaultState = {
+    const initialVault = {
       lang: "ar",
       dark: false,
-      activeTab: "dashboard",
-      categoryFilter: "ALL",
-      editingId: null,
-      colors: { primary: "#0a2540", primaryLight: "#133b63", accent: "#c59b27", bg: "#f4f6f9", card: "#ffffff" },
+      view: "home",
+      statusFilter: "ALL",
+      editId: null,
+      palette: { navy: "#0e3a6d", gold: "#c59b27" },
       company: {
         name: "EPM • Enjaz Holdings",
         short: "EPM",
         sub: "Industrial & Energy Solutions",
-        tag: "ENGINEERING • PROCUREMENT • MAINTENANCE",
-        desc: "حلول هندسية متكاملة لقطاعات النفط والغاز، البتروكيماويات، الطاقة، والمبادلات الحرارية والمعدات الصناعية."
+        desc: "هندسة • توريدات • صيانة — مبادلات حرارية ومعدات صناعية"
       },
       records: [
-        { id: 1, type: "RFQ", title: "مبادلات حرارية لوحية TRANTER GLD 145", code: "RFQ-2026-101", notes: "300-310 لوح نشط + 36 احتياطي + 990 جوان", status: "جديد" },
-        { id: 2, type: "Technical", title: "مراجعة أبعاد وحرارات MX25-BFD", code: "TECH-2026-042", notes: "تدقيق بيانات التصميم الحراري وتوافق الجوانات", status: "قيد المراجعة" },
+        { id: 1, type: "RFQ", title: "مبادلات حرارية لوحية TRANTER GLD 145", code: "RFQ-2026-101", notes: "300-310 لوح نشط + 36 احتياطي + 990 جوان", status: "قيد المتابعة" },
+        { id: 2, type: "Technical", title: "مراجعة أبعاد وحرارات MX25-BFD", code: "TECH-2026-042", notes: "تدقيق التصميم الحراري وتوافق الجوانات", status: "قيد المتابعة" },
         { id: 3, type: "Quote", title: "عرض سعر ملفات تبريد وتسخين صناعية", code: "QT-2026-088", notes: "توريد وفحص هيدروستاتيكي كامل", status: "مرسل" },
-        { id: 4, type: "Order", title: "توريد وتركيب معدات محطة الطاقة", code: "PO-2026-019", notes: "مرحلة التسليم والمطابقة الفنية", status: "جاري التنفيذ" },
-        { id: 5, type: "Customer", title: "قطاع البتروكيماويات والطاقة", code: "CUST-01", notes: "عميل رئيسي - متابعة العقود السنوية", status: "نشط" },
-        { id: 6, type: "Followup", title: "تأكيد الجدول الزمني للتوريد مع المورد", code: "FU-07", notes: "متابعة شحنة القطع الفنية قبل نهاية الأسبوع", status: "عاجل" }
+        { id: 4, type: "Order", title: "توريد وتركيب معدات محطة الطاقة", code: "PO-2026-019", notes: "مرحلة التسليم والمطابقة الفنية", status: "مكتمل" },
+        { id: 5, type: "Customer", title: "قطاع البتروكيماويات والطاقة", code: "CUST-01", notes: "عميل رئيسي - عقود سنوية", status: "مكتمل" },
+        { id: 6, type: "Followup", title: "تأكيد جدول التوريد مع المورد", code: "FU-07", notes: "متابعة الشحنة قبل نهاية الأسبوع", status: "قيد المتابعة" }
       ]
     };
 
-    function cloneObj(data) {
-      return JSON.parse(JSON.stringify(data));
+    function cloneData(obj) {
+      return JSON.parse(JSON.stringify(obj));
     }
 
-    let state = loadState();
-    let qrStream = null;
-    let qrScanTimer = null;
+    let vault = loadVault();
+    let camStream = null;
+    let scanInterval = null;
 
-    function loadState() {
+    function loadVault() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return cloneObj(defaultState);
+        const raw = localStorage.getItem(VAULT_KEY);
+        if (!raw) return cloneData(initialVault);
         const parsed = JSON.parse(raw);
         return {
-          ...cloneObj(defaultState),
+          ...cloneData(initialVault),
           ...parsed,
-          colors: { ...PRESETS.enjaz, ...(parsed.colors || {}) },
-          company: { ...defaultState.company, ...(parsed.company || {}) },
-          records: Array.isArray(parsed.records) ? parsed.records : cloneObj(defaultState.records)
+          palette: { ...initialVault.palette, ...(parsed.palette || {}) },
+          company: { ...initialVault.company, ...(parsed.company || {}) },
+          records: Array.isArray(parsed.records) ? parsed.records : cloneData(initialVault.records)
         };
       } catch {
-        return cloneObj(defaultState);
+        return cloneData(initialVault);
       }
     }
 
-    function saveState() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      updateVaultStats();
-    }
-
-    function applyThemeAndColors() {
-      const root = document.documentElement;
-      const c = state.colors;
-      root.style.setProperty("--primary", c.primary);
-      root.style.setProperty("--primary-light", c.primaryLight || c.primary);
-      root.style.setProperty("--accent", c.accent);
-      if (!state.dark) {
-        root.style.setProperty("--bg", c.bg);
-        root.style.setProperty("--card", c.card);
-      } else {
-        root.style.setProperty("--bg", "#0b1120");
-        root.style.setProperty("--card", "#131c31");
-      }
-      document.body.classList.toggle("dark", Boolean(state.dark));
-      document.getElementById("themeBtn").textContent = state.dark ? "☀️" : "🌙";
-
-      document.getElementById("pickPrimary").value = c.primary;
-      document.getElementById("pickAccent").value = c.accent;
-      document.getElementById("pickBg").value = c.bg;
-      document.getElementById("pickCard").value = c.card;
-    }
-
-    function applyCompanyBranding() {
-      const comp = state.company;
-      document.getElementById("brandShort").textContent = (comp.short || "EPM").toUpperCase();
-      document.getElementById("headerCompanyName").textContent = comp.name;
-      document.getElementById("headerSubtitle").textContent = comp.sub;
-      document.getElementById("heroTag").textContent = comp.tag;
-      document.getElementById("heroCompanyTitle").textContent = comp.name;
-      document.getElementById("heroCompanyDesc").textContent = comp.desc;
-
-      document.getElementById("setCompanyName").value = comp.name;
-      document.getElementById("setCompanyShort").value = comp.short;
-      document.getElementById("setCompanySub").value = comp.sub;
-      document.getElementById("setCompanyDesc").value = comp.desc;
-    }
-
-    function toggleDarkMode() {
-      state.dark = !state.dark;
-      saveState();
-      applyThemeAndColors();
-    }
-
-    function toggleLang() {
-      state.lang = state.lang === "ar" ? "en" : "ar";
-      document.documentElement.lang = state.lang;
-      document.documentElement.dir = state.lang === "ar" ? "rtl" : "ltr";
-      document.getElementById("langBtn").textContent = state.lang === "ar" ? "EN" : "AR";
-      saveState();
-      renderAll();
-    }
-
-    function applyColorPreset(name) {
-      if (!PRESETS[name]) return;
-      state.colors = { ...PRESETS[name] };
-      saveState();
-      applyThemeAndColors();
-    }
-
-    function updateColorsFromPickers() {
-      state.colors.primary = document.getElementById("pickPrimary").value;
-      state.colors.primaryLight = state.colors.primary;
-      state.colors.accent = document.getElementById("pickAccent").value;
-      state.colors.bg = document.getElementById("pickBg").value;
-      state.colors.card = document.getElementById("pickCard").value;
-      saveState();
-      applyThemeAndColors();
-    }
-
-    function resetColors() {
-      state.colors = { ...PRESETS.enjaz };
-      state.dark = false;
-      saveState();
-      applyThemeAndColors();
-    }
-
-    function saveCompanySettings() {
-      state.company.name = document.getElementById("setCompanyName").value.trim() || "EPM • Enjaz Holdings";
-      state.company.short = (document.getElementById("setCompanyShort").value.trim() || "EPM").slice(0, 5);
-      state.company.sub = document.getElementById("setCompanySub").value.trim() || "Industrial & Energy Solutions";
-      state.company.desc = document.getElementById("setCompanyDesc").value.trim() || defaultState.company.desc;
-      saveState();
-      applyCompanyBranding();
-      alert(state.lang === "ar" ? "تم حفظ بيانات الشركة بنجاح" : "Company settings saved");
-    }
-
-    function switchTab(tabName, btnEl) {
-      state.activeTab = tabName;
-      saveState();
-      document.querySelectorAll("section[id^='tab-']").forEach((sec) => {
-        sec.classList.toggle("hidden", sec.id !== `tab-${tabName}`);
-      });
-      document.querySelectorAll("nav button").forEach((b) => b.classList.remove("active"));
-      if (btnEl) btnEl.classList.add("active");
-      renderAll();
-    }
-
-    function setCategoryFilter(cat, el) {
-      state.categoryFilter = cat;
-      document.querySelectorAll(".sub-pills .pill").forEach((p) => p.classList.remove("active"));
-      if (el) el.classList.add("active");
-      renderAll();
-    }
-
-    function openAddModal(editId = null) {
-      state.editingId = editId;
-      const modal = document.getElementById("modalBg");
-      if (editId) {
-        const rec = state.records.find((r) => r.id === editId);
-        if (!rec) return;
-        document.getElementById("modalTitle").textContent = "تعديل السجل";
-        document.getElementById("recType").value = rec.type;
-        document.getElementById("recTitle").value = rec.title;
-        document.getElementById("recCode").value = rec.code || "";
-        document.getElementById("recNotes").value = rec.notes || "";
-        document.getElementById("recStatus").value = rec.status || "قيد المتابعة";
-      } else {
-        document.getElementById("modalTitle").textContent = "إضافة سجل جديد";
-        document.getElementById("recType").value = "RFQ";
-        document.getElementById("recTitle").value = "";
-        document.getElementById("recCode").value = "";
-        document.getElementById("recNotes").value = "";
-        document.getElementById("recStatus").value = "قيد المتابعة";
-      }
-      modal.classList.add("open");
-    }
-
-    function closeAddModal() {
-      document.getElementById("modalBg").classList.remove("open");
-      state.editingId = null;
-    }
-
-    function saveRecord(e) {
-      e.preventDefault();
-      const payload = {
-        type: document.getElementById("recType").value,
-        title: document.getElementById("recTitle").value.trim(),
-        code: document.getElementById("recCode").value.trim(),
-        notes: document.getElementById("recNotes").value.trim(),
-        status: document.getElementById("recStatus").value.trim() || "قيد المتابعة"
-      };
-      if (!payload.title) return;
-
-      if (state.editingId) {
-        state.records = state.records.map((r) => (r.id === state.editingId ? { ...r, ...payload } : r));
-      } else {
-        state.records.unshift({ id: Date.now(), ...payload });
-      }
-      saveState();
-      closeAddModal();
-      renderAll();
-    }
-
-    function deleteRecord(id) {
-      if (!confirm("هل تريد حذف هذا السجل؟")) return;
-      state.records = state.records.filter((r) => r.id !== id);
-      saveState();
-      renderAll();
-    }
-
-    function syncData() {
-      saveState();
-      renderAll();
-      const btn = document.getElementById("syncBtn");
-      const oldText = btn.textContent;
-      btn.textContent = "✓";
-      setTimeout(() => { btn.textContent = oldText; }, 1000);
+    function persistVault() {
+      localStorage.setItem(VAULT_KEY, JSON.stringify(vault));
+      updateVaultCounter();
     }
 
     function getSimpleDate() {
@@ -995,135 +830,253 @@
       return `${year}-${month}-${day}`;
     }
 
-    function exportBackup() {
-      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+    function applyPalette(navyHex, goldHex) {
+      vault.palette = { navy: navyHex, gold: goldHex };
+      persistVault();
+      syncAppearance();
+    }
+
+    function toggleTheme() {
+      vault.dark = !vault.dark;
+      persistVault();
+      syncAppearance();
+    }
+
+    function toggleLang() {
+      vault.lang = vault.lang === "ar" ? "en" : "ar";
+      document.documentElement.lang = vault.lang;
+      document.documentElement.dir = vault.lang === "ar" ? "rtl" : "ltr";
+      document.getElementById("langBtn").textContent = vault.lang === "ar" ? "EN" : "AR";
+      persistVault();
+      renderView();
+    }
+
+    function syncAppearance() {
+      const root = document.documentElement;
+      root.style.setProperty("--navy", vault.palette.navy);
+      root.style.setProperty("--gold", vault.palette.gold);
+      document.body.classList.toggle("dark", Boolean(vault.dark));
+      document.getElementById("themeToggle").textContent = vault.dark ? "☀️" : "🌙";
+    }
+
+    function syncCompanyFields() {
+      const c = vault.company;
+      const shortCode = (c.short || "EPM").toUpperCase();
+      document.getElementById("brandBadge").textContent = shortCode;
+      document.getElementById("avatarInitials").textContent = shortCode;
+      document.getElementById("topCompanyName").textContent = c.name;
+      document.getElementById("topCompanySub").textContent = c.sub;
+      document.getElementById("heroName").textContent = c.name;
+      document.getElementById("heroDesc").textContent = c.desc;
+
+      document.getElementById("cfgName").value = c.name;
+      document.getElementById("cfgShort").value = c.short;
+      document.getElementById("cfgSub").value = c.sub;
+      document.getElementById("cfgDesc").value = c.desc;
+    }
+
+    function saveAccountSettings() {
+      vault.company = {
+        name: document.getElementById("cfgName").value.trim() || "EPM • Enjaz Holdings",
+        short: (document.getElementById("cfgShort").value.trim() || "EPM").slice(0, 5),
+        sub: document.getElementById("cfgSub").value.trim() || "Industrial & Energy Solutions",
+        desc: document.getElementById("cfgDesc").value.trim() || initialVault.company.desc
+      };
+      persistVault();
+      syncCompanyFields();
+      alert("تم حفظ بيانات الشركة");
+    }
+
+    function switchView(viewName, btn) {
+      vault.view = viewName;
+      persistVault();
+      document.querySelectorAll("section[id^='view-']").forEach((sec) => {
+        sec.classList.toggle("hidden", sec.id !== `view-${viewName}`);
+      });
+      document.querySelectorAll(".bottom-nav button").forEach((b) => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      renderView();
+    }
+
+    function setStatusFilter(filterVal, btn) {
+      vault.statusFilter = filterVal;
+      document.querySelectorAll(".seg-btn").forEach((b) => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      renderView();
+    }
+
+    function openFormModal(presetType = null, editId = null) {
+      vault.editId = editId;
+      const modal = document.getElementById("formModal");
+      if (editId) {
+        const item = vault.records.find((r) => r.id === editId);
+        if (!item) return;
+        document.getElementById("formTitle").textContent = "تعديل السجل";
+        document.getElementById("fType").value = item.type;
+        document.getElementById("fTitle").value = item.title;
+        document.getElementById("fCode").value = item.code || "";
+        document.getElementById("fNotes").value = item.notes || "";
+        document.getElementById("fStatus").value = item.status || "قيد المتابعة";
+      } else {
+        document.getElementById("formTitle").textContent = "إضافة سجل جديد";
+        document.getElementById("fType").value = presetType || "RFQ";
+        document.getElementById("fTitle").value = "";
+        document.getElementById("fCode").value = "";
+        document.getElementById("fNotes").value = "";
+        document.getElementById("fStatus").value = "قيد المتابعة";
+      }
+      modal.classList.add("open");
+    }
+
+    function closeFormModal() {
+      document.getElementById("formModal").classList.remove("open");
+      vault.editId = null;
+    }
+
+    function submitRecord(e) {
+      e.preventDefault();
+      const row = {
+        type: document.getElementById("fType").value,
+        title: document.getElementById("fTitle").value.trim(),
+        code: document.getElementById("fCode").value.trim(),
+        notes: document.getElementById("fNotes").value.trim(),
+        status: document.getElementById("fStatus").value
+      };
+      if (!row.title) return;
+
+      if (vault.editId) {
+        vault.records = vault.records.map((r) => (r.id === vault.editId ? { ...r, ...row } : r));
+      } else {
+        vault.records.unshift({ id: Date.now(), ...row });
+      }
+      persistVault();
+      closeFormModal();
+      renderView();
+    }
+
+    function removeRecord(id) {
+      if (!confirm("حذف هذا السجل؟")) return;
+      vault.records = vault.records.filter((r) => r.id !== id);
+      persistVault();
+      renderView();
+    }
+
+    function quickSync() {
+      persistVault();
+      renderView();
+      const btn = document.getElementById("syncBtn");
+      const prev = btn.textContent;
+      btn.textContent = "✓";
+      setTimeout(() => { btn.textContent = prev; }, 900);
+    }
+
+    function exportVault() {
+      const blob = new Blob([JSON.stringify(vault, null, 2)], { type: "application/json" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = `epm-business-hub-backup-${getSimpleDate()}.json`;
+      a.download = `epm-hub-backup-${getSimpleDate()}.json`;
       a.click();
       URL.revokeObjectURL(url);
     }
 
-    function importBackup(event) {
-      const file = event.target.files?.[0];
+    function importVault(evt) {
+      const file = evt.target.files?.[0];
       if (!file) return;
       const reader = new FileReader();
       reader.onload = () => {
         try {
-          const imported = JSON.parse(reader.result);
-          if (!Array.isArray(imported.records)) throw new Error("Invalid format");
-          state = {
-            ...cloneObj(defaultState),
-            ...imported,
-            colors: { ...PRESETS.enjaz, ...(imported.colors || {}) },
-            company: { ...defaultState.company, ...(imported.company || {}) }
+          const incoming = JSON.parse(reader.result);
+          if (!Array.isArray(incoming.records)) throw new Error("Invalid vault");
+          vault = {
+            ...cloneData(initialVault),
+            ...incoming,
+            palette: { ...initialVault.palette, ...(incoming.palette || {}) },
+            company: { ...initialVault.company, ...(incoming.company || {}) }
           };
-          saveState();
-          applyThemeAndColors();
-          applyCompanyBranding();
-          renderAll();
+          persistVault();
+          syncAppearance();
+          syncCompanyFields();
+          renderView();
           alert("تم استيراد النسخة الاحتياطية بنجاح");
         } catch {
-          alert("تعذر قراءة ملف النسخة الاحتياطية");
+          alert("تعذر استيراد الملف");
         }
       };
       reader.readAsText(file);
-      event.target.value = "";
+      evt.target.value = "";
     }
 
-    function updateVaultStats() {
-      const el = document.getElementById("vaultStats");
-      if (!el) return;
-      el.textContent = `إجمالي السجلات المحفوظة محلياً: ${state.records.length}`;
+    function updateVaultCounter() {
+      const el = document.getElementById("vaultCount");
+      if (el) el.textContent = `عدد السجلات المحفوظة: ${vault.records.length}`;
     }
 
-    async function openQrScanner() {
-      const modal = document.getElementById("qrModalBg");
-      const statusEl = document.getElementById("qrStatus");
-      const videoEl = document.getElementById("qrVideo");
-      document.getElementById("qrManualInput").value = "";
+    async function openQrModal() {
+      const modal = document.getElementById("qrModal");
+      const hint = document.getElementById("qrHint");
+      const video = document.getElementById("qrVideo");
+      document.getElementById("qrCodeInput").value = "";
       modal.classList.add("open");
 
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-        statusEl.textContent = "الكاميرا غير مدعومة في هذا العرض؛ أدخل الكود أو رقم المرجع يدوياً للبحث.";
-        videoEl.classList.add("hidden");
+        hint.textContent = "الكاميرا غير متاحة هنا؛ أدخل رقم المرجع أو الكود يدوياً للبحث.";
+        video.classList.add("hidden");
         return;
       }
 
       try {
-        videoEl.classList.remove("hidden");
-        statusEl.textContent = "جاري تشغيل الكاميرا...";
-        qrStream = await navigator.mediaDevices.getUserMedia({
+        video.classList.remove("hidden");
+        hint.textContent = "جاري تشغيل الكاميرا...";
+        camStream = await navigator.mediaDevices.getUserMedia({
           video: { facingMode: { ideal: "environment" } },
           audio: false
         });
-        videoEl.srcObject = qrStream;
-        await videoEl.play();
-        statusEl.textContent = "وجّه الكاميرا نحو رمز QR أو اكتب الكود يدوياً بالأسفل.";
+        video.srcObject = camStream;
+        await video.play();
+        hint.textContent = "وجّه الكاميرا نحو QR أو اكتب الكود يدوياً.";
 
         if ("BarcodeDetector" in window) {
           const detector = new BarcodeDetector({ formats: ["qr_code", "code_128", "ean_13"] });
-          qrScanTimer = setInterval(async () => {
-            if (!videoEl.srcObject || videoEl.readyState < 2) return;
+          scanInterval = setInterval(async () => {
+            if (!video.srcObject || video.readyState < 2) return;
             try {
-              const codes = await detector.detect(videoEl);
-              if (codes && codes.length > 0 && codes[0].rawValue) {
-                document.getElementById("qrManualInput").value = codes[0].rawValue;
-                applyScannedQr();
+              const found = await detector.detect(video);
+              if (found && found.length > 0 && found[0].rawValue) {
+                document.getElementById("qrCodeInput").value = found[0].rawValue;
+                applyQrSearch();
               }
             } catch {}
           }, 450);
         }
       } catch {
-        statusEl.textContent = "تعذر الوصول للكاميرا؛ يمكنك إدخال الكود يدوياً أو تفعيل إذن الكاميرا من إعدادات الهاتف.";
-        videoEl.classList.add("hidden");
+        hint.textContent = "تعذر تشغيل الكاميرا؛ يمكنك إدخال الكود يدوياً.";
+        video.classList.add("hidden");
       }
     }
 
     function closeQrModal() {
-      if (qrScanTimer) {
-        clearInterval(qrScanTimer);
-        qrScanTimer = null;
+      if (scanInterval) {
+        clearInterval(scanInterval);
+        scanInterval = null;
       }
-      if (qrStream) {
-        qrStream.getTracks().forEach((t) => t.stop());
-        qrStream = null;
+      if (camStream) {
+        camStream.getTracks().forEach((t) => t.stop());
+        camStream = null;
       }
-      const videoEl = document.getElementById("qrVideo");
-      videoEl.srcObject = null;
-      document.getElementById("qrModalBg").classList.remove("open");
+      document.getElementById("qrVideo").srcObject = null;
+      document.getElementById("qrModal").classList.remove("open");
     }
 
-    function applyScannedQr() {
-      const code = document.getElementById("qrManualInput").value.trim();
+    function applyQrSearch() {
+      const val = document.getElementById("qrCodeInput").value.trim();
       closeQrModal();
-      if (!code) return;
-      const searchInput = document.getElementById("searchInput");
-      searchInput.value = code;
-      renderAll();
+      if (!val) return;
+      document.getElementById("searchBox").value = val;
+      renderView();
     }
 
-    function renderCard(item) {
-      return `
-        <div class="card">
-          <div class="card-top">
-            <div class="card-title">${escapeHtml(item.title)}</div>
-            ${item.code ? `<span class="card-code">${escapeHtml(item.code)}</span>` : ""}
-          </div>
-          ${item.notes ? `<div class="card-sub">${escapeHtml(item.notes)}</div>` : ""}
-          <div class="card-footer">
-            <span class="badge">${escapeHtml(item.status || "نشط")} • ${escapeHtml(item.type)}</span>
-            <div class="card-actions">
-              <button type="button" class="btn-sm" onclick="openAddModal(${item.id})">تعديل</button>
-              <button type="button" class="btn-sm del" onclick="deleteRecord(${item.id})">حذف</button>
-            </div>
-          </div>
-        </div>
-      `;
-    }
-
-    function escapeHtml(str) {
+    function esc(str) {
       return String(str || "")
         .replace(/&/g, "&amp;")
         .replace(/</g, "&lt;")
@@ -1131,56 +1084,64 @@
         .replace(/"/g, "&quot;");
     }
 
-    function renderAll() {
-      const q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
-      const filtered = state.records.filter((r) => {
-        if (!q) return true;
-        return [r.title, r.code, r.notes, r.type, r.status].some((f) =>
-          String(f || "").toLowerCase().includes(q)
+    function drawCard(item) {
+      const isPending = item.status === "قيد المتابعة" || item.status === "جديد";
+      return `
+        <div class="card">
+          <div class="card-head">
+            <div class="card-title">${esc(item.title)}</div>
+            ${item.code ? `<span class="code-tag">${esc(item.code)}</span>` : ""}
+          </div>
+          ${item.notes ? `<div class="card-notes">${esc(item.notes)}</div>` : ""}
+          <div class="card-foot">
+            <span class="status-pill ${isPending ? "pending" : ""}">${esc(item.status)} • ${esc(item.type)}</span>
+            <div class="card-btns">
+              <button type="button" class="mini-btn" onclick="openFormModal(null, ${item.id})">تعديل</button>
+              <button type="button" class="mini-btn del" onclick="removeRecord(${item.id})">حذف</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderView() {
+      const query = (document.getElementById("searchBox").value || "").trim().toLowerCase();
+
+      const bySearch = vault.records.filter((r) => {
+        if (!query) return true;
+        return [r.title, r.code, r.notes, r.type, r.status].some((v) =>
+          String(v || "").toLowerCase().includes(query)
         );
       });
 
-      const rfqCount = state.records.filter((r) => r.type === "RFQ" || r.type === "Technical").length;
-      const quoteCount = state.records.filter((r) => r.type === "Quote").length;
-      const orderCount = state.records.filter((r) => r.type === "Order").length;
-      const taskCount = state.records.filter((r) => r.type === "Followup").length;
-
-      document.getElementById("statRfqs").textContent = rfqCount;
-      document.getElementById("statQuotes").textContent = quoteCount;
-      document.getElementById("statOrders").textContent = orderCount;
-      document.getElementById("statTasks").textContent = taskCount;
-
-      const emptyMsg = `<div class="card"><div class="card-sub">لا توجد سجلات مطابقة.</div></div>`;
-
-      document.getElementById("latestList").innerHTML =
-        filtered.slice(0, 6).map(renderCard).join("") || emptyMsg;
-
-      const rfqItems = filtered.filter((r) => {
-        if (state.categoryFilter === "ALL") return r.type === "RFQ" || r.type === "Technical";
-        return r.type === state.categoryFilter;
+      const byStatus = bySearch.filter((r) => {
+        if (vault.statusFilter === "ALL") return true;
+        const done = r.status === "مكتمل" || r.status === "مرسل";
+        return vault.statusFilter === "DONE" ? done : !done;
       });
-      document.getElementById("rfqsList").innerHTML = rfqItems.map(renderCard).join("") || emptyMsg;
 
-      const dealItems = filtered.filter((r) => r.type === "Quote" || r.type === "Order");
-      document.getElementById("dealsList").innerHTML = dealItems.map(renderCard).join("") || emptyMsg;
+      document.getElementById("kpiTotal").textContent = vault.records.length;
+      document.getElementById("kpiRfq").textContent = vault.records.filter((r) => r.type === "RFQ" || r.type === "Technical").length;
+      document.getElementById("kpiQuote").textContent = vault.records.filter((r) => r.type === "Quote").length;
+      document.getElementById("kpiOrder").textContent = vault.records.filter((r) => r.type === "Order").length;
+      document.getElementById("kpiTask").textContent = vault.records.filter((r) => r.type === "Followup").length;
 
-      const custItems = filtered.filter((r) => r.type === "Customer");
-      document.getElementById("customersList").innerHTML = custItems.map(renderCard).join("") || emptyMsg;
+      const emptyCard = `<div class="card"><div class="card-notes">لا توجد سجلات مطابقة.</div></div>`;
 
-      const taskItems = filtered.filter((r) => r.type === "Followup");
-      document.getElementById("followupsList").innerHTML = taskItems.map(renderCard).join("") || emptyMsg;
+      document.getElementById("homeFeed").innerHTML = byStatus.map(drawCard).join("") || emptyCard;
+      document.getElementById("rfqsFeed").innerHTML =
+        bySearch.filter((r) => r.type === "RFQ" || r.type === "Technical").map(drawCard).join("") || emptyCard;
+      document.getElementById("dealsFeed").innerHTML =
+        bySearch.filter((r) => r.type === "Quote" || r.type === "Order").map(drawCard).join("") || emptyCard;
+      document.getElementById("networkFeed").innerHTML =
+        bySearch.filter((r) => r.type === "Customer" || r.type === "Followup").map(drawCard).join("") || emptyCard;
 
-      updateVaultStats();
+      updateVaultCounter();
     }
 
-    try {
-      applyThemeAndColors();
-      applyCompanyBranding();
-      renderAll();
-    } catch (e) {
-      console.error("Startup error:", e);
-    }
+    syncAppearance();
+    syncCompanyFields();
+    renderView();
   </script>
 </body>
-         </html>
- 
+</html>
