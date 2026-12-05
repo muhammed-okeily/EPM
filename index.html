@@ -1,4 +1,4 @@
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
@@ -706,9 +706,8 @@
     <button type="button" onclick="switchTab('customers', this)" id="navCust">العملاء</button>
     <button type="button" onclick="switchTab('followups', this)" id="navTasks">المتابعة</button>
     <button type="button" onclick="switchTab('settings', this)" id="navSet">الإعدادات</button>
-      </nav>
-  
-  <div class="modal-bg" id="modalBg">
+ </nav>
+   <div class="modal-bg" id="modalBg">
     <div class="modal">
       <h3 id="modalTitle" style="margin-top:0;">إضافة سجل جديد</h3>
       <form onsubmit="saveRecord(event)">
@@ -988,12 +987,20 @@
       setTimeout(() => { btn.textContent = oldText; }, 1000);
     }
 
+    function getSimpleDate() {
+      const d = new Date();
+      const year = d.getFullYear();
+      const month = String(d.getMonth() + 1).padStart(2, "0");
+      const day = String(d.getDate()).padStart(2, "0");
+      return `${year}-${month}-${day}`;
+    }
+
     function exportBackup() {
       const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = `epm-business-hub-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      a.download = `epm-business-hub-backup-${getSimpleDate()}.json`;
       a.click();
       URL.revokeObjectURL(url);
     }
@@ -1173,14 +1180,7 @@
     } catch (e) {
       console.error("Startup error:", e);
     }
-   function getSimpleDate() {
-  const d = new Date();
-  const year = d.getFullYear();
-  const month = String(d.getMonth() + 1).padStart(2, "0");
-  const day = String(d.getDate()).padStart(2, "0");
-  return `${year}-${month}-${day}`; // مثال: 2026-12-05
-   }
-   
   </script>
 </body>
-</html>
+         </html>
+ 
