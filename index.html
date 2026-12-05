@@ -1,0 +1,2070 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Business Hub</title>
+  <style>
+    :root {
+      --navy: #0e3a6d;
+      --navy-soft: rgba(14, 58, 109, 0.09);
+      --gold: #c59b27;
+      --bg: #eef1f5;
+      --surface: #ffffff;
+      --text: #162233;
+      --muted: #6c7a8d;
+      --line: #dce3ec;
+      --ok-bg: #e3f5ea;
+      --ok-text: #166534;
+      --warn-bg: #fff4d6;
+      --warn-text: #92400e;
+      --danger-bg: #fee2e2;
+      --danger-text: #b91c1c;
+      --radius: 14px;
+      --shadow: 0 8px 24px rgba(14, 58, 109, 0.08);
+    }
+
+    body.dark {
+      --bg: #0a1220;
+      --surface: #121d33;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --line: #223252;
+      --navy-soft: rgba(59, 130, 246, 0.14);
+      --ok-bg: rgba(22, 101, 52, 0.35);
+      --ok-text: #86efac;
+      --warn-bg: rgba(180, 83, 9, 0.35);
+      --warn-text: #fde68a;
+      --danger-bg: rgba(185, 28, 28, 0.32);
+      --danger-text: #fca5a5;
+      --shadow: 0 10px 26px rgba(0, 0, 0, 0.4);
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 84px;
+      transition: background 0.25s, color 0.25s;
+    }
+
+    .top-bar {
+      background: var(--navy);
+      color: #fff;
+      padding: 13px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      box-shadow: 0 3px 12px rgba(9, 38, 72, 0.22);
+    }
+
+    .top-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .logo-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: #fff;
+      color: var(--navy);
+      font-weight: 900;
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid var(--gold);
+      flex-shrink: 0;
+    }
+
+    .top-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 800;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .top-sub {
+      font-size: 11px;
+      opacity: 0.85;
+      white-space: nowrap;
+    }
+
+    .top-actions {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: 8px;
+      padding: 6px 9px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 14px;
+    }
+
+    .search-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .search-input {
+      flex: 1;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 14px;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--navy);
+    }
+
+    .qr-trigger {
+      background: var(--navy);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 0 14px;
+      font-weight: 800;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .summary-hero {
+      background: var(--navy);
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 18px 16px 46px;
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+
+    .avatar-circle {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.16);
+      border: 2px solid rgba(255, 255, 255, 0.45);
+      margin: 0 auto 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      font-weight: 900;
+    }
+
+    .hero-name {
+      font-size: 17px;
+      font-weight: 800;
+      margin: 0;
+    }
+
+    .hero-role {
+      font-size: 12px;
+      opacity: 0.85;
+      margin-top: 3px;
+    }
+
+    .floating-kpi-box {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      margin: -32px 10px 14px;
+      padding: 14px;
+      box-shadow: var(--shadow);
+      position: relative;
+      z-index: 5;
+    }
+
+    .kpi-top-label {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .kpi-main-val {
+      font-size: 24px;
+      font-weight: 900;
+      color: var(--navy);
+      text-align: center;
+      margin: 4px 0 10px;
+    }
+
+    body.dark .kpi-main-val {
+      color: #93c5fd;
+    }
+
+    .kpi-mini-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      text-align: center;
+      border-top: 1px solid var(--line);
+      padding-top: 10px;
+    }
+
+    .mini-num {
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    .mini-lbl {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .quick-strip {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .quick-item {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 10px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    .quick-dot {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--navy-soft);
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 14px;
+    }
+
+    body.dark .quick-dot {
+      color: #93c5fd;
+    }
+
+    .quick-text {
+      font-size: 11px;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .seg-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 4px;
+      gap: 4px;
+      margin-bottom: 12px;
+    }
+
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 8px 6px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .seg-btn.active {
+      background: var(--navy);
+      color: #fff;
+    }
+
+    .section-heading {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--muted);
+      margin: 12px 2px 8px;
+    }
+
+    .toolbar-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 10px;
+      box-shadow: 0 3px 12px rgba(14, 58, 109, 0.05);
+    }
+
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 800;
+      word-break: break-word;
+    }
+
+    .code-tag {
+      background: var(--navy-soft);
+      color: var(--navy);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    body.dark .code-tag {
+      color: #93c5fd;
+    }
+
+    .card-notes {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 6px;
+      line-height: 1.5;
+      word-break: break-word;
+    }
+
+    .link-pill {
+      display: inline-block;
+      margin-top: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--navy);
+      background: var(--navy-soft);
+      padding: 4px 10px;
+      border-radius: 8px;
+      text-decoration: none;
+      word-break: break-all;
+    }
+
+    body.dark .link-pill {
+      color: #93c5fd;
+    }
+
+    .card-foot {
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .status-pill {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--ok-bg);
+      color: var(--ok-text);
+    }
+
+    .status-pill.pending {
+      background: var(--warn-bg);
+      color: var(--warn-text);
+    }
+
+    .card-btns {
+      display: flex;
+      gap: 6px;
+      margin-inline-start: auto;
+      flex-wrap: wrap;
+    }
+
+    .mini-btn {
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--text);
+      border-radius: 7px;
+      padding: 4px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .mini-btn.primary {
+      background: var(--navy);
+      color: #fff;
+      border-color: transparent;
+    }
+
+    .mini-btn.del {
+      background: var(--danger-bg);
+      color: var(--danger-text);
+      border-color: transparent;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    .input-ctrl {
+      width: 100%;
+      padding: 10px 12px;
+      margin-top: 5px;
+      border-radius: 9px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 14px;
+    }
+
+    .palette-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin: 10px 0 12px;
+    }
+
+    .swatch-btn {
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--text);
+      border-radius: 9px;
+      padding: 8px 6px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+
+    .dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .color-picker-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .picker-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      padding: 8px 10px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .picker-card input[type="color"] {
+      width: 32px;
+      height: 26px;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .fab-add {
+      position: fixed;
+      bottom: 72px;
+      inset-inline-end: 16px;
+      background: var(--navy);
+      color: #fff;
+      border: 2px solid var(--gold);
+      border-radius: 999px;
+      padding: 11px 18px;
+      font-size: 13px;
+      font-weight: 800;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      z-index: 25;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--surface);
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-around;
+      padding: 6px 4px;
+      z-index: 30;
+    }
+
+    .bottom-nav button {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 6px 6px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .bottom-nav button.active {
+      color: var(--navy);
+      background: var(--navy-soft);
+    }
+
+    body.dark .bottom-nav button.active {
+      color: #93c5fd;
+    }
+
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(9, 20, 38, 0.65);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--surface);
+      color: var(--text);
+      width: 100%;
+      max-width: 440px;
+      border-radius: var(--radius);
+      padding: 18px;
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal-foot {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn-main {
+      background: var(--navy);
+      color: #fff;
+      border: none;
+      border-radius: 9px;
+      padding: 9px 15px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-ghost {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      padding: 9px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    #qrVideo {
+      width: 100%;
+      border-radius: 10px;
+      background: #000;
+      max-height: 230px;
+      object-fit: cover;
+      margin: 8px 0;
+    }
+
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <header class="top-bar">
+    <div class="top-left">
+      <div class="logo-badge" id="brandBadge">EPM</div>
+      <div>
+        <h1 class="top-title" id="topCompanyName">EPM • Enjaz Holdings</h1>
+        <div class="top-sub"><span id="topCompanySub">Industrial & Energy Solutions</span> • <span id="liveClock">--:--</span></div>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button type="button" class="icon-btn" onclick="toggleTheme()" id="themeToggle">🌙</button>
+      <button type="button" class="icon-btn" onclick="quickSync()" id="syncBtn">مزامنة</button>
+      <button type="button" class="icon-btn" onclick="toggleLang()" id="langBtn">EN</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="search-row">
+      <input id="searchBox" class="search-input" oninput="renderView()" placeholder="بحث بالاسم، رقم RFQ، أو المواصفات..." />
+      <button type="button" class="qr-trigger" onclick="openQrModal()" id="qrBtnLabel">📷 QR</button>
+    </div>
+
+    <!-- الرئيسية -->
+    <section id="view-home">
+      <div class="summary-hero">
+        <div class="avatar-circle" id="avatarInitials">EPM</div>
+        <h2 class="hero-name" id="heroName">EPM • Enjaz Holdings</h2>
+        <div class="hero-role" id="heroDesc">هندسة • توريدات • صيانة — مبادلات حرارية ومعدات صناعية</div>
+      </div>
+
+      <div class="floating-kpi-box">
+        <div class="kpi-top-label"><span id="lblTotalActive">إجمالي السجلات النشطة</span> • <span id="heroDateBadge"></span></div>
+        <div class="kpi-main-val" id="kpiTotal">0</div>
+        <div class="kpi-mini-grid">
+          <div><div class="mini-num" id="kpiRfq">0</div><div class="mini-lbl" id="lblMiniRfq">RFQs</div></div>
+          <div><div class="mini-num" id="kpiQuote">0</div><div class="mini-lbl" id="lblMiniQuote">عروض</div></div>
+          <div><div class="mini-num" id="kpiOrder">0</div><div class="mini-lbl" id="lblMiniOrder">أوامر</div></div>
+          <div><div class="mini-num" id="kpiTask">0</div><div class="mini-lbl" id="lblMiniTask">متابعة</div></div>
+        </div>
+      </div>
+
+      <div class="quick-strip">
+        <button type="button" class="quick-item" onclick="openFormModal('RFQ')"><span class="quick-dot">+</span><span class="quick-text" id="qRfq">طلب RFQ</span></button>
+        <button type="button" class="quick-item" onclick="openFormModal('Quote')"><span class="quick-dot">₪</span><span class="quick-text" id="qQuote">عرض سعر</span></button>
+        <button type="button" class="quick-item" onclick="openFormModal('Order')"><span class="quick-dot">⇄</span><span class="quick-text" id="qOrder">أمر توريد</span></button>
+        <button type="button" class="quick-item" onclick="openQrModal()"><span class="quick-dot">QR</span><span class="quick-text" id="qScan">مسح QR</span></button>
+        <button type="button" class="quick-item" onclick="document.getElementById('contactFileInput').click()"><span class="quick-dot">↑</span><span class="quick-text" id="qUploadContacts">رفع Contacts</span></button>
+      </div>
+
+      <div class="seg-tabs">
+        <button type="button" class="seg-btn active" onclick="setStatusFilter('ALL', this)" id="segAll">الكل</button>
+        <button type="button" class="seg-btn" onclick="setStatusFilter('ACTIVE', this)" id="segActive">قيد المتابعة</button>
+        <button type="button" class="seg-btn" onclick="setStatusFilter('DONE', this)" id="segDone">مكتمل / مرسل</button>
+      </div>
+
+      <div class="section-heading" id="secHome">أحدث المعاملات والطلبات</div>
+      <div id="homeFeed"></div>
+    </section>
+
+    <!-- الطلبات -->
+    <section id="view-rfqs" class="hidden">
+      <div class="section-heading" id="secRfqs">طلبات الأسعار والدراسات الفنية</div>
+      <div id="rfqsFeed"></div>
+    </section>
+
+    <!-- العروض -->
+    <section id="view-deals" class="hidden">
+      <div class="section-heading" id="secDeals">عروض الأسعار وأوامر التوريد</div>
+      <div id="dealsFeed"></div>
+    </section>
+
+    <!-- العملاء وجهات الاتصال -->
+    <section id="view-network" class="hidden">
+      <div class="section-heading" id="secNetwork">العملاء وجهات الاتصال (Contacts)</div>
+      <div class="toolbar-row">
+        <button type="button" class="btn-main" onclick="document.getElementById('contactFileInput').click()" id="btnImportContacts">📤 رفع ملف جهات اتصال (VCF / CSV)</button>
+        <button type="button" class="btn-ghost" onclick="exportContactsVcf()" id="btnExportVcf">📥 تحميل ملف VCF</button>
+        <button type="button" class="btn-ghost" onclick="exportContactsCsv()" id="btnExportCsv">📊 تحميل ملف CSV</button>
+        <button type="button" class="btn-ghost" onclick="openFormModal('Customer')" id="btnAddContact">+ جهة اتصال</button>
+      </div>
+      <div id="networkFeed"></div>
+    </section>
+
+    <!-- الروابط المحفوظة من QR -->
+    <section id="view-links" class="hidden">
+      <div class="section-heading" id="secLinks">الروابط والأكواد المحفوظة (QR Links)</div>
+      <div class="toolbar-row">
+        <button type="button" class="btn-main" onclick="openQrModal()" id="btnScanNewQr">📷 مسح QR جديد</button>
+        <button type="button" class="btn-ghost" onclick="openFormModal('Link')" id="btnAddManualLink">+ إضافة رابط يدوياً</button>
+      </div>
+      <div id="linksFeed"></div>
+    </section>
+
+    <!-- الحساب -->
+    <section id="view-account" class="hidden">
+      <div class="card">
+        <h3 style="margin:0 0 6px;font-size:15px;" id="hdrPalette">المظهر والألوان</h3>
+        <div class="palette-row">
+          <button type="button" class="swatch-btn" onclick="applyPalette('#0e3a6d','#c59b27','#eef1f5','#ffffff')" id="palNavy"><span class="dot" style="background:#0e3a6d"></span>كحلي</button>
+          <button type="button" class="swatch-btn" onclick="applyPalette('#0f4c81','#d97706','#f0f6fc','#ffffff')" id="palBlue"><span class="dot" style="background:#0f4c81"></span>أزرق</button>
+          <button type="button" class="swatch-btn" onclick="applyPalette('#065f46','#eab308','#f2fbf7','#ffffff')" id="palGreen"><span class="dot" style="background:#065f46"></span>أخضر</button>
+          <button type="button" class="swatch-btn" onclick="applyPalette('#1e293b','#f59e0b','#eef2f6','#ffffff')" id="palSlate"><span class="dot" style="background:#1e293b"></span>فولاذي</button>
+        </div>
+
+        <div class="color-picker-grid">
+          <label class="picker-card">
+            <span id="lblPickNavy">الأساسي (Primary)</span>
+            <input type="color" id="pickNavy" onchange="syncCustomColors()" />
+          </label>
+          <label class="picker-card">
+            <span id="lblPickGold">التمييز (Gold)</span>
+            <input type="color" id="pickGold" onchange="syncCustomColors()" />
+          </label>
+          <label class="picker-card">
+            <span id="lblPickBg">الخلفية (BG)</span>
+            <input type="color" id="pickBg" onchange="syncCustomColors()" />
+          </label>
+          <label class="picker-card">
+            <span id="lblPickSurface">البطاقات (Card)</span>
+            <input type="color" id="pickSurface" onchange="syncCustomColors()" />
+          </label>
+        </div>
+
+        <button type="button" class="btn-ghost" onclick="resetPalette()" id="btnResetPalette">استعادة الألوان الافتراضية</button>
+      </div>
+
+      <div class="card">
+        <h3 style="margin:0 0 6px;font-size:15px;" id="hdrCompany">إعدادات الشركة</h3>
+        <label class="field-label" id="lblCfgName">اسم الشركة</label>
+        <input id="cfgName" class="input-ctrl" />
+
+        <label class="field-label" id="lblCfgShort">الاختصار (Logo)</label>
+        <input id="cfgShort" class="input-ctrl" maxlength="5" />
+
+        <label class="field-label" id="lblCfgSub">الوصف الفرعي</label>
+        <input id="cfgSub" class="input-ctrl" />
+
+        <label class="field-label" id="lblCfgDesc">نبذة مختصرة</label>
+        <input id="cfgDesc" class="input-ctrl" />
+
+        <div class="modal-foot">
+          <button type="button" class="btn-main" onclick="saveAccountSettings()" id="btnSaveCfg">حفظ الإعدادات</button>
+        </div>
+      </div>
+
+      <input type="file" id="contactFileInput" accept=".vcf,.csv,.txt,text/vcard,text/csv" class="hidden" onchange="importContactsFile(event)" />
+    </section>
+  </main>
+
+  <button type="button" class="fab-add" onclick="openFormModal()" id="fabBtn">+ إضافة</button>
+
+  <nav class="bottom-nav">
+    <button type="button" class="active" onclick="switchView('home', this)" id="navHome">الرئيسية</button>
+    <button type="button" onclick="switchView('rfqs', this)" id="navRfqs">الطلبات</button>
+    <button type="button" onclick="switchView('deals', this)" id="navDeals">العروض</button>
+    <button type="button" onclick="switchView('network', this)" id="navNetwork">العملاء</button>
+    <button type="button" onclick="switchView('links', this)" id="navLinks">روابط QR</button>
+    <button type="button" onclick="switchView('account', this)" id="navAccount">الحساب</button>
+  </nav>
+
+  <!-- نافذة إضافة وتعديل السجلات -->
+  <div class="modal-backdrop" id="formModal">
+    <div class="modal-box">
+      <h3 id="formTitle" style="margin:0 0 8px;">إضافة سجل جديد</h3>
+      <form onsubmit="submitRecord(event)">
+        <label class="field-label" id="lblFType">النوع</label>
+        <select id="fType" class="input-ctrl">
+          <option value="RFQ" id="optRfq">طلب سعر / RFQ</option>
+          <option value="Technical" id="optTech">دراسة فنية / Technical</option>
+          <option value="Quote" id="optQuote">عرض سعر / Quote</option>
+          <option value="Order" id="optOrder">أمر توريد / Order</option>
+          <option value="Customer" id="optCust">عميل / جهة اتصال (Contact)</option>
+          <option value="Followup" id="optFollow">متابعة / Follow-up</option>
+          <option value="Link" id="optLink">رابط / كود QR (Link)</option>
+        </select>
+
+        <label class="field-label" id="lblFTitle">العنوان أو الاسم</label>
+        <input id="fTitle" class="input-ctrl" required placeholder="مثال: مبادل حراري TRANTER GLD 145" />
+
+        <label class="field-label" id="lblFCode">الكود / رقم الهاتف / المرجع</label>
+        <input id="fCode" class="input-ctrl" placeholder="مثال: RFQ-2026-101 أو 010xxxxxxx" />
+
+        <label class="field-label" id="lblFUrl">الرابط أو البريد الإلكتروني (URL / Email)</label>
+        <input id="fUrl" class="input-ctrl" placeholder="https://... أو name@company.com" />
+
+        <label class="field-label" id="lblFNotes">التفاصيل أو المواصفات</label>
+        <textarea id="fNotes" class="input-ctrl" rows="3" placeholder="مواصفات، شركة، كميات، أو ملاحظات..."></textarea>
+
+        <label class="field-label" id="lblFStatus">الحالة</label>
+        <select id="fStatus" class="input-ctrl">
+          <option value="قيد المتابعة" id="stActive">قيد المتابعة</option>
+          <option value="جديد" id="stNew">جديد</option>
+          <option value="مرسل" id="stSent">مرسل</option>
+          <option value="مكتمل" id="stDone">مكتمل</option>
+        </select>
+
+        <div class="modal-foot">
+          <button type="button" class="btn-ghost" onclick="closeFormModal()" id="btnCancelForm">إلغاء</button>
+          <button type="submit" class="btn-main" id="btnSaveForm">حفظ</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- نافذة مسح وحفظ QR -->
+  <div class="modal-backdrop" id="qrModal">
+    <div class="modal-box">
+      <h3 id="qrTitle" style="margin:0 0 6px;">مسح رمز QR وحفظ الرابط</h3>
+      <div id="qrHint" class="card-notes">وجّه الكاميرا نحو الكود وسيتم قراءته وحفظ الرابط تلقائياً.</div>
+      <video id="qrVideo" playsinline muted></video>
+      <canvas id="qrCanvas" class="hidden"></canvas>
+
+      <label class="field-label" id="lblQrCode">النص أو الرابط المقروء (URL / Code)</label>
+      <input id="qrCodeInput" class="input-ctrl" placeholder="https://example.com أو كود مرجع" />
+
+      <label class="field-label" id="lblQrLabel">اسم وصفي للرابط (اختياري)</label>
+      <input id="qrLabelInput" class="input-ctrl" placeholder="مثال: كتالوج شركة أو رابط موقع" />
+
+      <div class="modal-foot">
+        <button type="button" class="btn-ghost" onclick="closeQrModal()" id="btnCloseQr">إغلاق</button>
+        <button type="button" class="btn-ghost" onclick="applyQrSearch()" id="btnSearchQr">بحث</button>
+        <button type="button" class="btn-main" onclick="saveQrResult(false)" id="btnSaveQr">💾 حفظ الرابط</button>
+        <button type="button" class="btn-main" onclick="saveQrResult(true)" id="btnSaveOpenQr">🌐 حفظ وفتح</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- مكتبة jsQR لقراءة أكواد QR على كل المتصفحات وWebView -->
+  <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js"></script>
+
+  <script>
+    const VAULT_KEY = "epm_hub_clean_v4";
+    const DEFAULT_PALETTE = {
+      navy: "#0e3a6d",
+      gold: "#c59b27",
+      bg: "#eef1f5",
+      surface: "#ffffff"
+    };
+
+    const I18N = {
+      ar: {
+        title: "EPM Business Hub",
+        sync: "مزامنة",
+        langBtn: "EN",
+        searchPh: "بحث بالاسم، الرقم، الرابط، أو المواصفات...",
+        qrBtn: "📷 QR",
+        totalActive: "إجمالي السجلات النشطة",
+        miniRfq: "RFQs",
+        miniQuote: "عروض",
+        miniOrder: "أوامر",
+        miniTask: "متابعة",
+        qRfq: "طلب RFQ",
+        qQuote: "عرض سعر",
+        qOrder: "أمر توريد",
+        qScan: "مسح QR",
+        qUploadContacts: "رفع Contacts",
+        segAll: "الكل",
+        segActive: "قيد المتابعة",
+        segDone: "مكتمل / مرسل",
+        secHome: "أحدث المعاملات والروابط وجهات الاتصال",
+        secRfqs: "طلبات الأسعار والدراسات الفنية",
+        secDeals: "عروض الأسعار وأوامر التوريد",
+        secNetwork: "العملاء وجهات الاتصال (Contacts)",
+        secLinks: "الروابط والأكواد المحفوظة (QR Links)",
+        btnImportContacts: "📤 رفع ملف جهات اتصال (VCF / CSV)",
+        btnExportVcf: "📥 تحميل ملف VCF",
+        btnExportCsv: "📊 تحميل ملف CSV",
+        btnAddContact: "+ جهة اتصال",
+        btnScanNewQr: "📷 مسح QR جديد",
+        btnAddManualLink: "+ إضافة رابط يدوياً",
+        hdrPalette: "المظهر والألوان",
+        palNavy: "كحلي",
+        palBlue: "أزرق",
+        palGreen: "أخضر",
+        palSlate: "فولاذي",
+        pickNavy: "الأساسي (Primary)",
+        pickGold: "التمييز (Gold)",
+        pickBg: "الخلفية (BG)",
+        pickSurface: "البطاقات (Card)",
+        resetPalette: "استعادة الألوان الافتراضية",
+        hdrCompany: "إعدادات الشركة",
+        cfgName: "اسم الشركة",
+        cfgShort: "الاختصار (Logo)",
+        cfgSub: "الوصف الفرعي",
+        cfgDesc: "نبذة مختصرة",
+        saveCfg: "حفظ الإعدادات",
+        addBtn: "+ إضافة",
+        navHome: "الرئيسية",
+        navRfqs: "الطلبات",
+        navDeals: "العروض",
+        navNetwork: "العملاء",
+        navLinks: "روابط QR",
+        navAccount: "الحساب",
+        formAdd: "إضافة سجل جديد",
+        formEdit: "تعديل السجل",
+        fType: "النوع",
+        optRfq: "طلب سعر / RFQ",
+        optTech: "دراسة فنية / Technical",
+        optQuote: "عرض سعر / Quote",
+        optOrder: "أمر توريد / Order",
+        optCust: "عميل / جهة اتصال (Contact)",
+        optFollow: "متابعة / Follow-up",
+        optLink: "رابط / كود QR (Link)",
+        fTitle: "العنوان أو الاسم",
+        fTitlePh: "مثال: مبادل حراري TRANTER GLD 145",
+        fCode: "الكود / رقم الهاتف / المرجع",
+        fCodePh: "مثال: RFQ-2026-101 أو 010xxxxxxx",
+        fUrl: "الرابط أو البريد الإلكتروني (URL / Email)",
+        fUrlPh: "https://... أو name@company.com",
+        fNotes: "التفاصيل أو المواصفات",
+        fNotesPh: "مواصفات، شركة، كميات، أو ملاحظات...",
+        fStatus: "الحالة",
+        stActive: "قيد المتابعة",
+        stNew: "جديد",
+        stSent: "مرسل",
+        stDone: "مكتمل",
+        cancel: "إلغاء",
+        save: "حفظ",
+        qrTitle: "مسح رمز QR وحفظ الرابط",
+        qrHint: "وجّه الكاميرا نحو الكود وسيتم قراءته وحفظ الرابط تلقائياً.",
+        qrCode: "النص أو الرابط المقروء (URL / Code)",
+        qrCodePh: "https://example.com أو كود مرجع",
+        qrLabel: "اسم وصفي للرابط (اختياري)",
+        qrLabelPh: "مثال: كتالوج شركة أو رابط موقع",
+        close: "إغلاق",
+        search: "بحث",
+        saveQr: "💾 حفظ الرابط",
+        saveOpenQr: "🌐 حفظ وفتح",
+        openLink: "فتح الرابط",
+        copyLink: "نسخ",
+        copied: "تم النسخ ✓",
+        callBtn: "اتصال",
+        edit: "تعديل",
+        del: "حذف",
+        empty: "لا توجد سجلات مطابقة.",
+        confirmDel: "حذف هذا السجل؟",
+        savedCfg: "تم حفظ بيانات الشركة",
+        savedQrOk: "تم حفظ رابط الـ QR بنجاح!",
+        importErr: "تعذر استيراد الملف",
+        contactsImported: "تم استيراد وحفظ جهات الاتصال بنجاح:",
+        noContactsFound: "لم يتم العثور على جهات اتصال صالحة في الملف (يدعم VCF و CSV).",
+        noContactsToExport: "لا توجد جهات اتصال لتحميلها حالياً.",
+        noCam: "الكاميرا غير متاحة هنا؛ أدخل الرابط أو الكود يدوياً ثم اضغط حفظ.",
+        startingCam: "جاري تشغيل الكاميرا...",
+        camReady: "وجّه الكاميرا نحو كود QR لقراءته وحفظه تلقائياً.",
+        camErr: "تعذر تشغيل الكاميرا؛ تأكد من منح صلاحية الكاميرا أو أدخل الرابط يدوياً.",
+        qrDetected: "تمت قراءة الكود وحفظه تلقائياً!",
+        types: {
+          RFQ: "طلب سعر RFQ",
+          Technical: "دراسة فنية",
+          Quote: "عرض سعر",
+          Order: "أمر توريد",
+          Customer: "جهة اتصال",
+          Followup: "متابعة",
+          Link: "رابط QR"
+        },
+        statuses: {
+          "قيد المتابعة": "قيد المتابعة",
+          "جديد": "جديد",
+          "مرسل": "مرسل",
+          "مكتمل": "مكتمل"
+        }
+      },
+      en: {
+        title: "EPM Business Hub",
+        sync: "Sync",
+        langBtn: "AR",
+        searchPh: "Search by name, phone, link, or specs...",
+        qrBtn: "📷 QR",
+        totalActive: "Total Active Records",
+        miniRfq: "RFQs",
+        miniQuote: "Quotes",
+        miniOrder: "Orders",
+        miniTask: "Follow-up",
+        qRfq: "New RFQ",
+        qQuote: "Quote",
+        qOrder: "Order",
+        qScan: "Scan QR",
+        qUploadContacts: "Upload Contacts",
+        segAll: "All",
+        segActive: "In Progress",
+        segDone: "Completed / Sent",
+        secHome: "Latest Transactions, Links & Contacts",
+        secRfqs: "RFQs & Technical Studies",
+        secDeals: "Quotations & Purchase Orders",
+        secNetwork: "Customers & Contacts",
+        secLinks: "Saved QR Links & Codes",
+        btnImportContacts: "📤 Upload Contacts File (VCF / CSV)",
+        btnExportVcf: "📥 Download VCF",
+        btnExportCsv: "📊 Download CSV",
+        btnAddContact: "+ Add Contact",
+        btnScanNewQr: "📷 Scan New QR",
+        btnAddManualLink: "+ Add Link Manually",
+        hdrPalette: "Theme & Colors",
+        palNavy: "Navy",
+        palBlue: "Blue",
+        palGreen: "Emerald",
+        palSlate: "Slate",
+        pickNavy: "Primary",
+        pickGold: "Accent",
+        pickBg: "Background",
+        pickSurface: "Card",
+        resetPalette: "Reset Default Colors",
+        hdrCompany: "Company Settings",
+        cfgName: "Company Name",
+        cfgShort: "Short Logo",
+        cfgSub: "Subtitle",
+        cfgDesc: "Short Overview",
+        saveCfg: "Save Settings",
+        addBtn: "+ Add",
+        navHome: "Home",
+        navRfqs: "Requests",
+        navDeals: "Deals",
+        navNetwork: "Clients",
+        navLinks: "QR Links",
+        navAccount: "Account",
+        formAdd: "Add New Record",
+        formEdit: "Edit Record",
+        fType: "Type",
+        optRfq: "RFQ",
+        optTech: "Technical Study",
+        optQuote: "Quotation",
+        optOrder: "Purchase Order",
+        optCust: "Customer / Contact",
+        optFollow: "Follow-up",
+        optLink: "QR Link / Code",
+        fTitle: "Title or Name",
+        fTitlePh: "e.g. TRANTER GLD 145 Heat Exchanger",
+        fCode: "Code / Phone / Reference",
+        fCodePh: "e.g. RFQ-2026-101 or +2010xxxxxxx",
+        fUrl: "URL or Email",
+        fUrlPh: "https://... or name@company.com",
+        fNotes: "Details or Specifications",
+        fNotesPh: "Specs, company, quantities, or notes...",
+        fStatus: "Status",
+        stActive: "قيد المتابعة",
+        stNew: "جديد",
+        stSent: "مرسل",
+        stDone: "مكتمل",
+        cancel: "Cancel",
+        save: "Save",
+        qrTitle: "Scan QR Code & Save Link",
+        qrHint: "Point camera at a QR code to scan and save the link automatically.",
+        qrCode: "Scanned Text or Link (URL / Code)",
+        qrCodePh: "https://example.com or reference code",
+        qrLabel: "Link Title (Optional)",
+        qrLabelPh: "e.g. Supplier Catalog or Website",
+        close: "Close",
+        search: "Search",
+        saveQr: "💾 Save Link",
+        saveOpenQr: "🌐 Save & Open",
+        openLink: "Open Link",
+        copyLink: "Copy",
+        copied: "Copied ✓",
+        callBtn: "Call",
+        edit: "Edit",
+        del: "Delete",
+        empty: "No matching records found.",
+        confirmDel: "Delete this record?",
+        savedCfg: "Company settings saved",
+        savedQrOk: "QR link saved successfully!",
+        importErr: "Could not import file",
+        contactsImported: "Contacts imported & saved successfully:",
+        noContactsFound: "No valid contacts found in file (supports VCF & CSV).",
+        noContactsToExport: "No contacts available to download.",
+        noCam: "Camera is unavailable here; type the link or code below and save.",
+        startingCam: "Starting camera...",
+        camReady: "Point camera at a QR code to scan and save automatically.",
+        camErr: "Could not access camera; check camera permissions or enter link manually.",
+        qrDetected: "QR code scanned and saved automatically!",
+        types: {
+          RFQ: "RFQ",
+          Technical: "Technical Study",
+          Quote: "Quotation",
+          Order: "Purchase Order",
+          Customer: "Contact",
+          Followup: "Follow-up",
+          Link: "QR Link"
+        },
+        statuses: {
+          "قيد المتابعة": "In Progress",
+          "جديد": "New",
+          "مرسل": "Sent",
+          "مكتمل": "Completed"
+        }
+      }
+    };
+
+    const initialVault = {
+      theme: "light",
+      lang: "ar",
+      palette: { ...DEFAULT_PALETTE },
+      company: {
+        name: "EPM • Enjaz Holdings",
+        short: "EPM",
+        sub: "Industrial & Energy Solutions",
+        desc: "هندسة • توريدات • صيانة — مبادلات حرارية ومعدات صناعية"
+      },
+      records: [
+        {
+          id: "rec-1",
+          type: "RFQ",
+          title: "مبادل حراري لوحي TRANTER GLD 145",
+          code: "RFQ-2026-101",
+          url: "",
+          notes: "306 لوح نشط + 36 لوح احتياط + 990 جوان + 15 لتر لاصق للصيانة الكاملة",
+          status: "قيد المتابعة",
+          date: "2026-12-05"
+        },
+        {
+          id: "rec-2",
+          type: "Technical",
+          title: "مراجعة بيانات ومقاسات جوانات MX25-BFD",
+          code: "TECH-2026-044",
+          url: "",
+          notes: "مطابقة درجات الحرارة ومقاسات الجوانات مع الرسومات الهندسية المعتمدة",
+          status: "مكتمل",
+          date: "2026-12-04"
+        },
+        {
+          id: "rec-3",
+          type: "Quote",
+          title: "عرض سعر ملفات تبريد وتسخين صناعية Coils",
+          code: "QT-2026-209",
+          url: "",
+          notes: "توريد ملفات حرارية حسب بيانات الهواء والسوائل المحددة في جدول التصميم",
+          status: "مرسل",
+          date: "2026-12-03"
+        },
+        {
+          id: "rec-4",
+          type: "Order",
+          title: "أمر توريد فلاتر ومستلزمات تشغيل صناعية",
+          code: "PO-2026-312",
+          url: "",
+          notes: "تجهيز الشحنة وجدولة التسليم والمطابقة الفنية قبل الشحن",
+          status: "قيد المتابعة",
+          date: "2026-12-02"
+        },
+        {
+          id: "rec-5",
+          type: "Customer",
+          title: "شركة إنجاز القابضة — قطاع الطاقة والصناعة",
+          code: "+201000000000",
+          url: "info@enjaz-holdings.com",
+          notes: "حساب رئيسي — متابعة عقود الصيانة والتوريد الهندسي",
+          status: "مكتمل",
+          date: "2026-12-01"
+        }
+      ]
+    };
+
+    let vault = loadVault();
+    let activeView = "home";
+    let statusFilter = "ALL";
+    let editingId = null;
+    let qrStream = null;
+    let qrTimer = null;
+    let qrScanLocked = false;
+
+    function getSimpleDate() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, "0");
+      const d = String(now.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
+    }
+
+    function updateClock() {
+      const now = new Date();
+      const locale = vault.lang === "en" ? "en-GB" : "ar-EG";
+      const timeStr = now.toLocaleTimeString(locale, {
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit"
+      });
+      const clockEl = document.getElementById("liveClock");
+      const dateEl = document.getElementById("heroDateBadge");
+      if (clockEl) clockEl.textContent = timeStr;
+      if (dateEl) dateEl.textContent = getSimpleDate();
+    }
+
+    function t() {
+      return I18N[vault.lang] || I18N.ar;
+    }
+
+    function loadVault() {
+      try {
+        const raw = localStorage.getItem(VAULT_KEY);
+        if (!raw) return structuredClone(initialVault);
+        const parsed = JSON.parse(raw);
+        return {
+          theme: parsed.theme === "dark" ? "dark" : "light",
+          lang: parsed.lang === "en" ? "en" : "ar",
+          palette: { ...DEFAULT_PALETTE, ...(parsed.palette || {}) },
+          company: { ...initialVault.company, ...(parsed.company || {}) },
+          records: Array.isArray(parsed.records) && parsed.records.length
+            ? parsed.records
+            : structuredClone(initialVault.records)
+        };
+      } catch {
+        return structuredClone(initialVault);
+      }
+    }
+
+    function saveVault() {
+      localStorage.setItem(VAULT_KEY, JSON.stringify(vault));
+    }
+
+    function applyPalette(navy, gold, bg, surface) {
+      vault.palette = { navy, gold, bg, surface };
+      const root = document.documentElement;
+      root.style.setProperty("--navy", navy);
+      root.style.setProperty("--gold", gold);
+      if (vault.theme !== "dark") {
+        root.style.setProperty("--bg", bg);
+        root.style.setProperty("--surface", surface);
+      }
+      syncColorInputs();
+      saveVault();
+    }
+
+    function syncCustomColors() {
+      const navy = document.getElementById("pickNavy").value;
+      const gold = document.getElementById("pickGold").value;
+      const bg = document.getElementById("pickBg").value;
+      const surface = document.getElementById("pickSurface").value;
+      applyPalette(navy, gold, bg, surface);
+    }
+
+    function resetPalette() {
+      applyPalette(
+        DEFAULT_PALETTE.navy,
+        DEFAULT_PALETTE.gold,
+        DEFAULT_PALETTE.bg,
+        DEFAULT_PALETTE.surface
+      );
+    }
+
+    function syncColorInputs() {
+      const p = vault.palette || DEFAULT_PALETTE;
+      const pickNavy = document.getElementById("pickNavy");
+      const pickGold = document.getElementById("pickGold");
+      const pickBg = document.getElementById("pickBg");
+      const pickSurface = document.getElementById("pickSurface");
+      if (pickNavy) pickNavy.value = p.navy;
+      if (pickGold) pickGold.value = p.gold;
+      if (pickBg) pickBg.value = p.bg;
+      if (pickSurface) pickSurface.value = p.surface;
+    }
+
+    function applyTheme() {
+      document.body.classList.toggle("dark", vault.theme === "dark");
+      document.getElementById("themeToggle").textContent = vault.theme === "dark" ? "☀️" : "🌙";
+      const root = document.documentElement;
+      const p = vault.palette || DEFAULT_PALETTE;
+      root.style.setProperty("--navy", p.navy);
+      root.style.setProperty("--gold", p.gold);
+      if (vault.theme === "dark") {
+        root.style.setProperty("--bg", "");
+        root.style.setProperty("--surface", "");
+      } else {
+        root.style.setProperty("--bg", p.bg);
+        root.style.setProperty("--surface", p.surface);
+      }
+      syncColorInputs();
+    }
+
+    function toggleTheme() {
+      vault.theme = vault.theme === "dark" ? "light" : "dark";
+      applyTheme();
+      saveVault();
+    }
+
+    function applyLanguage() {
+      const lang = vault.lang === "en" ? "en" : "ar";
+      const dict = t();
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === "en" ? "ltr" : "rtl";
+      document.title = dict.title;
+
+      const setText = (id, val) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = val;
+      };
+      const setPh = (id, val) => {
+        const el = document.getElementById(id);
+        if (el) el.placeholder = val;
+      };
+
+      setText("syncBtn", dict.sync);
+      setText("langBtn", dict.langBtn);
+      setPh("searchBox", dict.searchPh);
+      setText("qrBtnLabel", dict.qrBtn);
+      setText("lblTotalActive", dict.totalActive);
+      setText("lblMiniRfq", dict.miniRfq);
+      setText("lblMiniQuote", dict.miniQuote);
+      setText("lblMiniOrder", dict.miniOrder);
+      setText("lblMiniTask", dict.miniTask);
+      setText("qRfq", dict.qRfq);
+      setText("qQuote", dict.qQuote);
+      setText("qOrder", dict.qOrder);
+      setText("qScan", dict.qScan);
+      setText("qUploadContacts", dict.qUploadContacts);
+      setText("segAll", dict.segAll);
+      setText("segActive", dict.segActive);
+      setText("segDone", dict.segDone);
+      setText("secHome", dict.secHome);
+      setText("secRfqs", dict.secRfqs);
+      setText("secDeals", dict.secDeals);
+      setText("secNetwork", dict.secNetwork);
+      setText("secLinks", dict.secLinks);
+      setText("btnImportContacts", dict.btnImportContacts);
+      setText("btnExportVcf", dict.btnExportVcf);
+      setText("btnExportCsv", dict.btnExportCsv);
+      setText("btnAddContact", dict.btnAddContact);
+      setText("btnScanNewQr", dict.btnScanNewQr);
+      setText("btnAddManualLink", dict.btnAddManualLink);
+      setText("hdrPalette", dict.hdrPalette);
+      setText("palNavy", dict.palNavy);
+      setText("palBlue", dict.palBlue);
+      setText("palGreen", dict.palGreen);
+      setText("palSlate", dict.palSlate);
+      setText("lblPickNavy", dict.pickNavy);
+      setText("lblPickGold", dict.pickGold);
+      setText("lblPickBg", dict.pickBg);
+      setText("lblPickSurface", dict.pickSurface);
+      setText("btnResetPalette", dict.resetPalette);
+      setText("hdrCompany", dict.hdrCompany);
+      setText("lblCfgName", dict.cfgName);
+      setText("lblCfgShort", dict.cfgShort);
+      setText("lblCfgSub", dict.cfgSub);
+      setText("lblCfgDesc", dict.cfgDesc);
+      setText("btnSaveCfg", dict.saveCfg);
+      setText("fabBtn", dict.addBtn);
+      setText("navHome", dict.navHome);
+      setText("navRfqs", dict.navRfqs);
+      setText("navDeals", dict.navDeals);
+      setText("navNetwork", dict.navNetwork);
+      setText("navLinks", dict.navLinks);
+      setText("navAccount", dict.navAccount);
+
+      setText("lblFType", dict.fType);
+      setText("optRfq", dict.optRfq);
+      setText("optTech", dict.optTech);
+      setText("optQuote", dict.optQuote);
+      setText("optOrder", dict.optOrder);
+      setText("optCust", dict.optCust);
+      setText("optFollow", dict.optFollow);
+      setText("optLink", dict.optLink);
+      setText("lblFTitle", dict.fTitle);
+      setPh("fTitle", dict.fTitlePh);
+      setText("lblFCode", dict.fCode);
+      setPh("fCode", dict.fCodePh);
+      setText("lblFUrl", dict.fUrl);
+      setPh("fUrl", dict.fUrlPh);
+      setText("lblFNotes", dict.fNotes);
+      setPh("fNotes", dict.fNotesPh);
+      setText("lblFStatus", dict.fStatus);
+      setText("stActive", dict.stActive);
+      setText("stNew", dict.stNew);
+      setText("stSent", dict.stSent);
+      setText("stDone", dict.stDone);
+      setText("btnCancelForm", dict.cancel);
+      setText("btnSaveForm", dict.save);
+
+      setText("qrTitle", dict.qrTitle);
+      setText("qrHint", dict.qrHint);
+      setText("lblQrCode", dict.qrCode);
+      setPh("qrCodeInput", dict.qrCodePh);
+      setText("lblQrLabel", dict.qrLabel);
+      setPh("qrLabelInput", dict.qrLabelPh);
+      setText("btnCloseQr", dict.close);
+      setText("btnSearchQr", dict.search);
+      setText("btnSaveQr", dict.saveQr);
+      setText("btnSaveOpenQr", dict.saveOpenQr);
+
+      updateClock();
+      renderCompanyHeader();
+      renderView();
+    }
+
+    function toggleLang() {
+      vault.lang = vault.lang === "ar" ? "en" : "ar";
+      applyLanguage();
+      saveVault();
+    }
+
+    function renderCompanyHeader() {
+      const c = vault.company;
+      document.getElementById("brandBadge").textContent = c.short;
+      document.getElementById("avatarInitials").textContent = c.short;
+      document.getElementById("topCompanyName").textContent = c.name;
+      document.getElementById("heroName").textContent = c.name;
+      document.getElementById("topCompanySub").textContent = c.sub;
+      document.getElementById("heroDesc").textContent = c.desc;
+
+      document.getElementById("cfgName").value = c.name;
+      document.getElementById("cfgShort").value = c.short;
+      document.getElementById("cfgSub").value = c.sub;
+      document.getElementById("cfgDesc").value = c.desc;
+    }
+
+    function saveAccountSettings() {
+      vault.company = {
+        name: document.getElementById("cfgName").value.trim() || "EPM • Enjaz Holdings",
+        short: (document.getElementById("cfgShort").value.trim() || "EPM").slice(0, 5),
+        sub: document.getElementById("cfgSub").value.trim() || "Industrial & Energy Solutions",
+        desc: document.getElementById("cfgDesc").value.trim() || "هندسة • توريدات • صيانة"
+      };
+      saveVault();
+      renderCompanyHeader();
+      alert(t().savedCfg);
+    }
+
+    function quickSync() {
+      saveVault();
+      renderView();
+      const btn = document.getElementById("syncBtn");
+      const prev = btn.textContent;
+      btn.textContent = "✓";
+      setTimeout(() => {
+        btn.textContent = prev;
+      }, 900);
+    }
+
+    function switchView(viewName, btnEl) {
+      activeView = viewName;
+      ["home", "rfqs", "deals", "network", "links", "account"].forEach((v) => {
+        document.getElementById("view-" + v).classList.toggle("hidden", v !== viewName);
+      });
+      document.querySelectorAll(".bottom-nav button").forEach((b) => b.classList.remove("active"));
+      if (btnEl) {
+        btnEl.classList.add("active");
+      } else {
+        const navMap = {
+          home: "navHome",
+          rfqs: "navRfqs",
+          deals: "navDeals",
+          network: "navNetwork",
+          links: "navLinks",
+          account: "navAccount"
+        };
+        const targetBtn = document.getElementById(navMap[viewName]);
+        if (targetBtn) targetBtn.classList.add("active");
+      }
+      renderView();
+    }
+
+    function setStatusFilter(filter, btnEl) {
+      statusFilter = filter;
+      document.querySelectorAll(".seg-btn").forEach((b) => b.classList.remove("active"));
+      if (btnEl) btnEl.classList.add("active");
+      renderView();
+    }
+
+    function getFilteredRecords() {
+      const q = document.getElementById("searchBox").value.trim().toLowerCase();
+      return vault.records.filter((r) => {
+        const isDone = r.status === "مكتمل" || r.status === "مرسل";
+        if (statusFilter === "ACTIVE" && isDone) return false;
+        if (statusFilter === "DONE" && !isDone) return false;
+        if (!q) return true;
+        return [r.title, r.code, r.url, r.notes, r.type, r.status, r.date].some((v) =>
+          String(v || "").toLowerCase().includes(q)
+        );
+      });
+    }
+
+    function renderKpis() {
+      const recs = vault.records;
+      document.getElementById("kpiTotal").textContent = recs.length;
+      document.getElementById("kpiRfq").textContent = recs.filter((r) => r.type === "RFQ").length;
+      document.getElementById("kpiQuote").textContent = recs.filter((r) => r.type === "Quote").length;
+      document.getElementById("kpiOrder").textContent = recs.filter((r) => r.type === "Order").length;
+      document.getElementById("kpiTask").textContent = recs.filter(
+        (r) => r.status !== "مكتمل" && r.status !== "مرسل"
+      ).length;
+    }
+
+    function normalizeUrl(raw) {
+      const s = String(raw || "").trim();
+      if (!s) return "";
+      if (/^https?:\/\//i.test(s)) return s;
+      if (/^www\./i.test(s) || /^[a-z0-9-]+(\.[a-z]{2,})+(\/|$)/i.test(s)) {
+        return "https://" + s;
+      }
+      return "";
+    }
+
+    function isPhoneLike(str) {
+      return /^[+\d][\d\s\-()]{5,}$/.test(String(str || "").trim());
+    }
+
+    function copyText(text, btnEl) {
+      if (!text) return;
+      navigator.clipboard?.writeText(text).then(() => {
+        if (btnEl) {
+          const orig = btnEl.textContent;
+          btnEl.textContent = t().copied;
+          setTimeout(() => (btnEl.textContent = orig), 1200);
+        }
+      });
+    }
+
+    function cardHtml(r) {
+      const dict = t();
+      const pending = r.status !== "مكتمل" && r.status !== "مرسل";
+      const typeLabel = dict.types[r.type] || r.type;
+      const statusLabel = dict.statuses[r.status] || r.status;
+      const validUrl = normalizeUrl(r.url) || normalizeUrl(r.code);
+      const rawValueToCopy = r.url || r.code || r.title;
+      const phone = isPhoneLike(r.code) ? r.code.replace(/[\s\-()]/g, "") : "";
+
+      return `
+        <article class="card">
+          <div class="card-head">
+            <div class="card-title">${escapeHtml(r.title)}</div>
+            <span class="code-tag">${escapeHtml(r.code || typeLabel)}</span>
+          </div>
+          ${validUrl ? `<a class="link-pill" href="${escapeHtml(validUrl)}" target="_blank" rel="noopener noreferrer">🔗 ${escapeHtml(validUrl)}</a>` : (r.url ? `<div class="card-notes">✉️ ${escapeHtml(r.url)}</div>` : "")}
+          ${r.notes ? `<div class="card-notes">${escapeHtml(r.notes)}</div>` : ""}
+          <div class="card-foot">
+            <span class="status-pill ${pending ? "pending" : ""}">${escapeHtml(statusLabel)}</span>
+            <span class="card-notes" style="margin:0;font-size:11px;">${escapeHtml(typeLabel)} • ${escapeHtml(r.date || getSimpleDate())}</span>
+            <div class="card-btns">
+              ${validUrl ? `<a class="mini-btn primary" href="${escapeHtml(validUrl)}" target="_blank" rel="noopener noreferrer">${dict.openLink}</a>` : ""}
+              ${phone ? `<a class="mini-btn primary" href="tel:${escapeHtml(phone)}">📞 ${dict.callBtn}</a>` : ""}
+              ${(r.type === "Link" || validUrl || phone) ? `<button type="button" class="mini-btn" onclick="copyText('${escapeJs(rawValueToCopy)}', this)">${dict.copyLink}</button>` : ""}
+              <button type="button" class="mini-btn" onclick="openFormModal(null, '${r.id}')">${dict.edit}</button>
+              <button type="button" class="mini-btn del" onclick="deleteRecord('${r.id}')">${dict.del}</button>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderList(containerId, items) {
+      const el = document.getElementById(containerId);
+      if (!el) return;
+      el.innerHTML = items.length ? items.map(cardHtml).join("") : `<div class="card card-notes">${t().empty}</div>`;
+    }
+
+    function renderView() {
+      renderKpis();
+      const list = getFilteredRecords();
+      renderList("homeFeed", list);
+      renderList("rfqsFeed", list.filter((r) => r.type === "RFQ" || r.type === "Technical"));
+      renderList("dealsFeed", list.filter((r) => r.type === "Quote" || r.type === "Order"));
+      renderList("networkFeed", list.filter((r) => r.type === "Customer" || r.type === "Followup"));
+      renderList("linksFeed", list.filter((r) => r.type === "Link" || Boolean(normalizeUrl(r.url) || normalizeUrl(r.code))));
+    }
+
+    function openFormModal(presetType = null, editId = null) {
+      editingId = editId || null;
+      const dict = t();
+      document.getElementById("formTitle").textContent = editingId ? dict.formEdit : dict.formAdd;
+
+      if (editingId) {
+        const rec = vault.records.find((r) => r.id === editingId);
+        if (rec) {
+          document.getElementById("fType").value = rec.type;
+          document.getElementById("fTitle").value = rec.title;
+          document.getElementById("fCode").value = rec.code || "";
+          document.getElementById("fUrl").value = rec.url || "";
+          document.getElementById("fNotes").value = rec.notes || "";
+          document.getElementById("fStatus").value = rec.status;
+        }
+      } else {
+        document.getElementById("fType").value = presetType || "RFQ";
+        document.getElementById("fTitle").value = "";
+        document.getElementById("fCode").value = "";
+        document.getElementById("fUrl").value = "";
+        document.getElementById("fNotes").value = "";
+        document.getElementById("fStatus").value = "قيد المتابعة";
+      }
+
+      document.getElementById("formModal").classList.add("open");
+      setTimeout(() => document.getElementById("fTitle").focus(), 40);
+    }
+
+    function closeFormModal() {
+      document.getElementById("formModal").classList.remove("open");
+      editingId = null;
+    }
+
+    function submitRecord(e) {
+      e.preventDefault();
+      const title = document.getElementById("fTitle").value.trim();
+      if (!title) return;
+
+      const payload = {
+        type: document.getElementById("fType").value,
+        title,
+        code: document.getElementById("fCode").value.trim(),
+        url: document.getElementById("fUrl").value.trim(),
+        notes: document.getElementById("fNotes").value.trim(),
+        status: document.getElementById("fStatus").value,
+        date: getSimpleDate()
+      };
+
+      if (editingId) {
+        const idx = vault.records.findIndex((r) => r.id === editingId);
+        if (idx > -1) {
+          vault.records[idx] = { ...vault.records[idx], ...payload };
+        }
+      } else {
+        vault.records.unshift({ id: "rec-" + Date.now(), ...payload });
+      }
+
+      saveVault();
+      closeFormModal();
+      renderView();
+    }
+
+    function deleteRecord(id) {
+      if (!confirm(t().confirmDel)) return;
+      vault.records = vault.records.filter((r) => r.id !== id);
+      saveVault();
+      renderView();
+    }
+
+    // ================= QR SCANNER & LINK SAVING =================
+    async function openQrModal() {
+      const dict = t();
+      qrScanLocked = false;
+      document.getElementById("qrCodeInput").value = "";
+      document.getElementById("qrLabelInput").value = "";
+      document.getElementById("qrModal").classList.add("open");
+
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        document.getElementById("qrHint").textContent = dict.noCam;
+        return;
+      }
+
+      try {
+        document.getElementById("qrHint").textContent = dict.startingCam;
+        qrStream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: { ideal: "environment" } }
+        });
+        const video = document.getElementById("qrVideo");
+        video.srcObject = qrStream;
+        await video.play();
+        document.getElementById("qrHint").textContent = dict.camReady;
+
+        const canvas = document.getElementById("qrCanvas");
+        const ctx = canvas.getContext("2d", { willReadFrequently: true });
+        const nativeDetector = ("BarcodeDetector" in window)
+          ? new BarcodeDetector({ formats: ["qr_code", "code_128", "ean_13"] })
+          : null;
+
+        qrTimer = setInterval(async () => {
+          if (qrScanLocked || video.readyState < 2) return;
+          let detectedText = "";
+
+          if (nativeDetector) {
+            try {
+              const codes = await nativeDetector.detect(video);
+              if (codes && codes.length && codes[0].rawValue) {
+                detectedText = codes[0].rawValue.trim();
+              }
+            } catch {}
+          }
+
+          if (!detectedText && typeof jsQR === "function" && video.videoWidth > 0) {
+            canvas.width = video.videoWidth;
+            canvas.height = video.videoHeight;
+            ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+            const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+            const code = jsQR(imgData.data, imgData.width, imgData.height, {
+              inversionAttempts: "dontInvert"
+            });
+            if (code && code.data) {
+              detectedText = code.data.trim();
+            }
+          }
+
+          if (detectedText) {
+            qrScanLocked = true;
+            document.getElementById("qrCodeInput").value = detectedText;
+            saveQrResult(false, true);
+          }
+        }, 350);
+      } catch {
+        document.getElementById("qrHint").textContent = dict.camErr;
+      }
+    }
+
+    function closeQrModal() {
+      clearInterval(qrTimer);
+      qrTimer = null;
+      if (qrStream) {
+        qrStream.getTracks().forEach((tr) => tr.stop());
+        qrStream = null;
+      }
+      document.getElementById("qrModal").classList.remove("open");
+    }
+
+    function saveQrResult(openAfterSave = false, autoFromScan = false) {
+      const rawVal = document.getElementById("qrCodeInput").value.trim();
+      if (!rawVal) return;
+
+      const customLabel = document.getElementById("qrLabelInput").value.trim();
+      const validUrl = normalizeUrl(rawVal);
+
+      if (/BEGIN:VCARD/i.test(rawVal)) {
+        const parsedContacts = parseVcfText(rawVal);
+        if (parsedContacts.length) {
+          parsedContacts.forEach((c) => vault.records.unshift(c));
+          saveVault();
+          closeQrModal();
+          switchView("network");
+          alert(`${t().contactsImported} ${parsedContacts.length}`);
+          return;
+        }
+      }
+
+      let autoTitle = customLabel;
+      if (!autoTitle) {
+        if (validUrl) {
+          try {
+            autoTitle = new URL(validUrl).hostname.replace(/^www\./, "");
+          } catch {
+            autoTitle = rawVal.slice(0, 40);
+          }
+        } else {
+          autoTitle = rawVal.slice(0, 45);
+        }
+      }
+
+      const newRec = {
+        id: "rec-" + Date.now(),
+        type: "Link",
+        title: autoTitle,
+        code: validUrl ? "QR-LINK" : rawVal,
+        url: validUrl || rawVal,
+        notes: validUrl
+          ? (vault.lang === "en" ? "Saved via QR Scanner" : "تم حفظ الرابط عبر ماسح QR")
+          : (vault.lang === "en" ? "Scanned QR Content" : "محتوى ممسوح عبر QR"),
+        status: "مكتمل",
+        date: getSimpleDate()
+      };
+
+      vault.records.unshift(newRec);
+      saveVault();
+      closeQrModal();
+      switchView("links");
+
+      if (autoFromScan) {
+        alert(`${t().qrDetected}
+${rawVal}`);
+      } else if (!openAfterSave) {
+        alert(t().savedQrOk);
+      }
+
+      if (openAfterSave && validUrl) {
+        window.open(validUrl, "_blank", "noopener,noreferrer");
+      }
+    }
+
+    function applyQrSearch() {
+      const val = document.getElementById("qrCodeInput").value.trim();
+      document.getElementById("searchBox").value = val;
+      closeQrModal();
+      renderView();
+    }
+
+    // ================= CONTACTS (VCF / CSV) IMPORT & EXPORT =================
+    function parseVcfText(text) {
+      const unfolded = text.replace(/
+[ 	]/g, "").replace(/
+[ 	]/g, "");
+      const blocks = unfolded.split(/BEGIN:VCARD/i).slice(1);
+      const results = [];
+
+      blocks.forEach((blk, idx) => {
+        const lines = blk.split(/
+?
+/);
+        let fn = "";
+        let nName = "";
+        let tel = "";
+        let email = "";
+        let org = "";
+        let note = "";
+
+        lines.forEach((line) => {
+          const colonIdx = line.indexOf(":");
+          if (colonIdx === -1) return;
+          const keyPart = line.slice(0, colonIdx).toUpperCase();
+          const valPart = line.slice(colonIdx + 1).trim();
+          if (!valPart) return;
+
+          if (keyPart === "FN" || keyPart.startsWith("FN;")) {
+            fn = valPart;
+          } else if (keyPart === "N" || keyPart.startsWith("N;")) {
+            const parts = valPart.split(";").filter(Boolean);
+            nName = parts.reverse().join(" ").trim();
+          } else if (keyPart === "TEL" || keyPart.startsWith("TEL;")) {
+            if (!tel) tel = valPart;
+          } else if (keyPart === "EMAIL" || keyPart.startsWith("EMAIL;")) {
+            if (!email) email = valPart;
+          } else if (keyPart === "ORG" || keyPart.startsWith("ORG;")) {
+            org = valPart.replace(/;/g, " - ");
+          } else if (keyPart === "NOTE" || keyPart.startsWith("NOTE;")) {
+            note = valPart;
+          }
+        });
+
+        const finalName = fn || nName || tel || email;
+        if (finalName) {
+          const details = [org, note].filter(Boolean).join(" • ");
+          results.push({
+            id: "rec-" + (Date.now() + idx),
+            type: "Customer",
+            title: finalName,
+            code: tel,
+            url: email,
+            notes: details || (vault.lang === "en" ? "Imported Contact (VCF)" : "جهة اتصال مستوردة (VCF)"),
+            status: "قيد المتابعة",
+            date: getSimpleDate()
+          });
+        }
+      });
+
+      return results;
+    }
+
+    function parseCsvLine(line, delimiter) {
+      const cells = [];
+      let cur = "";
+      let inQuotes = false;
+      for (let i = 0; i < line.length; i++) {
+        const ch = line[i];
+        if (ch === '"') {
+          if (inQuotes && line[i + 1] === '"') {
+            cur += '"';
+            i++;
+          } else {
+            inQuotes = !inQuotes;
+          }
+        } else if (ch === delimiter && !inQuotes) {
+          cells.push(cur.trim());
+          cur = "";
+        } else {
+          cur += ch;
+        }
+      }
+      cells.push(cur.trim());
+      return cells;
+    }
+
+    function parseCsvText(text) {
+      const lines = text.split(/
+?
+/).map((l) => l.trim()).filter(Boolean);
+      if (!lines.length) return [];
+      const delimiter = lines[0].includes(";") && !lines[0].includes(",") ? ";" : ",";
+      const rows = lines.map((l) => parseCsvLine(l, delimiter));
+
+      const header = rows[0].map((h) => h.toLowerCase());
+      const hasHeader = header.some((h) =>
+        /(name|full|first|phone|mobile|tel|email|mail|company|org|الاسم|اسم|هاتف|موبايل|رقم|بريد|ايميل|شركة)/i.test(h)
+      );
+
+      let nameIdx = 0;
+      let phoneIdx = 1;
+      let emailIdx = 2;
+      let orgIdx = 3;
+      let startRow = 0;
+
+      if (hasHeader) {
+        startRow = 1;
+        const findCol = (regex) => header.findIndex((h) => regex.test(h));
+        const nCol = findCol(/(name|full|first|الاسم|اسم)/i);
+        const pCol = findCol(/(phone|mobile|tel|هاتف|موبايل|رقم)/i);
+        const eCol = findCol(/(email|mail|بريد|ايميل)/i);
+        const oCol = findCol(/(company|org|business|شركة|جهة)/i);
+        if (nCol > -1) nameIdx = nCol;
+        if (pCol > -1) phoneIdx = pCol;
+        if (eCol > -1) emailIdx = eCol;
+        if (oCol > -1) orgIdx = oCol;
+      }
+
+      const results = [];
+      for (let i = startRow; i < rows.length; i++) {
+        const r = rows[i];
+        const name = (r[nameIdx] || "").trim();
+        const phone = (r[phoneIdx] || "").trim();
+        const email = (r[emailIdx] || "").trim();
+        const org = (r[orgIdx] || "").trim();
+
+        const title = name || phone || email;
+        if (!title) continue;
+
+        results.push({
+          id: "rec-" + (Date.now() + i),
+          type: "Customer",
+          title,
+          code: phone,
+          url: email,
+          notes: org || (vault.lang === "en" ? "Imported Contact (CSV)" : "جهة اتصال مستوردة (CSV)"),
+          status: "قيد المتابعة",
+          date: getSimpleDate()
+        });
+      }
+      return results;
+    }
+
+    function importContactsFile(ev) {
+      const file = ev.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const content = String(reader.result || "");
+          let imported = [];
+          if (/BEGIN:VCARD/i.test(content) || file.name.toLowerCase().endsWith(".vcf")) {
+            imported = parseVcfText(content);
+          } else {
+            imported = parseCsvText(content);
+          }
+
+          if (!imported.length) {
+            alert(t().noContactsFound);
+            return;
+          }
+
+          imported.reverse().forEach((item) => vault.records.unshift(item));
+          saveVault();
+          switchView("network");
+          alert(`${t().contactsImported} ${imported.length}`);
+        } catch {
+          alert(t().importErr);
+        }
+      };
+      reader.readAsText(file, "UTF-8");
+      ev.target.value = "";
+    }
+
+    function getContactRecords() {
+      return vault.records.filter((r) => r.type === "Customer" || r.type === "Followup");
+    }
+
+    function exportContactsVcf() {
+      const contacts = getContactRecords();
+      if (!contacts.length) {
+        alert(t().noContactsToExport);
+        return;
+      }
+
+      const vcfBody = contacts.map((c) => {
+        const lines = [
+          "BEGIN:VCARD",
+          "VERSION:3.0",
+          `FN:${c.title || ""}`,
+          `N:${c.title || ""};;;;`
+        ];
+        if (c.code) lines.push(`TEL;TYPE=CELL:${c.code}`);
+        if (c.url && c.url.includes("@")) lines.push(`EMAIL;TYPE=INTERNET:${c.url}`);
+        if (c.notes) lines.push(`NOTE:${c.notes.replace(/
+?
+/g, " ")}`);
+        lines.push("END:VCARD");
+        return lines.join("
+");
+      }).join("
+");
+
+      const blob = new Blob([vcfBody], { type: "text/vcard;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `epm-contacts-${getSimpleDate()}.vcf`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function exportContactsCsv() {
+      const contacts = getContactRecords();
+      if (!contacts.length) {
+        alert(t().noContactsToExport);
+        return;
+      }
+
+      const escCsv = (val) => `"${String(val || "").replaceAll('"', '""')}"`;
+      const header = ["Name", "Phone", "Email", "Notes", "Status", "Date"].join(",");
+      const rows = contacts.map((c) =>
+        [escCsv(c.title), escCsv(c.code), escCsv(c.url), escCsv(c.notes), escCsv(c.status), escCsv(c.date)].join(",")
+      );
+      const csvContent = "﻿" + [header, ...rows].join("
+");
+
+      const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `epm-contacts-${getSimpleDate()}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;");
+    }
+
+    function escapeJs(str) {
+      return String(str || "")
+        .replaceAll("\", "\\")
+        .replaceAll("'", "\'")
+        .replaceAll("
+", " ");
+    }
+
+    applyTheme();
+    applyLanguage();
+    updateClock();
+    setInterval(updateClock, 1000);
+  </script>
+</body>
+</html>
