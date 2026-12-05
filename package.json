@@ -3,7 +3,8 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "build": "echo Building EPM"
+    "build": "echo Building EPM",
+    "sync:android": "npx cap sync android"
   },
   "dependencies": {
     "@capacitor/core": "6.2.1",
