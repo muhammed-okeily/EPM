@@ -3,11 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Business Hub</title>
+  <title>EPM Business Hub</title>
   <style>
     :root {
       --navy: #0e3a6d;
-      --navy-dark: #092648;
       --navy-soft: rgba(14, 58, 109, 0.09);
       --gold: #c59b27;
       --bg: #eef1f5;
@@ -54,7 +53,6 @@
       transition: background 0.25s, color 0.25s;
     }
 
-    /* شريط علوي مستوحى من شاشات التطبيق في الصورة */
     .top-bar {
       background: var(--navy);
       color: #fff;
@@ -62,6 +60,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
       position: sticky;
       top: 0;
       z-index: 30;
@@ -72,6 +71,7 @@
       display: flex;
       align-items: center;
       gap: 10px;
+      min-width: 0;
     }
 
     .logo-badge {
@@ -86,22 +86,28 @@
       align-items: center;
       justify-content: center;
       border: 2px solid var(--gold);
+      flex-shrink: 0;
     }
 
     .top-title {
       margin: 0;
       font-size: 15px;
       font-weight: 800;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .top-sub {
       font-size: 11px;
-      opacity: 0.82;
+      opacity: 0.85;
+      white-space: nowrap;
     }
 
     .top-actions {
       display: flex;
       gap: 6px;
+      flex-shrink: 0;
     }
 
     .icon-btn {
@@ -121,7 +127,6 @@
       padding: 14px;
     }
 
-    /* شريط البحث و QR */
     .search-row {
       display: flex;
       gap: 8px;
@@ -154,7 +159,6 @@
       cursor: pointer;
     }
 
-    /* كارت الرصيد / الملخص العلوي بأسلوب الصورة */
     .summary-hero {
       background: var(--navy);
       color: #fff;
@@ -174,7 +178,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 20px;
+      font-size: 18px;
       font-weight: 900;
     }
 
@@ -186,8 +190,8 @@
 
     .hero-role {
       font-size: 12px;
-      opacity: 0.8;
-      margin-top: 2px;
+      opacity: 0.85;
+      margin-top: 3px;
     }
 
     .floating-kpi-box {
@@ -207,7 +211,6 @@
       font-weight: 800;
       color: var(--muted);
       text-align: center;
-      letter-spacing: 0.4px;
     }
 
     .kpi-main-val {
@@ -234,7 +237,6 @@
     .mini-num {
       font-size: 16px;
       font-weight: 800;
-      color: var(--text);
     }
 
     .mini-lbl {
@@ -243,7 +245,6 @@
       font-weight: 700;
     }
 
-    /* أزرار اختصار سريعة بأيقونات دائرية مثل شاشة الدفع في الصورة */
     .quick-strip {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
@@ -261,7 +262,6 @@
       align-items: center;
       gap: 6px;
       cursor: pointer;
-      box-shadow: 0 2px 8px rgba(14, 58, 109, 0.04);
     }
 
     .quick-dot {
@@ -284,11 +284,9 @@
     .quick-text {
       font-size: 11px;
       font-weight: 700;
-      color: var(--text);
       text-align: center;
     }
 
-    /* تبويبات فرعية شبيهة بـ COMPLETE / IN PROGRESS */
     .seg-tabs {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -321,7 +319,6 @@
       font-weight: 800;
       color: var(--muted);
       margin: 12px 2px 8px;
-      text-transform: uppercase;
     }
 
     .card {
@@ -414,7 +411,6 @@
       border-color: transparent;
     }
 
-    /* حقول الإعدادات */
     .field-label {
       display: block;
       font-size: 12px;
@@ -463,7 +459,34 @@
       display: inline-block;
     }
 
-    /* زر إضافة عائم وشريط تنقل سفلي */
+    .color-picker-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .picker-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      padding: 8px 10px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .picker-card input[type="color"] {
+      width: 32px;
+      height: 26px;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      padding: 0;
+    }
+
     .fab-add {
       position: fixed;
       bottom: 72px;
@@ -513,7 +536,6 @@
       color: #93c5fd;
     }
 
-    /* النوافذ المنبثقة */
     .modal-backdrop {
       display: none;
       position: fixed;
@@ -547,6 +569,7 @@
       justify-content: flex-end;
       gap: 8px;
       margin-top: 14px;
+      flex-wrap: wrap;
     }
 
     .btn-main {
@@ -591,7 +614,7 @@
       <div class="logo-badge" id="brandBadge">EPM</div>
       <div>
         <h1 class="top-title" id="topCompanyName">EPM • Enjaz Holdings</h1>
-        <div class="top-sub" id="topCompanySub">Industrial & Energy Solutions</div>
+        <div class="top-sub"><span id="topCompanySub">Industrial & Energy Solutions</span> • <span id="liveClock">--:--</span></div>
       </div>
     </div>
     <div class="top-actions">
@@ -604,10 +627,9 @@
   <main class="wrap">
     <div class="search-row">
       <input id="searchBox" class="search-input" oninput="renderView()" placeholder="بحث بالاسم، رقم RFQ، أو المواصفات..." />
-      <button type="button" class="qr-trigger" onclick="openQrModal()">📷 QR</button>
+      <button type="button" class="qr-trigger" onclick="openQrModal()" id="qrBtnLabel">📷 QR</button>
     </div>
 
-    <!-- الشاشة الرئيسية -->
     <section id="view-home">
       <div class="summary-hero">
         <div class="avatar-circle" id="avatarInitials">EPM</div>
@@ -616,136 +638,156 @@
       </div>
 
       <div class="floating-kpi-box">
-        <div class="kpi-top-label">إجمالي السجلات النشطة</div>
+        <div class="kpi-top-label"><span id="lblTotalActive">إجمالي السجلات النشطة</span> • <span id="heroDateBadge"></span></div>
         <div class="kpi-main-val" id="kpiTotal">0</div>
         <div class="kpi-mini-grid">
-          <div><div class="mini-num" id="kpiRfq">0</div><div class="mini-lbl">RFQs</div></div>
-          <div><div class="mini-num" id="kpiQuote">0</div><div class="mini-lbl">عروض</div></div>
-          <div><div class="mini-num" id="kpiOrder">0</div><div class="mini-lbl">أوامر</div></div>
-          <div><div class="mini-num" id="kpiTask">0</div><div class="mini-lbl">متابعة</div></div>
+          <div><div class="mini-num" id="kpiRfq">0</div><div class="mini-lbl" id="lblMiniRfq">RFQs</div></div>
+          <div><div class="mini-num" id="kpiQuote">0</div><div class="mini-lbl" id="lblMiniQuote">عروض</div></div>
+          <div><div class="mini-num" id="kpiOrder">0</div><div class="mini-lbl" id="lblMiniOrder">أوامر</div></div>
+          <div><div class="mini-num" id="kpiTask">0</div><div class="mini-lbl" id="lblMiniTask">متابعة</div></div>
         </div>
       </div>
 
       <div class="quick-strip">
-        <button type="button" class="quick-item" onclick="openFormModal('RFQ')"><span class="quick-dot">+</span><span class="quick-text">طلب RFQ</span></button>
-        <button type="button" class="quick-item" onclick="openFormModal('Quote')"><span class="quick-dot">₪</span><span class="quick-text">عرض سعر</span></button>
-        <button type="button" class="quick-item" onclick="openFormModal('Order')"><span class="quick-dot">⇄</span><span class="quick-text">أمر توريد</span></button>
-        <button type="button" class="quick-item" onclick="openQrModal()"><span class="quick-dot">QR</span><span class="quick-text">مسح كود</span></button>
-        <button type="button" class="quick-item" onclick="exportVault()"><span class="quick-dot">↓</span><span class="quick-text">نسخة JSON</span></button>
+        <button type="button" class="quick-item" onclick="openFormModal('RFQ')"><span class="quick-dot">+</span><span class="quick-text" id="qRfq">طلب RFQ</span></button>
+        <button type="button" class="quick-item" onclick="openFormModal('Quote')"><span class="quick-dot">₪</span><span class="quick-text" id="qQuote">عرض سعر</span></button>
+        <button type="button" class="quick-item" onclick="openFormModal('Order')"><span class="quick-dot">⇄</span><span class="quick-text" id="qOrder">أمر توريد</span></button>
+        <button type="button" class="quick-item" onclick="openQrModal()"><span class="quick-dot">QR</span><span class="quick-text" id="qScan">مسح كود</span></button>
+        <button type="button" class="quick-item" onclick="exportVault()"><span class="quick-dot">↓</span><span class="quick-text" id="qJson">نسخة JSON</span></button>
       </div>
 
       <div class="seg-tabs">
-        <button type="button" class="seg-btn active" onclick="setStatusFilter('ALL', this)">الكل</button>
-        <button type="button" class="seg-btn" onclick="setStatusFilter('ACTIVE', this)">قيد المتابعة</button>
-        <button type="button" class="seg-btn" onclick="setStatusFilter('DONE', this)">مكتمل / مرسل</button>
+        <button type="button" class="seg-btn active" onclick="setStatusFilter('ALL', this)" id="segAll">الكل</button>
+        <button type="button" class="seg-btn" onclick="setStatusFilter('ACTIVE', this)" id="segActive">قيد المتابعة</button>
+        <button type="button" class="seg-btn" onclick="setStatusFilter('DONE', this)" id="segDone">مكتمل / مرسل</button>
       </div>
 
-      <div class="section-heading">أحدث المعاملات والطلبات</div>
+      <div class="section-heading" id="secHome">أحدث المعاملات والطلبات</div>
       <div id="homeFeed"></div>
     </section>
 
-    <!-- شاشة الطلبات الفنية والـ RFQs -->
     <section id="view-rfqs" class="hidden">
-      <div class="section-heading">طلبات الأسعار والدراسات الفنية</div>
+      <div class="section-heading" id="secRfqs">طلبات الأسعار والدراسات الفنية</div>
       <div id="rfqsFeed"></div>
     </section>
 
-    <!-- شاشة العروض والأوامر -->
     <section id="view-deals" class="hidden">
-      <div class="section-heading">عروض الأسعار وأوامر التوريد</div>
+      <div class="section-heading" id="secDeals">عروض الأسعار وأوامر التوريد</div>
       <div id="dealsFeed"></div>
     </section>
 
-    <!-- شاشة العملاء والمتابعة -->
     <section id="view-network" class="hidden">
-      <div class="section-heading">العملاء ومهام المتابعة</div>
+      <div class="section-heading" id="secNetwork">العملاء ومهام المتابعة</div>
       <div id="networkFeed"></div>
     </section>
 
-    <!-- شاشة الإعدادات والنسخ الاحتياطي -->
     <section id="view-account" class="hidden">
       <div class="card">
-        <h3 style="margin:0 0 6px;font-size:15px;">المظهر والألوان</h3>
+        <h3 style="margin:0 0 6px;font-size:15px;" id="hdrPalette">المظهر والألوان</h3>
         <div class="palette-row">
-          <button type="button" class="swatch-btn" onclick="applyPalette('#0e3a6d','#c59b27')"><span class="dot" style="background:#0e3a6d"></span>كحلي</button>
-          <button type="button" class="swatch-btn" onclick="applyPalette('#0f4c81','#d97706')"><span class="dot" style="background:#0f4c81"></span>أزرق</button>
-          <button type="button" class="swatch-btn" onclick="applyPalette('#065f46','#eab308')"><span class="dot" style="background:#065f46"></span>أخضر</button>
-          <button type="button" class="swatch-btn" onclick="applyPalette('#1e293b','#f59e0b')"><span class="dot" style="background:#1e293b"></span>فولاذي</button>
+          <button type="button" class="swatch-btn" onclick="applyPalette('#0e3a6d','#c59b27','#eef1f5','#ffffff')" id="palNavy"><span class="dot" style="background:#0e3a6d"></span>كحلي</button>
+          <button type="button" class="swatch-btn" onclick="applyPalette('#0f4c81','#d97706','#f0f6fc','#ffffff')" id="palBlue"><span class="dot" style="background:#0f4c81"></span>أزرق</button>
+          <button type="button" class="swatch-btn" onclick="applyPalette('#065f46','#eab308','#f2fbf7','#ffffff')" id="palGreen"><span class="dot" style="background:#065f46"></span>أخضر</button>
+          <button type="button" class="swatch-btn" onclick="applyPalette('#1e293b','#f59e0b','#eef2f6','#ffffff')" id="palSlate"><span class="dot" style="background:#1e293b"></span>فولاذي</button>
         </div>
 
-        <label class="field-label">اسم الشركة</label>
+        <div class="color-picker-grid">
+          <label class="picker-card">
+            <span id="lblPickNavy">الأساسي (Primary)</span>
+            <input type="color" id="pickNavy" onchange="syncCustomColors()" />
+          </label>
+          <label class="picker-card">
+            <span id="lblPickGold">التمييز (Gold)</span>
+            <input type="color" id="pickGold" onchange="syncCustomColors()" />
+          </label>
+          <label class="picker-card">
+            <span id="lblPickBg">الخلفية (BG)</span>
+            <input type="color" id="pickBg" onchange="syncCustomColors()" />
+          </label>
+          <label class="picker-card">
+            <span id="lblPickSurface">البطاقات (Card)</span>
+            <input type="color" id="pickSurface" onchange="syncCustomColors()" />
+          </label>
+        </div>
+
+        <button type="button" class="btn-ghost" onclick="resetPalette()" id="btnResetPalette">استعادة الألوان الافتراضية</button>
+      </div>
+
+      <div class="card">
+        <h3 style="margin:0 0 6px;font-size:15px;" id="hdrCompany">إعدادات الشركة</h3>
+        <label class="field-label" id="lblCfgName">اسم الشركة</label>
         <input id="cfgName" class="input-ctrl" />
 
-        <label class="field-label">الاختصار (Logo)</label>
+        <label class="field-label" id="lblCfgShort">الاختصار (Logo)</label>
         <input id="cfgShort" class="input-ctrl" maxlength="5" />
 
-        <label class="field-label">الوصف الفرعي</label>
+        <label class="field-label" id="lblCfgSub">الوصف الفرعي</label>
         <input id="cfgSub" class="input-ctrl" />
 
-        <label class="field-label">نبذة مختصرة</label>
+        <label class="field-label" id="lblCfgDesc">نبذة مختصرة</label>
         <input id="cfgDesc" class="input-ctrl" />
 
         <div class="modal-foot">
-          <button type="button" class="btn-main" onclick="saveAccountSettings()">حفظ الإعدادات</button>
+          <button type="button" class="btn-main" onclick="saveAccountSettings()" id="btnSaveCfg">حفظ الإعدادات</button>
         </div>
       </div>
 
       <div class="card">
-        <h3 style="margin:0 0 6px;font-size:15px;">خزنة البيانات (Data Vault)</h3>
+        <h3 style="margin:0 0 6px;font-size:15px;" id="hdrVault">خزنة البيانات (Data Vault)</h3>
         <div id="vaultCount" class="card-notes"></div>
         <div class="modal-foot" style="justify-content:flex-start;">
-          <button type="button" class="btn-main" onclick="exportVault()">تصدير JSON</button>
-          <button type="button" class="btn-ghost" onclick="document.getElementById('vaultFileInput').click()">استيراد JSON</button>
+          <button type="button" class="btn-main" onclick="exportVault()" id="btnExportJson">تصدير JSON</button>
+          <button type="button" class="btn-ghost" onclick="document.getElementById('vaultFileInput').click()" id="btnImportJson">استيراد JSON</button>
           <input type="file" id="vaultFileInput" accept=".json" class="hidden" onchange="importVault(event)" />
         </div>
       </div>
     </section>
   </main>
 
-  <button type="button" class="fab-add" onclick="openFormModal()">+ إضافة</button>
+button type="button" class="fab-add" onclick="openFormModal()" id="fabBtn">+ إضافة</button>
 
   <nav class="bottom-nav">
-    <button type="button" class="active" onclick="switchView('home', this)">الرئيسية</button>
-    <button type="button" onclick="switchView('rfqs', this)">الطلبات</button>
-    <button type="button" onclick="switchView('deals', this)">العروض</button>
-    <button type="button" onclick="switchView('network', this)">العملاء</button>
-    <button type="button" onclick="switchView('account', this)">الحساب</button>
-      </nav>
-        <!-- نافذة إضافة وتعديل السجلات -->
+    <button type="button" class="active" onclick="switchView('home', this)" id="navHome">الرئيسية</button>
+    <button type="button" onclick="switchView('rfqs', this)" id="navRfqs">الطلبات</button>
+    <button type="button" onclick="switchView('deals', this)" id="navDeals">العروض</button>
+    <button type="button" onclick="switchView('network', this)" id="navNetwork">العملاء</button>
+    <button type="button" onclick="switchView('account', this)" id="navAccount">الحساب</button>
+  </nav>
+    <!-- نافذة إضافة وتعديل السجلات -->
   <div class="modal-backdrop" id="formModal">
     <div class="modal-box">
       <h3 id="formTitle" style="margin:0 0 8px;">إضافة سجل جديد</h3>
       <form onsubmit="submitRecord(event)">
-        <label class="field-label">النوع</label>
+        <label class="field-label" id="lblFType">النوع</label>
         <select id="fType" class="input-ctrl">
-          <option value="RFQ">طلب سعر / RFQ</option>
-          <option value="Technical">دراسة فنية / Technical</option>
-          <option value="Quote">عرض سعر / Quote</option>
-          <option value="Order">أمر توريد / Order</option>
-          <option value="Customer">عميل / Customer</option>
-          <option value="Followup">متابعة / Follow-up</option>
+          <option value="RFQ" id="optRfq">طلب سعر / RFQ</option>
+          <option value="Technical" id="optTech">دراسة فنية / Technical</option>
+          <option value="Quote" id="optQuote">عرض سعر / Quote</option>
+          <option value="Order" id="optOrder">أمر توريد / Order</option>
+          <option value="Customer" id="optCust">عميل / Customer</option>
+          <option value="Followup" id="optFollow">متابعة / Follow-up</option>
         </select>
 
-        <label class="field-label">العنوان أو الجهة</label>
+        <label class="field-label" id="lblFTitle">العنوان أو الجهة</label>
         <input id="fTitle" class="input-ctrl" required placeholder="مثال: مبادل حراري TRANTER GLD 145" />
 
-        <label class="field-label">الكود / المرجع</label>
+        <label class="field-label" id="lblFCode">الكود / المرجع</label>
         <input id="fCode" class="input-ctrl" placeholder="مثال: RFQ-2026-101" />
 
-        <label class="field-label">التفاصيل أو المواصفات</label>
+        <label class="field-label" id="lblFNotes">التفاصيل أو المواصفات</label>
         <textarea id="fNotes" class="input-ctrl" rows="3" placeholder="مواصفات، كميات، أو ملاحظات..."></textarea>
 
-        <label class="field-label">الحالة</label>
+        <label class="field-label" id="lblFStatus">الحالة</label>
         <select id="fStatus" class="input-ctrl">
-          <option value="قيد المتابعة">قيد المتابعة</option>
-          <option value="جديد">جديد</option>
-          <option value="مرسل">مرسل</option>
-          <option value="مكتمل">مكتمل</option>
+          <option value="قيد المتابعة" id="stActive">قيد المتابعة</option>
+          <option value="جديد" id="stNew">جديد</option>
+          <option value="مرسل" id="stSent">مرسل</option>
+          <option value="مكتمل" id="stDone">مكتمل</option>
         </select>
 
         <div class="modal-foot">
-          <button type="button" class="btn-ghost" onclick="closeFormModal()">إلغاء</button>
-          <button type="submit" class="btn-main">حفظ</button>
+          <button type="button" class="btn-ghost" onclick="closeFormModal()" id="btnCancelForm">إلغاء</button>
+          <button type="submit" class="btn-main" id="btnSaveForm">حفظ</button>
         </div>
       </form>
     </div>
@@ -754,28 +796,240 @@
   <!-- نافذة مسح أو إدخال QR -->
   <div class="modal-backdrop" id="qrModal">
     <div class="modal-box">
-      <h3 style="margin:0 0 6px;">مسح رمز QR أو البحث بالكود</h3>
+      <h3 id="qrTitle" style="margin:0 0 6px;">مسح رمز QR أو البحث بالكود</h3>
       <div id="qrHint" class="card-notes">وجّه الكاميرا نحو الكود أو اكتب رقم المرجع يدوياً.</div>
       <video id="qrVideo" playsinline muted></video>
-      <label class="field-label">الكود أو المرجع</label>
+      <label class="field-label" id="lblQrCode">الكود أو المرجع</label>
       <input id="qrCodeInput" class="input-ctrl" placeholder="مثال: RFQ-2026-101 أو MX25-BFD" />
       <div class="modal-foot">
-        <button type="button" class="btn-ghost" onclick="closeQrModal()">إغلاق</button>
-        <button type="button" class="btn-main" onclick="applyQrSearch()">بحث</button>
+        <button type="button" class="btn-ghost" onclick="closeQrModal()" id="btnCloseQr">إغلاق</button>
+        <button type="button" class="btn-main" onclick="applyQrSearch()" id="btnSearchQr">بحث</button>
       </div>
     </div>
   </div>
 
   <script>
-    const VAULT_KEY = "epm_hub_clean_v1";
+    const VAULT_KEY = "epm_hub_clean_v3";
+    const DEFAULT_PALETTE = {
+      navy: "#0e3a6d",
+      gold: "#c59b27",
+      bg: "#eef1f5",
+      surface: "#ffffff"
+    };
+
+    const I18N = {
+      ar: {
+        title: "EPM Business Hub",
+        sync: "مزامنة",
+        langBtn: "EN",
+        searchPh: "بحث بالاسم، رقم RFQ، أو المواصفات...",
+        qrBtn: "📷 QR",
+        totalActive: "إجمالي السجلات النشطة",
+        miniRfq: "RFQs",
+        miniQuote: "عروض",
+        miniOrder: "أوامر",
+        miniTask: "متابعة",
+        qRfq: "طلب RFQ",
+        qQuote: "عرض سعر",
+        qOrder: "أمر توريد",
+        qScan: "مسح كود",
+        qJson: "نسخة JSON",
+        segAll: "الكل",
+        segActive: "قيد المتابعة",
+        segDone: "مكتمل / مرسل",
+        secHome: "أحدث المعاملات والطلبات",
+        secRfqs: "طلبات الأسعار والدراسات الفنية",
+        secDeals: "عروض الأسعار وأوامر التوريد",
+        secNetwork: "العملاء ومهام المتابعة",
+        hdrPalette: "المظهر والألوان",
+        palNavy: "كحلي",
+        palBlue: "أزرق",
+        palGreen: "أخضر",
+        palSlate: "فولاذي",
+        pickNavy: "الأساسي (Primary)",
+        pickGold: "التمييز (Gold)",
+        pickBg: "الخلفية (BG)",
+        pickSurface: "البطاقات (Card)",
+        resetPalette: "استعادة الألوان الافتراضية",
+        hdrCompany: "إعدادات الشركة",
+        cfgName: "اسم الشركة",
+        cfgShort: "الاختصار (Logo)",
+        cfgSub: "الوصف الفرعي",
+        cfgDesc: "نبذة مختصرة",
+        saveCfg: "حفظ الإعدادات",
+        hdrVault: "خزنة البيانات (Data Vault)",
+        vaultCount: "عدد السجلات المحفوظة:",
+        exportJson: "تصدير JSON",
+        importJson: "استيراد JSON",
+        addBtn: "+ إضافة",
+        navHome: "الرئيسية",
+        navRfqs: "الطلبات",
+        navDeals: "العروض",
+        navNetwork: "العملاء",
+        navAccount: "الحساب",
+        formAdd: "إضافة سجل جديد",
+        formEdit: "تعديل السجل",
+        fType: "النوع",
+        optRfq: "طلب سعر / RFQ",
+        optTech: "دراسة فنية / Technical",
+        optQuote: "عرض سعر / Quote",
+        optOrder: "أمر توريد / Order",
+        optCust: "عميل / Customer",
+        optFollow: "متابعة / Follow-up",
+        fTitle: "العنوان أو الجهة",
+        fTitlePh: "مثال: مبادل حراري TRANTER GLD 145",
+        fCode: "الكود / المرجع",
+        fCodePh: "مثال: RFQ-2026-101",
+        fNotes: "التفاصيل أو المواصفات",
+        fNotesPh: "مواصفات، كميات، أو ملاحظات...",
+        fStatus: "الحالة",
+        stActive: "قيد المتابعة",
+        stNew: "جديد",
+        stSent: "مرسل",
+        stDone: "مكتمل",
+        cancel: "إلغاء",
+        save: "حفظ",
+        qrTitle: "مسح رمز QR أو البحث بالكود",
+        qrHint: "وجّه الكاميرا نحو الكود أو اكتب رقم المرجع يدوياً.",
+        qrCode: "الكود أو المرجع",
+        qrCodePh: "مثال: RFQ-2026-101 أو MX25-BFD",
+        close: "إغلاق",
+        search: "بحث",
+        edit: "تعديل",
+        del: "حذف",
+        empty: "لا توجد سجلات مطابقة.",
+        confirmDel: "حذف هذا السجل؟",
+        savedCfg: "تم حفظ بيانات الشركة",
+        importedOk: "تم استيراد النسخة الاحتياطية بنجاح",
+        importErr: "تعذر استيراد الملف",
+        noCam: "الكاميرا غير متاحة هنا؛ أدخل رقم المرجع أو الكود يدوياً للبحث.",
+        startingCam: "جاري تشغيل الكاميرا...",
+        camReady: "وجّه الكاميرا نحو QR أو اكتب الكود يدوياً.",
+        camErr: "تعذر تشغيل الكاميرا؛ يمكنك إدخال الكود يدوياً.",
+        types: {
+          RFQ: "طلب سعر RFQ",
+          Technical: "دراسة فنية",
+          Quote: "عرض سعر",
+          Order: "أمر توريد",
+          Customer: "عميل",
+          Followup: "متابعة"
+        },
+        statuses: {
+          "قيد المتابعة": "قيد المتابعة",
+          "جديد": "جديد",
+          "مرسل": "مرسل",
+          "مكتمل": "مكتمل"
+        }
+      },
+      en: {
+        title: "EPM Business Hub",
+        sync: "Sync",
+        langBtn: "AR",
+        searchPh: "Search by company, RFQ number, or specs...",
+        qrBtn: "📷 QR",
+        totalActive: "Total Active Records",
+        miniRfq: "RFQs",
+        miniQuote: "Quotes",
+        miniOrder: "Orders",
+        miniTask: "Follow-up",
+        qRfq: "New RFQ",
+        qQuote: "Quote",
+        qOrder: "Order",
+        qScan: "Scan QR",
+        qJson: "JSON Backup",
+        segAll: "All",
+        segActive: "In Progress",
+        segDone: "Completed / Sent",
+        secHome: "Latest Transactions & Requests",
+        secRfqs: "RFQs & Technical Studies",
+        secDeals: "Quotations & Purchase Orders",
+        secNetwork: "Customers & Follow-ups",
+        hdrPalette: "Theme & Colors",
+        palNavy: "Navy",
+        palBlue: "Blue",
+        palGreen: "Emerald",
+        palSlate: "Slate",
+        pickNavy: "Primary",
+        pickGold: "Accent",
+        pickBg: "Background",
+        pickSurface: "Card",
+        resetPalette: "Reset Default Colors",
+        hdrCompany: "Company Settings",
+        cfgName: "Company Name",
+        cfgShort: "Short Logo",
+        cfgSub: "Subtitle",
+        cfgDesc: "Short Overview",
+        saveCfg: "Save Settings",
+        hdrVault: "Data Vault",
+        vaultCount: "Saved records count:",
+        exportJson: "Export JSON",
+        importJson: "Import JSON",
+        addBtn: "+ Add",
+        navHome: "Home",
+        navRfqs: "Requests",
+        navDeals: "Deals",
+        navNetwork: "Clients",
+        navAccount: "Account",
+        formAdd: "Add New Record",
+        formEdit: "Edit Record",
+        fType: "Type",
+        optRfq: "RFQ",
+        optTech: "Technical Study",
+        optQuote: "Quotation",
+        optOrder: "Purchase Order",
+        optCust: "Customer",
+        optFollow: "Follow-up",
+        fTitle: "Title or Entity",
+        fTitlePh: "e.g. TRANTER GLD 145 Heat Exchanger",
+        fCode: "Code / Reference",
+        fCodePh: "e.g. RFQ-2026-101",
+        fNotes: "Details or Specifications",
+        fNotesPh: "Specs, quantities, or notes...",
+        fStatus: "Status",
+        stActive: "قيد المتابعة",
+        stNew: "جديد",
+        stSent: "مرسل",
+        stDone: "مكتمل",
+        cancel: "Cancel",
+        save: "Save",
+        qrTitle: "Scan QR Code or Search by Code",
+        qrHint: "Point camera at a QR code or enter a reference code manually.",
+        qrCode: "Code or Reference",
+        qrCodePh: "e.g. RFQ-2026-101 or MX25-BFD",
+        close: "Close",
+        search: "Search",
+        edit: "Edit",
+        del: "Delete",
+        empty: "No matching records found.",
+        confirmDel: "Delete this record?",
+        savedCfg: "Company settings saved",
+        importedOk: "Backup imported successfully",
+        importErr: "Could not import backup file",
+        noCam: "Camera is unavailable here; enter a reference code manually to search.",
+        startingCam: "Starting camera...",
+        camReady: "Point camera at QR or type the code below.",
+        camErr: "Could not access camera; you can enter the code manually.",
+        types: {
+          RFQ: "RFQ",
+          Technical: "Technical Study",
+          Quote: "Quotation",
+          Order: "Purchase Order",
+          Customer: "Customer",
+          Followup: "Follow-up"
+        },
+        statuses: {
+          "قيد المتابعة": "In Progress",
+          "جديد": "New",
+          "مرسل": "Sent",
+          "مكتمل": "Completed"
+        }
+      }
+    };
 
     const initialVault = {
+      theme: "light",
       lang: "ar",
-      dark: false,
-      view: "home",
-      statusFilter: "ALL",
-      editId: null,
-      palette: { navy: "#0e3a6d", gold: "#c59b27" },
+      palette: { ...DEFAULT_PALETTE },
       company: {
         name: "EPM • Enjaz Holdings",
         short: "EPM",
@@ -783,96 +1037,291 @@
         desc: "هندسة • توريدات • صيانة — مبادلات حرارية ومعدات صناعية"
       },
       records: [
-        { id: 1, type: "RFQ", title: "مبادلات حرارية لوحية TRANTER GLD 145", code: "RFQ-2026-101", notes: "300-310 لوح نشط + 36 احتياطي + 990 جوان", status: "قيد المتابعة" },
-        { id: 2, type: "Technical", title: "مراجعة أبعاد وحرارات MX25-BFD", code: "TECH-2026-042", notes: "تدقيق التصميم الحراري وتوافق الجوانات", status: "قيد المتابعة" },
-        { id: 3, type: "Quote", title: "عرض سعر ملفات تبريد وتسخين صناعية", code: "QT-2026-088", notes: "توريد وفحص هيدروستاتيكي كامل", status: "مرسل" },
-        { id: 4, type: "Order", title: "توريد وتركيب معدات محطة الطاقة", code: "PO-2026-019", notes: "مرحلة التسليم والمطابقة الفنية", status: "مكتمل" },
-        { id: 5, type: "Customer", title: "قطاع البتروكيماويات والطاقة", code: "CUST-01", notes: "عميل رئيسي - عقود سنوية", status: "مكتمل" },
-        { id: 6, type: "Followup", title: "تأكيد جدول التوريد مع المورد", code: "FU-07", notes: "متابعة الشحنة قبل نهاية الأسبوع", status: "قيد المتابعة" }
+        {
+          id: "rec-1",
+          type: "RFQ",
+          title: "مبادل حراري لوحي TRANTER GLD 145",
+          code: "RFQ-2026-101",
+          notes: "306 لوح نشط + 36 لوح احتياط + 990 جوان + 15 لتر لاصق للصيانة الكاملة",
+          status: "قيد المتابعة",
+          date: "2026-12-05"
+        },
+        {
+          id: "rec-2",
+          type: "Technical",
+          title: "مراجعة بيانات ومقاسات جوانات MX25-BFD",
+          code: "TECH-2026-044",
+          notes: "مطابقة درجات الحرارة ومقاسات الجوانات مع الرسومات الهندسية المعتمدة",
+          status: "مكتمل",
+          date: "2026-12-04"
+        },
+        {
+          id: "rec-3",
+          type: "Quote",
+          title: "عرض سعر ملفات تبريد وتسخين صناعية Coils",
+          code: "QT-2026-209",
+          notes: "توريد ملفات حرارية حسب بيانات الهواء والسوائل المحددة في جدول التصميم",
+          status: "مرسل",
+          date: "2026-12-03"
+        },
+        {
+          id: "rec-4",
+          type: "Order",
+          title: "أمر توريد فلاتر ومستلزمات تشغيل صناعية",
+          code: "PO-2026-312",
+          notes: "تجهيز الشحنة وجدولة التسليم والمطابقة الفنية قبل الشحن",
+          status: "قيد المتابعة",
+          date: "2026-12-02"
+        },
+        {
+          id: "rec-5",
+          type: "Customer",
+          title: "شركة إنجاز القابضة — قطاع الطاقة والصناعة",
+          code: "CUST-01",
+          notes: "حساب رئيسي — متابعة عقود الصيانة والتوريد الهندسي",
+          status: "مكتمل",
+          date: "2026-12-01"
+        }
       ]
     };
 
-    function cloneData(obj) {
-      return JSON.parse(JSON.stringify(obj));
+        let vault = loadVault();
+    let activeView = "home";
+    let statusFilter = "ALL";
+    let editingId = null;
+    let qrStream = null;
+    let qrTimer = null;
+
+    function getSimpleDate() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, "0");
+      const d = String(now.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
     }
 
-    let vault = loadVault();
-    let camStream = null;
-    let scanInterval = null;
+    function updateClock() {
+      const now = new Date();
+      const locale = vault.lang === "en" ? "en-GB" : "ar-EG";
+      const timeStr = now.toLocaleTimeString(locale, {
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit"
+      });
+      const clockEl = document.getElementById("liveClock");
+      const dateEl = document.getElementById("heroDateBadge");
+      if (clockEl) clockEl.textContent = timeStr;
+      if (dateEl) dateEl.textContent = getSimpleDate();
+    }
+
+    function t() {
+      return I18N[vault.lang] || I18N.ar;
+    }
 
     function loadVault() {
       try {
         const raw = localStorage.getItem(VAULT_KEY);
-        if (!raw) return cloneData(initialVault);
+        if (!raw) return structuredClone(initialVault);
         const parsed = JSON.parse(raw);
         return {
-          ...cloneData(initialVault),
-          ...parsed,
-          palette: { ...initialVault.palette, ...(parsed.palette || {}) },
+          theme: parsed.theme === "dark" ? "dark" : "light",
+          lang: parsed.lang === "en" ? "en" : "ar",
+          palette: { ...DEFAULT_PALETTE, ...(parsed.palette || {}) },
           company: { ...initialVault.company, ...(parsed.company || {}) },
-          records: Array.isArray(parsed.records) ? parsed.records : cloneData(initialVault.records)
+          records: Array.isArray(parsed.records) && parsed.records.length
+            ? parsed.records
+            : structuredClone(initialVault.records)
         };
       } catch {
-        return cloneData(initialVault);
+        return structuredClone(initialVault);
       }
     }
 
-    function persistVault() {
+    function saveVault() {
       localStorage.setItem(VAULT_KEY, JSON.stringify(vault));
-      updateVaultCounter();
     }
 
-    function getSimpleDate() {
-      const d = new Date();
-      const year = d.getFullYear();
-      const month = String(d.getMonth() + 1).padStart(2, "0");
-      const day = String(d.getDate()).padStart(2, "0");
-      return `${year}-${month}-${day}`;
+    function applyPalette(navy, gold, bg, surface) {
+      vault.palette = { navy, gold, bg, surface };
+      const root = document.documentElement;
+      root.style.setProperty("--navy", navy);
+      root.style.setProperty("--gold", gold);
+      if (vault.theme !== "dark") {
+        root.style.setProperty("--bg", bg);
+        root.style.setProperty("--surface", surface);
+      }
+      syncColorInputs();
+      saveVault();
     }
 
-    function applyPalette(navyHex, goldHex) {
-      vault.palette = { navy: navyHex, gold: goldHex };
-      persistVault();
-      syncAppearance();
+    function syncCustomColors() {
+      const navy = document.getElementById("pickNavy").value;
+      const gold = document.getElementById("pickGold").value;
+      const bg = document.getElementById("pickBg").value;
+      const surface = document.getElementById("pickSurface").value;
+      applyPalette(navy, gold, bg, surface);
+    }
+
+    function resetPalette() {
+      applyPalette(
+        DEFAULT_PALETTE.navy,
+        DEFAULT_PALETTE.gold,
+        DEFAULT_PALETTE.bg,
+        DEFAULT_PALETTE.surface
+      );
+    }
+
+    function syncColorInputs() {
+      const p = vault.palette || DEFAULT_PALETTE;
+      const pickNavy = document.getElementById("pickNavy");
+      const pickGold = document.getElementById("pickGold");
+      const pickBg = document.getElementById("pickBg");
+      const pickSurface = document.getElementById("pickSurface");
+      if (pickNavy) pickNavy.value = p.navy;
+      if (pickGold) pickGold.value = p.gold;
+      if (pickBg) pickBg.value = p.bg;
+      if (pickSurface) pickSurface.value = p.surface;
+    }
+
+    function applyTheme() {
+      document.body.classList.toggle("dark", vault.theme === "dark");
+      document.getElementById("themeToggle").textContent = vault.theme === "dark" ? "☀️" : "🌙";
+      const root = document.documentElement;
+      const p = vault.palette || DEFAULT_PALETTE;
+      root.style.setProperty("--navy", p.navy);
+      root.style.setProperty("--gold", p.gold);
+      if (vault.theme === "dark") {
+        root.style.setProperty("--bg", "");
+        root.style.setProperty("--surface", "");
+      } else {
+        root.style.setProperty("--bg", p.bg);
+        root.style.setProperty("--surface", p.surface);
+      }
+      syncColorInputs();
     }
 
     function toggleTheme() {
-      vault.dark = !vault.dark;
-      persistVault();
-      syncAppearance();
+      vault.theme = vault.theme === "dark" ? "light" : "dark";
+      applyTheme();
+      saveVault();
+    }
+
+    function applyLanguage() {
+      const lang = vault.lang === "en" ? "en" : "ar";
+      const dict = t();
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === "en" ? "ltr" : "rtl";
+      document.title = dict.title;
+
+      const setText = (id, val) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = val;
+      };
+      const setPh = (id, val) => {
+        const el = document.getElementById(id);
+        if (el) el.placeholder = val;
+      };
+
+      setText("syncBtn", dict.sync);
+      setText("langBtn", dict.langBtn);
+      setPh("searchBox", dict.searchPh);
+      setText("qrBtnLabel", dict.qrBtn);
+      setText("lblTotalActive", dict.totalActive);
+      setText("lblMiniRfq", dict.miniRfq);
+      setText("lblMiniQuote", dict.miniQuote);
+      setText("lblMiniOrder", dict.miniOrder);
+      setText("lblMiniTask", dict.miniTask);
+      setText("qRfq", dict.qRfq);
+      setText("qQuote", dict.qQuote);
+      setText("qOrder", dict.qOrder);
+      setText("qScan", dict.qScan);
+      setText("qJson", dict.qJson);
+      setText("segAll", dict.segAll);
+      setText("segActive", dict.segActive);
+      setText("segDone", dict.segDone);
+      setText("secHome", dict.secHome);
+      setText("secRfqs", dict.secRfqs);
+      setText("secDeals", dict.secDeals);
+      setText("secNetwork", dict.secNetwork);
+      setText("hdrPalette", dict.hdrPalette);
+      setText("palNavy", dict.palNavy);
+      setText("palBlue", dict.palBlue);
+      setText("palGreen", dict.palGreen);
+      setText("palSlate", dict.palSlate);
+      setText("lblPickNavy", dict.pickNavy);
+      setText("lblPickGold", dict.pickGold);
+      setText("lblPickBg", dict.pickBg);
+      setText("lblPickSurface", dict.pickSurface);
+      setText("btnResetPalette", dict.resetPalette);
+      setText("hdrCompany", dict.hdrCompany);
+      setText("lblCfgName", dict.cfgName);
+      setText("lblCfgShort", dict.cfgShort);
+      setText("lblCfgSub", dict.cfgSub);
+      setText("lblCfgDesc", dict.cfgDesc);
+      setText("btnSaveCfg", dict.saveCfg);
+      setText("hdrVault", dict.hdrVault);
+      setText("btnExportJson", dict.exportJson);
+      setText("btnImportJson", dict.importJson);
+      setText("fabBtn", dict.addBtn);
+      setText("navHome", dict.navHome);
+      setText("navRfqs", dict.navRfqs);
+      setText("navDeals", dict.navDeals);
+      setText("navNetwork", dict.navNetwork);
+      setText("navAccount", dict.navAccount);
+
+      setText("lblFType", dict.fType);
+      setText("optRfq", dict.optRfq);
+      setText("optTech", dict.optTech);
+      setText("optQuote", dict.optQuote);
+      setText("optOrder", dict.optOrder);
+      setText("optCust", dict.optCust);
+      setText("optFollow", dict.optFollow);
+      setText("lblFTitle", dict.fTitle);
+      setPh("fTitle", dict.fTitlePh);
+      setText("lblFCode", dict.fCode);
+      setPh("fCode", dict.fCodePh);
+      setText("lblFNotes", dict.fNotes);
+      setPh("fNotes", dict.fNotesPh);
+      setText("lblFStatus", dict.fStatus);
+      setText("stActive", dict.stActive);
+      setText("stNew", dict.stNew);
+      setText("stSent", dict.stSent);
+      setText("stDone", dict.stDone);
+      setText("btnCancelForm", dict.cancel);
+      setText("btnSaveForm", dict.save);
+
+      setText("qrTitle", dict.qrTitle);
+      setText("qrHint", dict.qrHint);
+      setText("lblQrCode", dict.qrCode);
+      setPh("qrCodeInput", dict.qrCodePh);
+      setText("btnCloseQr", dict.close);
+      setText("btnSearchQr", dict.search);
+
+      updateClock();
+      renderCompanyHeader();
+      renderView();
     }
 
     function toggleLang() {
       vault.lang = vault.lang === "ar" ? "en" : "ar";
-      document.documentElement.lang = vault.lang;
-      document.documentElement.dir = vault.lang === "ar" ? "rtl" : "ltr";
-      document.getElementById("langBtn").textContent = vault.lang === "ar" ? "EN" : "AR";
-      persistVault();
-      renderView();
+      applyLanguage();
+      saveVault();
     }
 
-    function syncAppearance() {
-      const root = document.documentElement;
-      root.style.setProperty("--navy", vault.palette.navy);
-      root.style.setProperty("--gold", vault.palette.gold);
-      document.body.classList.toggle("dark", Boolean(vault.dark));
-      document.getElementById("themeToggle").textContent = vault.dark ? "☀️" : "🌙";
-    }
-
-    function syncCompanyFields() {
+    function renderCompanyHeader() {
       const c = vault.company;
-      const shortCode = (c.short || "EPM").toUpperCase();
-      document.getElementById("brandBadge").textContent = shortCode;
-      document.getElementById("avatarInitials").textContent = shortCode;
+      document.getElementById("brandBadge").textContent = c.short;
+      document.getElementById("avatarInitials").textContent = c.short;
       document.getElementById("topCompanyName").textContent = c.name;
-      document.getElementById("topCompanySub").textContent = c.sub;
       document.getElementById("heroName").textContent = c.name;
+      document.getElementById("topCompanySub").textContent = c.sub;
       document.getElementById("heroDesc").textContent = c.desc;
 
       document.getElementById("cfgName").value = c.name;
       document.getElementById("cfgShort").value = c.short;
       document.getElementById("cfgSub").value = c.sub;
       document.getElementById("cfgDesc").value = c.desc;
+      document.getElementById("vaultCount").textContent = `${t().vaultCount} ${vault.records.length}`;
     }
 
     function saveAccountSettings() {
@@ -880,94 +1329,221 @@
         name: document.getElementById("cfgName").value.trim() || "EPM • Enjaz Holdings",
         short: (document.getElementById("cfgShort").value.trim() || "EPM").slice(0, 5),
         sub: document.getElementById("cfgSub").value.trim() || "Industrial & Energy Solutions",
-        desc: document.getElementById("cfgDesc").value.trim() || initialVault.company.desc
+        desc: document.getElementById("cfgDesc").value.trim() || "هندسة • توريدات • صيانة"
       };
-      persistVault();
-      syncCompanyFields();
-      alert("تم حفظ بيانات الشركة");
+      saveVault();
+      renderCompanyHeader();
+      alert(t().savedCfg);
     }
 
-    function switchView(viewName, btn) {
-      vault.view = viewName;
-      persistVault();
-      document.querySelectorAll("section[id^='view-']").forEach((sec) => {
-        sec.classList.toggle("hidden", sec.id !== `view-${viewName}`);
+    function quickSync() {
+      saveVault();
+      renderView();
+      const btn = document.getElementById("syncBtn");
+      const prev = btn.textContent;
+      btn.textContent = "✓";
+      setTimeout(() => {
+        btn.textContent = prev;
+      }, 900);
+    }
+
+    function switchView(viewName, btnEl) {
+      activeView = viewName;
+      ["home", "rfqs", "deals", "network", "account"].forEach((v) => {
+        document.getElementById("view-" + v).classList.toggle("hidden", v !== viewName);
       });
       document.querySelectorAll(".bottom-nav button").forEach((b) => b.classList.remove("active"));
-      if (btn) btn.classList.add("active");
+      if (btnEl) btnEl.classList.add("active");
       renderView();
     }
 
-    function setStatusFilter(filterVal, btn) {
-      vault.statusFilter = filterVal;
+    function setStatusFilter(filter, btnEl) {
+      statusFilter = filter;
       document.querySelectorAll(".seg-btn").forEach((b) => b.classList.remove("active"));
-      if (btn) btn.classList.add("active");
+      if (btnEl) btnEl.classList.add("active");
       renderView();
+    }
+
+    function getFilteredRecords() {
+      const q = document.getElementById("searchBox").value.trim().toLowerCase();
+      return vault.records.filter((r) => {
+        const isDone = r.status === "مكتمل" || r.status === "مرسل";
+        if (statusFilter === "ACTIVE" && isDone) return false;
+        if (statusFilter === "DONE" && !isDone) return false;
+        if (!q) return true;
+        return [r.title, r.code, r.notes, r.type, r.status, r.date].some((v) =>
+          String(v || "").toLowerCase().includes(q)
+        );
+      });
+    }
+
+    function renderKpis() {
+      const recs = vault.records;
+      document.getElementById("kpiTotal").textContent = recs.length;
+      document.getElementById("kpiRfq").textContent = recs.filter((r) => r.type === "RFQ").length;
+      document.getElementById("kpiQuote").textContent = recs.filter((r) => r.type === "Quote").length;
+      document.getElementById("kpiOrder").textContent = recs.filter((r) => r.type === "Order").length;
+      document.getElementById("kpiTask").textContent = recs.filter(
+        (r) => r.status !== "مكتمل" && r.status !== "مرسل"
+      ).length;
+      document.getElementById("vaultCount").textContent = `${t().vaultCount} ${recs.length}`;
+    }
+
+    function cardHtml(r) {
+      const dict = t();
+      const pending = r.status !== "مكتمل" && r.status !== "مرسل";
+      const typeLabel = dict.types[r.type] || r.type;
+      const statusLabel = dict.statuses[r.status] || r.status;
+      return `
+        <article class="card">
+          <div class="card-head">
+            <div class="card-title">${escapeHtml(r.title)}</div>
+            <span class="code-tag">${escapeHtml(r.code || typeLabel)}</span>
+          </div>
+          <div class="card-notes">${escapeHtml(r.notes || "")}</div>
+          <div class="card-foot">
+            <span class="status-pill ${pending ? "pending" : ""}">${escapeHtml(statusLabel)}</span>
+            <span class="card-notes" style="margin:0;font-size:11px;">${escapeHtml(typeLabel)} • ${escapeHtml(r.date || getSimpleDate())}</span>
+            <div class="card-btns">
+              <button type="button" class="mini-btn" onclick="openFormModal(null, '${r.id}')">${dict.edit}</button>
+              <button type="button" class="mini-btn del" onclick="deleteRecord('${r.id}')">${dict.del}</button>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderList(containerId, items) {
+      const el = document.getElementById(containerId);
+      if (!el) return;
+      el.innerHTML = items.length ? items.map(cardHtml).join("") : `<div class="card card-notes">${t().empty}</div>`;
+    }
+
+    function renderView() {
+      renderKpis();
+      const list = getFilteredRecords();
+      renderList("homeFeed", list);
+      renderList("rfqsFeed", list.filter((r) => r.type === "RFQ" || r.type === "Technical"));
+      renderList("dealsFeed", list.filter((r) => r.type === "Quote" || r.type === "Order"));
+      renderList("networkFeed", list.filter((r) => r.type === "Customer" || r.type === "Followup"));
     }
 
     function openFormModal(presetType = null, editId = null) {
-      vault.editId = editId;
-      const modal = document.getElementById("formModal");
-      if (editId) {
-        const item = vault.records.find((r) => r.id === editId);
-        if (!item) return;
-        document.getElementById("formTitle").textContent = "تعديل السجل";
-        document.getElementById("fType").value = item.type;
-        document.getElementById("fTitle").value = item.title;
-        document.getElementById("fCode").value = item.code || "";
-        document.getElementById("fNotes").value = item.notes || "";
-        document.getElementById("fStatus").value = item.status || "قيد المتابعة";
+      editingId = editId || null;
+      const dict = t();
+      document.getElementById("formTitle").textContent = editingId ? dict.formEdit : dict.formAdd;
+
+      if (editingId) {
+        const rec = vault.records.find((r) => r.id === editingId);
+        if (rec) {
+          document.getElementById("fType").value = rec.type;
+          document.getElementById("fTitle").value = rec.title;
+          document.getElementById("fCode").value = rec.code || "";
+          document.getElementById("fNotes").value = rec.notes || "";
+          document.getElementById("fStatus").value = rec.status;
+        }
       } else {
-        document.getElementById("formTitle").textContent = "إضافة سجل جديد";
         document.getElementById("fType").value = presetType || "RFQ";
         document.getElementById("fTitle").value = "";
         document.getElementById("fCode").value = "";
         document.getElementById("fNotes").value = "";
         document.getElementById("fStatus").value = "قيد المتابعة";
       }
-      modal.classList.add("open");
+
+      document.getElementById("formModal").classList.add("open");
+      setTimeout(() => document.getElementById("fTitle").focus(), 40);
     }
 
     function closeFormModal() {
       document.getElementById("formModal").classList.remove("open");
-      vault.editId = null;
+      editingId = null;
     }
 
     function submitRecord(e) {
       e.preventDefault();
-      const row = {
+      const title = document.getElementById("fTitle").value.trim();
+      if (!title) return;
+
+      const payload = {
         type: document.getElementById("fType").value,
-        title: document.getElementById("fTitle").value.trim(),
+        title,
         code: document.getElementById("fCode").value.trim(),
         notes: document.getElementById("fNotes").value.trim(),
-        status: document.getElementById("fStatus").value
+        status: document.getElementById("fStatus").value,
+        date: getSimpleDate()
       };
-      if (!row.title) return;
 
-      if (vault.editId) {
-        vault.records = vault.records.map((r) => (r.id === vault.editId ? { ...r, ...row } : r));
+      if (editingId) {
+        const idx = vault.records.findIndex((r) => r.id === editingId);
+        if (idx > -1) {
+          vault.records[idx] = { ...vault.records[idx], ...payload };
+        }
       } else {
-        vault.records.unshift({ id: Date.now(), ...row });
+        vault.records.unshift({ id: "rec-" + Date.now(), ...payload });
       }
-      persistVault();
+
+      saveVault();
       closeFormModal();
       renderView();
     }
 
-    function removeRecord(id) {
-      if (!confirm("حذف هذا السجل؟")) return;
+    function deleteRecord(id) {
+      if (!confirm(t().confirmDel)) return;
       vault.records = vault.records.filter((r) => r.id !== id);
-      persistVault();
+      saveVault();
       renderView();
     }
 
-    function quickSync() {
-      persistVault();
+    async function openQrModal() {
+      const dict = t();
+      document.getElementById("qrCodeInput").value = "";
+      document.getElementById("qrModal").classList.add("open");
+
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        document.getElementById("qrHint").textContent = dict.noCam;
+        return;
+      }
+
+      try {
+        document.getElementById("qrHint").textContent = dict.startingCam;
+        qrStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } });
+        const video = document.getElementById("qrVideo");
+        video.srcObject = qrStream;
+        await video.play();
+        document.getElementById("qrHint").textContent = dict.camReady;
+
+        if ("BarcodeDetector" in window) {
+          const detector = new BarcodeDetector({ formats: ["qr_code", "code_128", "ean_13"] });
+          qrTimer = setInterval(async () => {
+            if (video.readyState === 4) {
+              const codes = await detector.detect(video);
+              if (codes && codes.length) {
+                document.getElementById("qrCodeInput").value = codes[0].rawValue || "";
+                applyQrSearch();
+              }
+            }
+          }, 500);
+        }
+      } catch {
+        document.getElementById("qrHint").textContent = dict.camErr;
+      }
+    }
+
+    function closeQrModal() {
+      clearInterval(qrTimer);
+      qrTimer = null;
+      if (qrStream) {
+        qrStream.getTracks().forEach((tr) => tr.stop());
+        qrStream = null;
+      }
+      document.getElementById("qrModal").classList.remove("open");
+    }
+
+    function applyQrSearch() {
+      const val = document.getElementById("qrCodeInput").value.trim();
+      document.getElementById("searchBox").value = val;
+      closeQrModal();
       renderView();
-      const btn = document.getElementById("syncBtn");
-      const prev = btn.textContent;
-      btn.textContent = "✓";
-      setTimeout(() => { btn.textContent = prev; }, 900);
     }
 
     function exportVault() {
@@ -975,173 +1551,50 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = `epm-hub-backup-${getSimpleDate()}.json`;
+      a.download = `epm-business-hub-${getSimpleDate()}.json`;
       a.click();
       URL.revokeObjectURL(url);
     }
 
-    function importVault(evt) {
-      const file = evt.target.files?.[0];
+    function importVault(ev) {
+      const file = ev.target.files[0];
       if (!file) return;
       const reader = new FileReader();
       reader.onload = () => {
         try {
-          const incoming = JSON.parse(reader.result);
-          if (!Array.isArray(incoming.records)) throw new Error("Invalid vault");
+          const data = JSON.parse(reader.result);
+          if (!Array.isArray(data.records)) throw new Error("Invalid vault");
           vault = {
-            ...cloneData(initialVault),
-            ...incoming,
-            palette: { ...initialVault.palette, ...(incoming.palette || {}) },
-            company: { ...initialVault.company, ...(incoming.company || {}) }
+            theme: data.theme === "dark" ? "dark" : "light",
+            lang: data.lang === "en" ? "en" : "ar",
+            palette: { ...DEFAULT_PALETTE, ...(data.palette || {}) },
+            company: { ...initialVault.company, ...(data.company || {}) },
+            records: data.records
           };
-          persistVault();
-          syncAppearance();
-          syncCompanyFields();
-          renderView();
-          alert("تم استيراد النسخة الاحتياطية بنجاح");
+          saveVault();
+          applyTheme();
+          applyLanguage();
+          alert(t().importedOk);
         } catch {
-          alert("تعذر استيراد الملف");
+          alert(t().importErr);
         }
       };
       reader.readAsText(file);
-      evt.target.value = "";
+      ev.target.value = "";
     }
 
-    function updateVaultCounter() {
-      const el = document.getElementById("vaultCount");
-      if (el) el.textContent = `عدد السجلات المحفوظة: ${vault.records.length}`;
-    }
-
-    async function openQrModal() {
-      const modal = document.getElementById("qrModal");
-      const hint = document.getElementById("qrHint");
-      const video = document.getElementById("qrVideo");
-      document.getElementById("qrCodeInput").value = "";
-      modal.classList.add("open");
-
-      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-        hint.textContent = "الكاميرا غير متاحة هنا؛ أدخل رقم المرجع أو الكود يدوياً للبحث.";
-        video.classList.add("hidden");
-        return;
-      }
-
-      try {
-        video.classList.remove("hidden");
-        hint.textContent = "جاري تشغيل الكاميرا...";
-        camStream = await navigator.mediaDevices.getUserMedia({
-          video: { facingMode: { ideal: "environment" } },
-          audio: false
-        });
-        video.srcObject = camStream;
-        await video.play();
-        hint.textContent = "وجّه الكاميرا نحو QR أو اكتب الكود يدوياً.";
-
-        if ("BarcodeDetector" in window) {
-          const detector = new BarcodeDetector({ formats: ["qr_code", "code_128", "ean_13"] });
-          scanInterval = setInterval(async () => {
-            if (!video.srcObject || video.readyState < 2) return;
-            try {
-              const found = await detector.detect(video);
-              if (found && found.length > 0 && found[0].rawValue) {
-                document.getElementById("qrCodeInput").value = found[0].rawValue;
-                applyQrSearch();
-              }
-            } catch {}
-          }, 450);
-        }
-      } catch {
-        hint.textContent = "تعذر تشغيل الكاميرا؛ يمكنك إدخال الكود يدوياً.";
-        video.classList.add("hidden");
-      }
-    }
-
-    function closeQrModal() {
-      if (scanInterval) {
-        clearInterval(scanInterval);
-        scanInterval = null;
-      }
-      if (camStream) {
-        camStream.getTracks().forEach((t) => t.stop());
-        camStream = null;
-      }
-      document.getElementById("qrVideo").srcObject = null;
-      document.getElementById("qrModal").classList.remove("open");
-    }
-
-    function applyQrSearch() {
-      const val = document.getElementById("qrCodeInput").value.trim();
-      closeQrModal();
-      if (!val) return;
-      document.getElementById("searchBox").value = val;
-      renderView();
-    }
-
-    function esc(str) {
+    function escapeHtml(str) {
       return String(str || "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;");
     }
 
-    function drawCard(item) {
-      const isPending = item.status === "قيد المتابعة" || item.status === "جديد";
-      return `
-        <div class="card">
-          <div class="card-head">
-            <div class="card-title">${esc(item.title)}</div>
-            ${item.code ? `<span class="code-tag">${esc(item.code)}</span>` : ""}
-          </div>
-          ${item.notes ? `<div class="card-notes">${esc(item.notes)}</div>` : ""}
-          <div class="card-foot">
-            <span class="status-pill ${isPending ? "pending" : ""}">${esc(item.status)} • ${esc(item.type)}</span>
-            <div class="card-btns">
-              <button type="button" class="mini-btn" onclick="openFormModal(null, ${item.id})">تعديل</button>
-              <button type="button" class="mini-btn del" onclick="removeRecord(${item.id})">حذف</button>
-            </div>
-          </div>
-        </div>
-      `;
-    }
-
-    function renderView() {
-      const query = (document.getElementById("searchBox").value || "").trim().toLowerCase();
-
-      const bySearch = vault.records.filter((r) => {
-        if (!query) return true;
-        return [r.title, r.code, r.notes, r.type, r.status].some((v) =>
-          String(v || "").toLowerCase().includes(query)
-        );
-      });
-
-      const byStatus = bySearch.filter((r) => {
-        if (vault.statusFilter === "ALL") return true;
-        const done = r.status === "مكتمل" || r.status === "مرسل";
-        return vault.statusFilter === "DONE" ? done : !done;
-      });
-
-      document.getElementById("kpiTotal").textContent = vault.records.length;
-      document.getElementById("kpiRfq").textContent = vault.records.filter((r) => r.type === "RFQ" || r.type === "Technical").length;
-      document.getElementById("kpiQuote").textContent = vault.records.filter((r) => r.type === "Quote").length;
-      document.getElementById("kpiOrder").textContent = vault.records.filter((r) => r.type === "Order").length;
-      document.getElementById("kpiTask").textContent = vault.records.filter((r) => r.type === "Followup").length;
-
-      const emptyCard = `<div class="card"><div class="card-notes">لا توجد سجلات مطابقة.</div></div>`;
-
-      document.getElementById("homeFeed").innerHTML = byStatus.map(drawCard).join("") || emptyCard;
-      document.getElementById("rfqsFeed").innerHTML =
-        bySearch.filter((r) => r.type === "RFQ" || r.type === "Technical").map(drawCard).join("") || emptyCard;
-      document.getElementById("dealsFeed").innerHTML =
-        bySearch.filter((r) => r.type === "Quote" || r.type === "Order").map(drawCard).join("") || emptyCard;
-      document.getElementById("networkFeed").innerHTML =
-        bySearch.filter((r) => r.type === "Customer" || r.type === "Followup").map(drawCard).join("") || emptyCard;
-
-      updateVaultCounter();
-    }
-
-    syncAppearance();
-    syncCompanyFields();
-    renderView();
+    applyTheme();
+    applyLanguage();
+    updateClock();
+    setInterval(updateClock, 1000);
   </script>
 </body>
 </html>
