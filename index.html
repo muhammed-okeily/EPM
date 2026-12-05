@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -472,6 +471,10 @@
       z-index: 50;
     }
 
+    .modal-bg.open {
+      display: flex;
+    }
+
     .modal {
       background: var(--card);
       color: var(--text);
@@ -537,19 +540,28 @@
       width: 100%;
       border-radius: 10px;
       background: #000;
-      max-height: 260px;
+      max-height: 240px;
       object-fit: cover;
       margin: 8px 0;
+    }
+
+    .qr-status {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 8px;
+      line-height: 1.4;
     }
 
     .hidden { display: none; }
   </style>
   <script>
-    if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.getRegistrations().then(function(registrations) {
-        for (let registration of registrations) {
-          registration.update();
-        }
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.getRegistrations().then((registrations) => {
+          for (const registration of registrations) {
+            registration.update();
+          }
+        }).catch(() => {});
       });
     }
   </script>
@@ -564,19 +576,18 @@
       </div>
     </div>
     <div class="header-actions">
-      <button onclick="toggleDarkMode()" id="themeBtn" title="Dark Mode">🌙</button>
-      <button onclick="syncData()" id="syncBtn">مزامنة</button>
-      <button onclick="toggleLang()" id="langBtn">EN</button>
+      <button type="button" onclick="toggleDarkMode()" id="themeBtn" title="Dark Mode">🌙</button>
+      <button type="button" onclick="syncData()" id="syncBtn">مزامنة</button>
+      <button type="button" onclick="toggleLang()" id="langBtn">EN</button>
     </div>
   </header>
 
   <div class="container">
     <div class="toolbar">
       <input class="search-box" id="searchInput" oninput="renderAll()" placeholder="بحث باسم الشركة، رقم RFQ، أو المواصفات..." />
-      <button class="qr-btn" onclick="openQrScanner()" id="qrOpenBtn">📷 QR</button>
+      <button type="button" class="qr-btn" onclick="openQrScanner()" id="qrOpenBtn">📷 QR</button>
     </div>
 
-    <!-- Dashboard -->
     <section id="tab-dashboard">
       <div class="hero-banner">
         <span class="hero-tag" id="heroTag">ENGINEERING • PROCUREMENT • MAINTENANCE</span>
@@ -603,40 +614,35 @@
       <div id="latestList"></div>
     </section>
 
-    <!-- RFQs & Technical -->
     <section id="tab-rfqs" class="hidden">
       <div class="sub-pills">
-        <button class="pill active" onclick="setCategoryFilter('ALL', this)" id="pillAll">الكل</button>
-        <button class="pill" onclick="setCategoryFilter('RFQ', this)">RFQs</button>
-        <button class="pill" onclick="setCategoryFilter('Technical', this)" id="pillTech">فني / Technical</button>
+        <button type="button" class="pill active" onclick="setCategoryFilter('ALL', this)" id="pillAll">الكل</button>
+        <button type="button" class="pill" onclick="setCategoryFilter('RFQ', this)">RFQs</button>
+        <button type="button" class="pill" onclick="setCategoryFilter('Technical', this)" id="pillTech">فني / Technical</button>
       </div>
       <div id="rfqsList"></div>
     </section>
 
-    <!-- Quotes, Orders & Projects -->
     <section id="tab-deals" class="hidden">
       <div id="dealsList"></div>
     </section>
 
-    <!-- Customers -->
     <section id="tab-customers" class="hidden">
       <div id="customersList"></div>
     </section>
 
-    <!-- Follow-ups -->
     <section id="tab-followups" class="hidden">
       <div id="followupsList"></div>
     </section>
 
-    <!-- Settings, Colors & Backup Vault -->
     <section id="tab-settings" class="hidden">
       <div class="card">
         <h3 style="margin-top:0;" id="colorHeading">تخصيص ألوان التطبيق</h3>
         <div class="presets-row">
-          <button class="preset-btn" onclick="applyColorPreset('enjaz')"><span class="swatch" style="background:#0a2540"></span>إنجاز ذهبي</button>
-          <button class="preset-btn" onclick="applyColorPreset('ocean')"><span class="swatch" style="background:#0f4c81"></span>أزرق صناعي</button>
-          <button class="preset-btn" onclick="applyColorPreset('emerald')"><span class="swatch" style="background:#065f46"></span>أخضر هندسي</button>
-          <button class="preset-btn" onclick="applyColorPreset('slate')"><span class="swatch" style="background:#1e293b"></span>فولاذي داكن</button>
+          <button type="button" class="preset-btn" onclick="applyColorPreset('enjaz')"><span class="swatch" style="background:#0a2540"></span>إنجاز ذهبي</button>
+          <button type="button" class="preset-btn" onclick="applyColorPreset('ocean')"><span class="swatch" style="background:#0f4c81"></span>أزرق صناعي</button>
+          <button type="button" class="preset-btn" onclick="applyColorPreset('emerald')"><span class="swatch" style="background:#065f46"></span>أخضر هندسي</button>
+          <button type="button" class="preset-btn" onclick="applyColorPreset('slate')"><span class="swatch" style="background:#1e293b"></span>فولاذي داكن</button>
         </div>
 
         <div class="color-grid">
@@ -658,7 +664,7 @@
           </label>
         </div>
 
-        <button class="btn-cancel" onclick="resetColors()" id="btnResetColors">استعادة الألوان الافتراضية</button>
+        <button type="button" class="btn-cancel" onclick="resetColors()" id="btnResetColors">استعادة الألوان الافتراضية</button>
       </div>
 
       <div class="card">
@@ -675,15 +681,15 @@
         <label style="font-size:12px;font-weight:700;color:var(--muted);" id="lblSetCompDesc">نبذة الشركة في الواجهة الرئيسية</label>
         <textarea class="settings-input" id="setCompanyDesc" rows="2"></textarea>
 
-        <button class="btn-primary" onclick="saveCompanySettings()" id="btnSaveCompany">حفظ بيانات الشركة</button>
+        <button type="button" class="btn-primary" onclick="saveCompanySettings()" id="btnSaveCompany">حفظ بيانات الشركة</button>
       </div>
 
       <div class="card">
         <h3 style="margin-top:0;" id="backupHeading">خزنة البيانات والنسخ الاحتياطي (Data Vault)</h3>
         <p class="card-sub" id="backupDesc">احفظ نسخة مستقلة من جميع الطلبات، العملاء، العروض، والمهام في ملف JSON على جهازك أو استعدها في أي وقت.</p>
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
-          <button class="btn-primary" onclick="exportBackup()" id="btnExport">⬇️ تصدير نسخة احتياطية (JSON)</button>
-          <button class="btn-secondary" onclick="document.getElementById('importFile').click()" id="btnImport">⬆️ استيراد نسخة محفوظة</button>
+          <button type="button" class="btn-primary" onclick="exportBackup()" id="btnExport">⬇️ تصدير نسخة احتياطية (JSON)</button>
+          <button type="button" class="btn-secondary" onclick="document.getElementById('importFile').click()" id="btnImport">⬆️ استيراد نسخة محفوظة</button>
           <input type="file" id="importFile" accept=".json" class="hidden" onchange="importBackup(event)" />
         </div>
         <div id="vaultStats" class="card-sub" style="margin-top:10px;font-weight:700;"></div>
@@ -691,18 +697,19 @@
     </section>
   </div>
 
-  <button class="fab" onclick="openAddModal()" id="fabBtn">+ إضافة عنصر</button>
+  <button type="button" class="fab" onclick="openAddModal()" id="fabBtn">+ إضافة عنصر</button>
 
   <nav>
-    <button class="active" onclick="switchTab('dashboard', this)" id="navDash">الرئيسية</button>
-    <button onclick="switchTab('rfqs', this)" id="navRfqs">الطلبات</button>
-    <button onclick="switchTab('deals', this)" id="navDeals">العروض/الأوامر</button>
-    <button onclick="switchTab('customers', this)" id="navCust">العملاء</button>
-    <button onclick="switchTab('followups', this)" id="navTasks">المتابعة</button>
-    <button onclick="switchTab('settings', this)" id="navSet">الإعدادات</button>
+    <button type="button" class="active" onclick="switchTab('dashboard', this)" id="navDash">الرئيسية</button>
+    <button type="button" onclick="switchTab('rfqs', this)" id="navRfqs">الطلبات</button>
+    <button type="button" onclick="switchTab('deals', this)" id="navDeals">العروض/الأوامر</button>
+    <button type="button" onclick="switchTab('customers', this)" id="navCust">العملاء</button>
+    <button type="button" onclick="switchTab('followups', this)" id="navTasks">المتابعة</button>
+    <button type="button" onclick="switchTab('settings', this)" id="navSet">الإعدادات</button>
   </nav>
 
-  <!-- Add / Edit Modal -->
   <div class="modal-bg" id="modalBg">
     <div class="modal">
-      <h3 id="modalTitle" style="margin
+      <h3 id="modalTitle" style="margin-top:0;">إضافة سجل جديد</h3>
+      <form onsubmit="saveRecord(event)">
+        <label style="font-size:12px;font-weight:700;">النوع<
