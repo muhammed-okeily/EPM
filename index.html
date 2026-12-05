@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
@@ -706,10 +706,473 @@
     <button type="button" onclick="switchTab('customers', this)" id="navCust">العملاء</button>
     <button type="button" onclick="switchTab('followups', this)" id="navTasks">المتابعة</button>
     <button type="button" onclick="switchTab('settings', this)" id="navSet">الإعدادات</button>
-  </nav>
-
+      </nav>
+  
   <div class="modal-bg" id="modalBg">
     <div class="modal">
       <h3 id="modalTitle" style="margin-top:0;">إضافة سجل جديد</h3>
       <form onsubmit="saveRecord(event)">
-        <label style="font-size:12px;font-weight:700;">النوع<
+        <label style="font-size:12px;font-weight:700;">النوع</label>
+        <select id="recType">
+          <option value="RFQ">طلب سعر / RFQ</option>
+          <option value="Technical">دراسة فنية / Technical</option>
+          <option value="Quote">عرض سعر / Quote</option>
+          <option value="Order">أمر توريد أو مشروع / Order</option>
+          <option value="Customer">عميل / Customer</option>
+          <option value="Followup">مهمة متابعة / Follow-up</option>
+        </select>
+
+        <label style="font-size:12px;font-weight:700;">العنوان أو اسم الجهة</label>
+        <input id="recTitle" required placeholder="مثال: مبادل حراري TRANTER GLD 145" />
+
+        <label style="font-size:12px;font-weight:700;">الكود أو المرجع</label>
+        <input id="recCode" placeholder="مثال: RFQ-2026-014" />
+
+        <label style="font-size:12px;font-weight:700;">التفاصيل أو المواصفات</label>
+        <textarea id="recNotes" rows="3" placeholder="أدخل المواصفات الفنية، الكميات، أو ملاحظات المتابعة..."></textarea>
+
+        <label style="font-size:12px;font-weight:700;">الحالة</label>
+        <input id="recStatus" value="قيد المتابعة" />
+
+        <div class="modal-actions">
+          <button type="button" class="btn-cancel" onclick="closeAddModal()">إلغاء</button>
+          <button type="submit" class="btn-primary">حفظ</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-bg" id="qrModalBg">
+    <div class="modal">
+      <h3 style="margin-top:0;">مسح أو إدخال رمز QR</h3>
+      <p class="qr-status" id="qrStatus">جاري تجهيز الكاميرا، أو يمكنك إدخال الكود أو رقم المرجع يدوياً بالأسفل.</p>
+      <video id="qrVideo" playsinline muted></video>
+      <label style="font-size:12px;font-weight:700;">رمز QR أو رقم المرجع</label>
+      <input id="qrManualInput" placeholder="مثال: RFQ-2026-014 أو اسم المعدة..." />
+      <div class="modal-actions">
+        <button type="button" class="btn-cancel" onclick="closeQrModal()">إغلاق</button>
+        <button type="button" class="btn-primary" onclick="applyScannedQr()">بحث بالرمز</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "epm_business_hub_v4";
+    const PRESETS = {
+      enjaz: { primary: "#0a2540", primaryLight: "#133b63", accent: "#c59b27", bg: "#f4f6f9", card: "#ffffff" },
+      ocean: { primary: "#0f4c81", primaryLight: "#1d6fa5", accent: "#d97706", bg: "#f0f6fc", card: "#ffffff" },
+      emerald: { primary: "#065f46", primaryLight: "#047857", accent: "#eab308", bg: "#f2fbf7", card: "#ffffff" },
+      slate: { primary: "#1e293b", primaryLight: "#334155", accent: "#f59e0b", bg: "#eef2f6", card: "#ffffff" }
+    };
+
+    const defaultState = {
+      lang: "ar",
+      dark: false,
+      activeTab: "dashboard",
+      categoryFilter: "ALL",
+      editingId: null,
+      colors: { primary: "#0a2540", primaryLight: "#133b63", accent: "#c59b27", bg: "#f4f6f9", card: "#ffffff" },
+      company: {
+        name: "EPM • Enjaz Holdings",
+        short: "EPM",
+        sub: "Industrial & Energy Solutions",
+        tag: "ENGINEERING • PROCUREMENT • MAINTENANCE",
+        desc: "حلول هندسية متكاملة لقطاعات النفط والغاز، البتروكيماويات، الطاقة، والمبادلات الحرارية والمعدات الصناعية."
+      },
+      records: [
+        { id: 1, type: "RFQ", title: "مبادلات حرارية لوحية TRANTER GLD 145", code: "RFQ-2026-101", notes: "300-310 لوح نشط + 36 احتياطي + 990 جوان", status: "جديد" },
+        { id: 2, type: "Technical", title: "مراجعة أبعاد وحرارات MX25-BFD", code: "TECH-2026-042", notes: "تدقيق بيانات التصميم الحراري وتوافق الجوانات", status: "قيد المراجعة" },
+        { id: 3, type: "Quote", title: "عرض سعر ملفات تبريد وتسخين صناعية", code: "QT-2026-088", notes: "توريد وفحص هيدروستاتيكي كامل", status: "مرسل" },
+        { id: 4, type: "Order", title: "توريد وتركيب معدات محطة الطاقة", code: "PO-2026-019", notes: "مرحلة التسليم والمطابقة الفنية", status: "جاري التنفيذ" },
+        { id: 5, type: "Customer", title: "قطاع البتروكيماويات والطاقة", code: "CUST-01", notes: "عميل رئيسي - متابعة العقود السنوية", status: "نشط" },
+        { id: 6, type: "Followup", title: "تأكيد الجدول الزمني للتوريد مع المورد", code: "FU-07", notes: "متابعة شحنة القطع الفنية قبل نهاية الأسبوع", status: "عاجل" }
+      ]
+    };
+
+    function cloneObj(data) {
+      return JSON.parse(JSON.stringify(data));
+    }
+
+    let state = loadState();
+    let qrStream = null;
+    let qrScanTimer = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return cloneObj(defaultState);
+        const parsed = JSON.parse(raw);
+        return {
+          ...cloneObj(defaultState),
+          ...parsed,
+          colors: { ...PRESETS.enjaz, ...(parsed.colors || {}) },
+          company: { ...defaultState.company, ...(parsed.company || {}) },
+          records: Array.isArray(parsed.records) ? parsed.records : cloneObj(defaultState.records)
+        };
+      } catch {
+        return cloneObj(defaultState);
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      updateVaultStats();
+    }
+
+    function applyThemeAndColors() {
+      const root = document.documentElement;
+      const c = state.colors;
+      root.style.setProperty("--primary", c.primary);
+      root.style.setProperty("--primary-light", c.primaryLight || c.primary);
+      root.style.setProperty("--accent", c.accent);
+      if (!state.dark) {
+        root.style.setProperty("--bg", c.bg);
+        root.style.setProperty("--card", c.card);
+      } else {
+        root.style.setProperty("--bg", "#0b1120");
+        root.style.setProperty("--card", "#131c31");
+      }
+      document.body.classList.toggle("dark", Boolean(state.dark));
+      document.getElementById("themeBtn").textContent = state.dark ? "☀️" : "🌙";
+
+      document.getElementById("pickPrimary").value = c.primary;
+      document.getElementById("pickAccent").value = c.accent;
+      document.getElementById("pickBg").value = c.bg;
+      document.getElementById("pickCard").value = c.card;
+    }
+
+    function applyCompanyBranding() {
+      const comp = state.company;
+      document.getElementById("brandShort").textContent = (comp.short || "EPM").toUpperCase();
+      document.getElementById("headerCompanyName").textContent = comp.name;
+      document.getElementById("headerSubtitle").textContent = comp.sub;
+      document.getElementById("heroTag").textContent = comp.tag;
+      document.getElementById("heroCompanyTitle").textContent = comp.name;
+      document.getElementById("heroCompanyDesc").textContent = comp.desc;
+
+      document.getElementById("setCompanyName").value = comp.name;
+      document.getElementById("setCompanyShort").value = comp.short;
+      document.getElementById("setCompanySub").value = comp.sub;
+      document.getElementById("setCompanyDesc").value = comp.desc;
+    }
+
+    function toggleDarkMode() {
+      state.dark = !state.dark;
+      saveState();
+      applyThemeAndColors();
+    }
+
+    function toggleLang() {
+      state.lang = state.lang === "ar" ? "en" : "ar";
+      document.documentElement.lang = state.lang;
+      document.documentElement.dir = state.lang === "ar" ? "rtl" : "ltr";
+      document.getElementById("langBtn").textContent = state.lang === "ar" ? "EN" : "AR";
+      saveState();
+      renderAll();
+    }
+
+    function applyColorPreset(name) {
+      if (!PRESETS[name]) return;
+      state.colors = { ...PRESETS[name] };
+      saveState();
+      applyThemeAndColors();
+    }
+
+    function updateColorsFromPickers() {
+      state.colors.primary = document.getElementById("pickPrimary").value;
+      state.colors.primaryLight = state.colors.primary;
+      state.colors.accent = document.getElementById("pickAccent").value;
+      state.colors.bg = document.getElementById("pickBg").value;
+      state.colors.card = document.getElementById("pickCard").value;
+      saveState();
+      applyThemeAndColors();
+    }
+
+    function resetColors() {
+      state.colors = { ...PRESETS.enjaz };
+      state.dark = false;
+      saveState();
+      applyThemeAndColors();
+    }
+
+    function saveCompanySettings() {
+      state.company.name = document.getElementById("setCompanyName").value.trim() || "EPM • Enjaz Holdings";
+      state.company.short = (document.getElementById("setCompanyShort").value.trim() || "EPM").slice(0, 5);
+      state.company.sub = document.getElementById("setCompanySub").value.trim() || "Industrial & Energy Solutions";
+      state.company.desc = document.getElementById("setCompanyDesc").value.trim() || defaultState.company.desc;
+      saveState();
+      applyCompanyBranding();
+      alert(state.lang === "ar" ? "تم حفظ بيانات الشركة بنجاح" : "Company settings saved");
+    }
+
+    function switchTab(tabName, btnEl) {
+      state.activeTab = tabName;
+      saveState();
+      document.querySelectorAll("section[id^='tab-']").forEach((sec) => {
+        sec.classList.toggle("hidden", sec.id !== `tab-${tabName}`);
+      });
+      document.querySelectorAll("nav button").forEach((b) => b.classList.remove("active"));
+      if (btnEl) btnEl.classList.add("active");
+      renderAll();
+    }
+
+    function setCategoryFilter(cat, el) {
+      state.categoryFilter = cat;
+      document.querySelectorAll(".sub-pills .pill").forEach((p) => p.classList.remove("active"));
+      if (el) el.classList.add("active");
+      renderAll();
+    }
+
+    function openAddModal(editId = null) {
+      state.editingId = editId;
+      const modal = document.getElementById("modalBg");
+      if (editId) {
+        const rec = state.records.find((r) => r.id === editId);
+        if (!rec) return;
+        document.getElementById("modalTitle").textContent = "تعديل السجل";
+        document.getElementById("recType").value = rec.type;
+        document.getElementById("recTitle").value = rec.title;
+        document.getElementById("recCode").value = rec.code || "";
+        document.getElementById("recNotes").value = rec.notes || "";
+        document.getElementById("recStatus").value = rec.status || "قيد المتابعة";
+      } else {
+        document.getElementById("modalTitle").textContent = "إضافة سجل جديد";
+        document.getElementById("recType").value = "RFQ";
+        document.getElementById("recTitle").value = "";
+        document.getElementById("recCode").value = "";
+        document.getElementById("recNotes").value = "";
+        document.getElementById("recStatus").value = "قيد المتابعة";
+      }
+      modal.classList.add("open");
+    }
+
+    function closeAddModal() {
+      document.getElementById("modalBg").classList.remove("open");
+      state.editingId = null;
+    }
+
+    function saveRecord(e) {
+      e.preventDefault();
+      const payload = {
+        type: document.getElementById("recType").value,
+        title: document.getElementById("recTitle").value.trim(),
+        code: document.getElementById("recCode").value.trim(),
+        notes: document.getElementById("recNotes").value.trim(),
+        status: document.getElementById("recStatus").value.trim() || "قيد المتابعة"
+      };
+      if (!payload.title) return;
+
+      if (state.editingId) {
+        state.records = state.records.map((r) => (r.id === state.editingId ? { ...r, ...payload } : r));
+      } else {
+        state.records.unshift({ id: Date.now(), ...payload });
+      }
+      saveState();
+      closeAddModal();
+      renderAll();
+    }
+
+    function deleteRecord(id) {
+      if (!confirm("هل تريد حذف هذا السجل؟")) return;
+      state.records = state.records.filter((r) => r.id !== id);
+      saveState();
+      renderAll();
+    }
+
+    function syncData() {
+      saveState();
+      renderAll();
+      const btn = document.getElementById("syncBtn");
+      const oldText = btn.textContent;
+      btn.textContent = "✓";
+      setTimeout(() => { btn.textContent = oldText; }, 1000);
+    }
+
+    function exportBackup() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `epm-business-hub-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function importBackup(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const imported = JSON.parse(reader.result);
+          if (!Array.isArray(imported.records)) throw new Error("Invalid format");
+          state = {
+            ...cloneObj(defaultState),
+            ...imported,
+            colors: { ...PRESETS.enjaz, ...(imported.colors || {}) },
+            company: { ...defaultState.company, ...(imported.company || {}) }
+          };
+          saveState();
+          applyThemeAndColors();
+          applyCompanyBranding();
+          renderAll();
+          alert("تم استيراد النسخة الاحتياطية بنجاح");
+        } catch {
+          alert("تعذر قراءة ملف النسخة الاحتياطية");
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = "";
+    }
+
+    function updateVaultStats() {
+      const el = document.getElementById("vaultStats");
+      if (!el) return;
+      el.textContent = `إجمالي السجلات المحفوظة محلياً: ${state.records.length}`;
+    }
+
+    async function openQrScanner() {
+      const modal = document.getElementById("qrModalBg");
+      const statusEl = document.getElementById("qrStatus");
+      const videoEl = document.getElementById("qrVideo");
+      document.getElementById("qrManualInput").value = "";
+      modal.classList.add("open");
+
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        statusEl.textContent = "الكاميرا غير مدعومة في هذا العرض؛ أدخل الكود أو رقم المرجع يدوياً للبحث.";
+        videoEl.classList.add("hidden");
+        return;
+      }
+
+      try {
+        videoEl.classList.remove("hidden");
+        statusEl.textContent = "جاري تشغيل الكاميرا...";
+        qrStream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: { ideal: "environment" } },
+          audio: false
+        });
+        videoEl.srcObject = qrStream;
+        await videoEl.play();
+        statusEl.textContent = "وجّه الكاميرا نحو رمز QR أو اكتب الكود يدوياً بالأسفل.";
+
+        if ("BarcodeDetector" in window) {
+          const detector = new BarcodeDetector({ formats: ["qr_code", "code_128", "ean_13"] });
+          qrScanTimer = setInterval(async () => {
+            if (!videoEl.srcObject || videoEl.readyState < 2) return;
+            try {
+              const codes = await detector.detect(videoEl);
+              if (codes && codes.length > 0 && codes[0].rawValue) {
+                document.getElementById("qrManualInput").value = codes[0].rawValue;
+                applyScannedQr();
+              }
+            } catch {}
+          }, 450);
+        }
+      } catch {
+        statusEl.textContent = "تعذر الوصول للكاميرا؛ يمكنك إدخال الكود يدوياً أو تفعيل إذن الكاميرا من إعدادات الهاتف.";
+        videoEl.classList.add("hidden");
+      }
+    }
+
+    function closeQrModal() {
+      if (qrScanTimer) {
+        clearInterval(qrScanTimer);
+        qrScanTimer = null;
+      }
+      if (qrStream) {
+        qrStream.getTracks().forEach((t) => t.stop());
+        qrStream = null;
+      }
+      const videoEl = document.getElementById("qrVideo");
+      videoEl.srcObject = null;
+      document.getElementById("qrModalBg").classList.remove("open");
+    }
+
+    function applyScannedQr() {
+      const code = document.getElementById("qrManualInput").value.trim();
+      closeQrModal();
+      if (!code) return;
+      const searchInput = document.getElementById("searchInput");
+      searchInput.value = code;
+      renderAll();
+    }
+
+    function renderCard(item) {
+      return `
+        <div class="card">
+          <div class="card-top">
+            <div class="card-title">${escapeHtml(item.title)}</div>
+            ${item.code ? `<span class="card-code">${escapeHtml(item.code)}</span>` : ""}
+          </div>
+          ${item.notes ? `<div class="card-sub">${escapeHtml(item.notes)}</div>` : ""}
+          <div class="card-footer">
+            <span class="badge">${escapeHtml(item.status || "نشط")} • ${escapeHtml(item.type)}</span>
+            <div class="card-actions">
+              <button type="button" class="btn-sm" onclick="openAddModal(${item.id})">تعديل</button>
+              <button type="button" class="btn-sm del" onclick="deleteRecord(${item.id})">حذف</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderAll() {
+      const q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
+      const filtered = state.records.filter((r) => {
+        if (!q) return true;
+        return [r.title, r.code, r.notes, r.type, r.status].some((f) =>
+          String(f || "").toLowerCase().includes(q)
+        );
+      });
+
+      const rfqCount = state.records.filter((r) => r.type === "RFQ" || r.type === "Technical").length;
+      const quoteCount = state.records.filter((r) => r.type === "Quote").length;
+      const orderCount = state.records.filter((r) => r.type === "Order").length;
+      const taskCount = state.records.filter((r) => r.type === "Followup").length;
+
+      document.getElementById("statRfqs").textContent = rfqCount;
+      document.getElementById("statQuotes").textContent = quoteCount;
+      document.getElementById("statOrders").textContent = orderCount;
+      document.getElementById("statTasks").textContent = taskCount;
+
+      const emptyMsg = `<div class="card"><div class="card-sub">لا توجد سجلات مطابقة.</div></div>`;
+
+      document.getElementById("latestList").innerHTML =
+        filtered.slice(0, 6).map(renderCard).join("") || emptyMsg;
+
+      const rfqItems = filtered.filter((r) => {
+        if (state.categoryFilter === "ALL") return r.type === "RFQ" || r.type === "Technical";
+        return r.type === state.categoryFilter;
+      });
+      document.getElementById("rfqsList").innerHTML = rfqItems.map(renderCard).join("") || emptyMsg;
+
+      const dealItems = filtered.filter((r) => r.type === "Quote" || r.type === "Order");
+      document.getElementById("dealsList").innerHTML = dealItems.map(renderCard).join("") || emptyMsg;
+
+      const custItems = filtered.filter((r) => r.type === "Customer");
+      document.getElementById("customersList").innerHTML = custItems.map(renderCard).join("") || emptyMsg;
+
+      const taskItems = filtered.filter((r) => r.type === "Followup");
+      document.getElementById("followupsList").innerHTML = taskItems.map(renderCard).join("") || emptyMsg;
+
+      updateVaultStats();
+    }
+
+    try {
+      applyThemeAndColors();
+      applyCompanyBranding();
+      renderAll();
+    } catch (e) {
+      console.error("Startup error:", e);
+    }
+  </script>
+</body>
+</html>
