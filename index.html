@@ -1,140 +1,605 @@
+أضفت لك داخل قسم الإعدادات (Settings) أداة لتغيير الألوان الأساسية للتطبيق مباشرة من جواه (اللون الأساسي Primary، ولون التمييز Accent، ولون الخلفية Background، ولون البطاقات Card)، مع:
+ * منتقي ألوان مباشر (Color Pickers) لأي لون تريده.
+ * أزرار ثيمات جاهزة بضغطة واحدة (هوية إنجاز/ذهبي، أزرق صناعي، أخضر هندسي، أو أزرق فولاذي).
+ * زر استعادة الألوان الافتراضية وتلقائية حفظ الألوان في الذاكرة المحلية مع دعم كامل للوضع الليلي (Dark Mode).
+إليك الكود الكامل المحدّث (index.html):
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>EPM Business Manager</title>
+  <title>EPM Business Hub</title>
   <style>
     :root {
-      --primary: #0f3d5e;
-      --secondary: #1b6ca8;
-      --accent: #0ea5e9;
-      --bg: #f1f5f9;
+      --primary: #0a2540;
+      --primary-light: #133b63;
+      --accent: #c59b27;
+      --accent-soft: rgba(197, 155, 39, 0.14);
+      --bg: #f4f6f9;
       --card: #ffffff;
       --text: #0f172a;
       --muted: #64748b;
       --border: #e2e8f0;
-      --success-bg: #dcfce7;
-      --success-text: #166534;
+      --input-bg: #ffffff;
+      --nav-bg: #ffffff;
+      --badge-bg: #dcfce7;
+      --badge-text: #166534;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+      --shadow: 0 4px 14px rgba(10, 37, 64, 0.06);
     }
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif; }
-  <script>
-  if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.getRegistrations().then(function(registrations) {
-      for (let registration of registrations) {
-        registration.update();
-      }
-    });
-  }
-</script>
-        
-    body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 84px; }
+
+    body.dark {
+      --accent-soft: rgba(234, 179, 8, 0.18);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: #1e293b;
+      --input-bg: #1e293b;
+      --nav-bg: #111827;
+      --badge-bg: rgba(22, 101, 52, 0.35);
+      --badge-text: #86efac;
+      --danger: #f87171;
+      --danger-bg: rgba(220, 38, 38, 0.2);
+      --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 88px;
+      transition: background 0.25s, color 0.25s;
+    }
+
     header {
-      background: var(--primary); color: #fff; padding: 14px 16px;
-      display: flex; justify-content: space-between; align-items: center;
-      position: sticky; top: 0; z-index: 20; box-shadow: 0 2px 8px rgba(15,61,94,0.18);
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      color: #fff;
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      border-bottom: 2px solid var(--accent);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
     }
-    header h1 { margin: 0; font-size: 17px; font-weight: 700; letter-spacing: 0.2px; }
-    .header-actions { display: flex; gap: 8px; }
+
+    .brand-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #0a2540;
+      font-weight: 900;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      letter-spacing: 0.5px;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+    }
+
+    .header-sub {
+      font-size: 11px;
+      opacity: 0.82;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 6px;
+    }
+
     .header-actions button {
-      background: rgba(255,255,255,0.16); color: #fff; border: 1px solid rgba(255,255,255,0.2);
-      padding: 6px 11px; border-radius: 8px; cursor: pointer; font-weight: 700; font-size: 12px;
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 6px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 12px;
     }
-    .container { padding: 14px; max-width: 960px; margin: auto; }
-    .banner {
-      background: linear-gradient(135deg, var(--primary), var(--secondary));
-      color: #fff; padding: 16px; border-radius: 14px; margin-bottom: 14px;
-      box-shadow: 0 4px 12px rgba(15,61,94,0.15);
+
+    .container {
+      padding: 14px;
+      max-width: 980px;
+      margin: auto;
     }
-    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 16px; }
-    @media (min-width: 700px) { .grid { grid-template-columns: repeat(4, 1fr); } }
-    .stat-card {
-      background: var(--card); border-radius: 12px; padding: 14px;
-      border: 1px solid var(--border); box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+
+    .toolbar {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
     }
-    .stat-num { font-size: 22px; font-weight: 800; color: var(--primary); }
-    .stat-label { font-size: 12px; color: var(--muted); margin-top: 4px; font-weight: 600; }
+
     .search-box {
-      width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border);
-      background: var(--card); margin-bottom: 12px; font-size: 14px;
+      flex: 1;
+      padding: 11px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--input-bg);
+      color: var(--text);
+      font-size: 14px;
     }
-    .sub-pills { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 10px; }
+
+    .qr-btn {
+      background: var(--primary);
+      color: #fff;
+      border: 1px solid var(--accent);
+      border-radius: 10px;
+      padding: 0 14px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .hero-banner {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 70%, #1e4d7b 100%);
+      color: #fff;
+      padding: 18px;
+      border-radius: 14px;
+      margin-bottom: 16px;
+      border-inline-start: 4px solid var(--accent);
+      box-shadow: var(--shadow);
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: #fde047;
+      border: 1px solid rgba(234, 179, 8, 0.4);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .hero-title {
+      font-size: 18px;
+      font-weight: 800;
+      margin: 0 0 6px;
+    }
+
+    .hero-desc {
+      font-size: 13px;
+      opacity: 0.9;
+      line-height: 1.5;
+      margin: 0;
+    }
+
+    .sectors-strip {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 14px;
+    }
+
+    .sector-chip {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+      border-bottom: 2px solid var(--accent);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    @media (min-width: 700px) {
+      .grid { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    .stat-card {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 14px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stat-card::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      inset-inline-start: 0;
+      width: 100%;
+      height: 3px;
+      background: var(--accent);
+    }
+
+    .stat-num {
+      font-size: 23px;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 4px;
+      font-weight: 700;
+    }
+
+    .sub-pills {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+    }
+
     .pill {
-      background: var(--card); color: var(--muted); border: 1px solid var(--border);
-      padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 700;
-      white-space: nowrap; cursor: pointer;
+      background: var(--card);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
     }
-    .pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    .pill.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
     .card {
-      background: var(--card); border-radius: 12px; padding: 14px;
-      margin-bottom: 10px; border: 1px solid var(--border); box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+      background: var(--card);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 10px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
     }
-    .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
-    .card-title { font-weight: 700; font-size: 15px; color: var(--text); }
-    .card-code { font-size: 11px; font-weight: 700; color: var(--secondary); background: #eff6ff; padding: 2px 8px; border-radius: 6px; }
-    .card-sub { font-size: 13px; color: var(--muted); margin-top: 4px; line-height: 1.45; }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .card-title {
+      font-weight: 800;
+      font-size: 15px;
+      color: var(--text);
+    }
+
+    .card-code {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 3px 8px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    .card-sub {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 5px;
+      line-height: 1.45;
+    }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
     .badge {
-      display: inline-block; margin-top: 8px; background: var(--success-bg); color: var(--success-text);
-      padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 700;
+      display: inline-block;
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
     }
+
+    .card-actions {
+      display: flex;
+      gap: 6px;
+      margin-inline-start: auto;
+    }
+
+    .btn-sm {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-sm.del {
+      color: var(--danger);
+      background: var(--danger-bg);
+      border-color: transparent;
+    }
+
+    .color-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin: 10px 0 14px;
+    }
+
+    .color-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .color-item input[type="color"] {
+      width: 34px;
+      height: 28px;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .presets-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .preset-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .swatch {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      display: inline-block;
+      border: 1px solid rgba(0, 0, 0, 0.2);
+    }
+
     .fab {
-      position: fixed; bottom: 74px; inset-inline-end: 16px;
-      background: var(--primary); color: #fff; border: none;
-      padding: 12px 18px; border-radius: 999px; font-weight: 700; font-size: 13px;
-      box-shadow: 0 6px 16px rgba(15,61,94,0.28); cursor: pointer; z-index: 15;
+      position: fixed;
+      bottom: 76px;
+      inset-inline-end: 16px;
+      background: var(--accent);
+      color: #0a2540;
+      border: none;
+      padding: 12px 18px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 13px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+      cursor: pointer;
+      z-index: 20;
     }
+
     nav {
-      position: fixed; bottom: 0; left: 0; right: 0; background: var(--card);
-      border-top: 1px solid var(--border); display: flex; justify-content: space-around;
-      padding: 8px 4px; z-index: 20;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--nav-bg);
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-around;
+      padding: 8px 4px;
+      z-index: 30;
     }
+
     nav button {
-      background: none; border: none; color: var(--muted); font-size: 11px;
-      display: flex; flex-direction: column; align-items: center; cursor: pointer;
-      font-weight: 700; padding: 4px 6px; border-radius: 8px;
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 11px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      cursor: pointer;
+      font-weight: 700;
+      padding: 5px 6px;
+      border-radius: 8px;
     }
-    nav button.active { color: var(--primary); background: #eff6ff; }
+
+    nav button.active {
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
     .modal-bg {
-      display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.5);
-      align-items: center; justify-content: center; padding: 16px; z-index: 40;
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.65);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
     }
+
     .modal {
-      background: var(--card); width: 100%; max-width: 440px; border-radius: 14px;
-      padding: 18px; box-shadow: 0 12px 30px rgba(0,0,0,0.2);
+      background: var(--card);
+      color: var(--text);
+      width: 100%;
+      max-width: 450px;
+      border-radius: 14px;
+      padding: 18px;
+      border: 1px solid var(--border);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.35);
+      max-height: 90vh;
+      overflow-y: auto;
     }
-    .modal input, .modal select, .modal textarea {
-      width: 100%; padding: 10px; margin: 6px 0 12px; border: 1px solid #cbd5e1;
-      border-radius: 8px; font-size: 14px; background: #fff;
+
+    .modal input, .modal select, .modal textarea, .settings-input {
+      width: 100%;
+      padding: 10px;
+      margin: 6px 0 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 14px;
+      background: var(--input-bg);
+      color: var(--text);
     }
-    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; }
-    .btn-primary { background: var(--primary); color: #fff; border: none; padding: 9px 15px; border-radius: 8px; cursor: pointer; font-weight: 700; }
-    .btn-cancel { background: #e2e8f0; color: #1e293b; border: none; padding: 9px 15px; border-radius: 8px; cursor: pointer; font-weight: 700; }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #0a2540;
+      border: none;
+      padding: 9px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 800;
+    }
+
+    .btn-secondary {
+      background: var(--primary);
+      color: #fff;
+      border: 1px solid var(--border);
+      padding: 9px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .btn-cancel {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 9px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    #qrVideo {
+      width: 100%;
+      border-radius: 10px;
+      background: #000;
+      max-height: 260px;
+      object-fit: cover;
+      margin: 8px 0;
+    }
+
     .hidden { display: none; }
   </style>
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.getRegistrations().then(function(registrations) {
+        for (let registration of registrations) {
+          registration.update();
+        }
+      });
+    }
+  </script>
 </head>
 <body>
   <header>
-    <h1>EPM Business Hub</h1>
+    <div class="brand-box">
+      <div class="brand-mark" id="brandShort">EPM</div>
+      <div>
+        <h1 id="headerCompanyName">EPM • Enjaz Holdings</h1>
+        <div class="header-sub" id="headerSubtitle">Industrial & Energy Solutions</div>
+      </div>
+    </div>
     <div class="header-actions">
+      <button onclick="toggleDarkMode()" id="themeBtn" title="Dark Mode">🌙</button>
       <button onclick="syncData()" id="syncBtn">مزامنة</button>
       <button onclick="toggleLang()" id="langBtn">EN</button>
     </div>
   </header>
 
   <div class="container">
-    <input class="search-box" id="searchInput" oninput="renderAll()" placeholder="بحث باسم الشركة، رقم RFQ، أو المواصفات..." />
+    <div class="toolbar">
+      <input class="search-box" id="searchInput" oninput="renderAll()" placeholder="بحث باسم الشركة، رقم RFQ، أو المواصفات..." />
+      <button class="qr-btn" onclick="openQrScanner()" id="qrOpenBtn">📷 QR</button>
+    </div>
 
     <!-- Dashboard -->
     <section id="tab-dashboard">
-      <div class="banner">
-        <div id="bannerTitle" style="font-size:12px;opacity:0.88;">EPM Sales & Industrial Services Assistant</div>
-        <div id="bannerText" style="font-weight:700;font-size:15px;margin-top:6px;">متابعة العملاء، طلبات الأسعار، عروض الأسعار، والمهام في مكان واحد</div>
+      <div class="hero-banner">
+        <span class="hero-tag" id="heroTag">ENGINEERING • PROCUREMENT • MAINTENANCE</span>
+        <h2 class="hero-title" id="heroCompanyTitle">EPM • Enjaz Holdings</h2>
+        <p class="hero-desc" id="heroCompanyDesc">حلول هندسية متكاملة لقطاعات النفط والغاز، البتروكيماويات، الطاقة، والمبادلات الحرارية والمعدات الصناعية.</p>
+      </div>
+
+      <div class="sectors-strip">
+        <span class="sector-chip">Oil & Gas</span>
+        <span class="sector-chip">Refineries & Chemicals</span>
+        <span class="sector-chip">Energy & Power</span>
+        <span class="sector-chip">Heat Exchangers & Coils</span>
+        <span class="sector-chip">Heavy Industries</span>
       </div>
 
       <div class="grid">
         <div class="stat-card"><div class="stat-num" id="statRfqs">0</div><div class="stat-label" id="lblRfqs">طلبات الأسعار (RFQs)</div></div>
         <div class="stat-card"><div class="stat-num" id="statQuotes">0</div><div class="stat-label" id="lblQuotes">عروض الأسعار</div></div>
-        <div class="stat-card"><div class="stat-num" id="statOrders">0</div><div class="stat-label" id="lblOrders">أوامر الشراء والمشروعات</div></div>
+        <div class="stat-card"><div class="stat-num" id="statOrders">0</div><div class="stat-label" id="lblOrders">الأوامر والمشروعات</div></div>
         <div class="stat-card"><div class="stat-num" id="statTasks">0</div><div class="stat-label" id="lblTasks">مهام المتابعة</div></div>
       </div>
 
@@ -166,9 +631,71 @@
     <section id="tab-followups" class="hidden">
       <div id="followupsList"></div>
     </section>
+
+    <!-- Settings, Colors & Backup Vault -->
+    <section id="tab-settings" class="hidden">
+      <div class="card">
+        <h3 style="margin-top:0;" id="colorHeading">تخصيص ألوان التطبيق</h3>
+        <div class="presets-row">
+          <button class="preset-btn" onclick="applyColorPreset('enjaz')"><span class="swatch" style="background:#0a2540"></span>إنجاز ذهبي</button>
+          <button class="preset-btn" onclick="applyColorPreset('ocean')"><span class="swatch" style="background:#0f4c81"></span>أزرق صناعي</button>
+          <button class="preset-btn" onclick="applyColorPreset('emerald')"><span class="swatch" style="background:#065f46"></span>أخضر هندسي</button>
+          <button class="preset-btn" onclick="applyColorPreset('slate')"><span class="swatch" style="background:#1e293b"></span>فولاذي داكن</button>
+        </div>
+
+        <div class="color-grid">
+          <label class="color-item">
+            <span>اللون الأساسي (Primary)</span>
+            <input type="color" id="pickPrimary" onchange="updateColorsFromPickers()" />
+          </label>
+          <label class="color-item">
+            <span>لون التمييز (Accent)</span>
+            <input type="color" id="pickAccent" onchange="updateColorsFromPickers()" />
+          </label>
+          <label class="color-item">
+            <span>لون الخلفية (Background)</span>
+            <input type="color" id="pickBg" onchange="updateColorsFromPickers()" />
+          </label>
+          <label class="color-item">
+            <span>لون البطاقات (Card)</span>
+            <input type="color" id="pickCard" onchange="updateColorsFromPickers()" />
+          </label>
+        </div>
+
+        <button class="btn-cancel" onclick="resetColors()" id="btnResetColors">استعادة الألوان الافتراضية</button>
+      </div>
+
+      <div class="card">
+        <h3 style="margin-top:0;" id="setCompanyHeading">إعدادات وهوية الشركة</h3>
+        <label style="font-size:12px;font-weight:700;color:var(--muted);" id="lblSetCompName">اسم الشركة المعروض في التطبيق</label>
+        <input class="settings-input" id="setCompanyName" placeholder="EPM • Enjaz Holdings" />
+
+        <label style="font-size:12px;font-weight:700;color:var(--muted);" id="lblSetCompShort">الاختصار (Logo Mark)</label>
+        <input class="settings-input" id="setCompanyShort" maxlength="5" placeholder="EPM" />
+
+        <label style="font-size:12px;font-weight:700;color:var(--muted);" id="lblSetCompSub">الوصف الفرعي</label>
+        <input class="settings-input" id="setCompanySub" placeholder="Industrial & Energy Solutions" />
+
+        <label style="font-size:12px;font-weight:700;color:var(--muted);" id="lblSetCompDesc">نبذة الشركة في الواجهة الرئيسية</label>
+        <textarea class="settings-input" id="setCompanyDesc" rows="2"></textarea>
+
+        <button class="btn-primary" onclick="saveCompanySettings()" id="btnSaveCompany">حفظ بيانات الشركة</button>
+      </div>
+
+      <div class="card">
+        <h3 style="margin-top:0;" id="backupHeading">خزنة البيانات والنسخ الاحتياطي (Data Vault)</h3>
+        <p class="card-sub" id="backupDesc">احفظ نسخة مستقلة من جميع الطلبات، العملاء، العروض، والمهام في ملف JSON على جهازك أو استعدها في أي وقت.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
+          <button class="btn-primary" onclick="exportBackup()" id="btnExport">⬇️ تصدير نسخة احتياطية (JSON)</button>
+          <button class="btn-secondary" onclick="document.getElementById('importFile').click()" id="btnImport">⬆️ استيراد نسخة محفوظة</button>
+          <input type="file" id="importFile" accept=".json" class="hidden" onchange="importBackup(event)" />
+        </div>
+        <div id="vaultStats" class="card-sub" style="margin-top:10px;font-weight:700;"></div>
+      </div>
+    </section>
   </div>
 
-  <button class="fab" onclick="openModal()" id="fabBtn">+ إضافة عنصر</button>
+  <button class="fab" onclick="openAddModal()" id="fabBtn">+ إضافة عنصر</button>
 
   <nav>
     <button class="active" onclick="switchTab('dashboard', this)" id="navDash">الرئيسية</button>
@@ -176,261 +703,10 @@
     <button onclick="switchTab('deals', this)" id="navDeals">العروض/الأوامر</button>
     <button onclick="switchTab('customers', this)" id="navCust">العملاء</button>
     <button onclick="switchTab('followups', this)" id="navTasks">المتابعة</button>
+    <button onclick="switchTab('settings', this)" id="navSet">الإعدادات</button>
   </nav>
 
-  <!-- Add Modal -->
+  <!-- Add / Edit Modal -->
   <div class="modal-bg" id="modalBg">
     <div class="modal">
-      <h3 id="modalTitle" style="margin-top:0;">إضافة سجل جديد</h3>
-      <select id="inpType">
-        <option value="RFQ">طلب سعر / استفسار فني (RFQ / Technical)</option>
-        <option value="DEAL">عرض سعر / أمر شراء / مشروع (Quote / Order / Project)</option>
-        <option value="TASK">مهمة متابعة (Follow-up)</option>
-      </select>
-      <input id="inpCompany" placeholder="اسم الشركة / العنوان" />
-      <input id="inpSubject" placeholder="الموضوع / رقم العرض أو الأمر" />
-      <textarea id="inpSpecs" rows="3" placeholder="المواصفات الفنية / القيمة / ملاحظات المتابعة"></textarea>
-      <div class="modal-actions">
-        <button class="btn-cancel" onclick="closeModal()" id="btnCancel">إلغاء</button>
-        <button class="btn-primary" onclick="saveRecord()" id="btnSave">حفظ</button>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    const SUPABASE_URL = 'https://wyorntnewcavhdgchggh.supabase.co';
-    const SUPABASE_KEY = 'sb_publishable_ynfbXjo6BNCSaciK-L7oug_vg68untV';
-    const STORAGE_KEY = 'epm_business_hub_v2';
-
-    let isAr = true;
-    let activeTab = 'dashboard';
-    let categoryFilter = 'ALL';
-
-    let state = {
-      rfqs: [
-        {
-          company_name: 'Petrojet Engineering',
-          rfq_number: 'RFQ-2026-884',
-          subject: 'Plate Heat Exchanger Gaskets & Spare Plates',
-          equipment_specs: 'TRANTER GLD 145 - 310 Active Plates, 36 Spare Plates, 990 Gaskets, 15L Glue',
-          category: 'RFQ',
-          draft_reply_created: true
-        },
-        {
-          company_name: 'El Sewedy Industrial',
-          rfq_number: 'TECH-2026-109',
-          subject: 'Chilled Water Cooling Coil Thermal Audit',
-          equipment_specs: '4 Rows Copper/Aluminum Coils - Air & Fluid Sizing Parameters',
-          category: 'Technical',
-          draft_reply_created: true
-        }
-      ],
-      deals: [
-        {
-          title: 'QT-2026-302 • Petrojet Engineering',
-          kind: 'Quotation',
-          details: 'Plate Heat Exchanger Gaskets & Spare Plates - Status: Sent'
-        },
-        {
-          title: 'PO-2026-118 • Delta Industrial Project',
-          kind: 'Order / Project',
-          details: 'Heat Exchanger MX25-BFD Supply & Gasket Verification - Status: In Progress'
-        }
-      ],
-      customers: [
-        { company_name: 'Petrojet Engineering', contact_name: 'Eng. Ahmed Hassan', email: 'a.hassan@petrojet.com' },
-        { company_name: 'El Sewedy Industrial', contact_name: 'Eng. Sara Mahmoud', email: 's.mahmoud@elsewedy.com' }
-      ],
-      followUps: [
-        { title: 'متابعة عرض سعر QT-2026-302 مع Petrojet', done: false },
-        { title: 'مراجعة مسودة الرد الإنجليزية لطلب المواصفات الفنية', done: false }
-      ]
-    };
-
-    function saveLocal() {
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
-    }
-
-    function loadLocal() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (parsed && Array.isArray(parsed.rfqs)) state = parsed;
-        }
-      } catch (_) {}
-    }
-
-    function toggleLang() {
-      isAr = !isAr;
-      document.documentElement.lang = isAr ? 'ar' : 'en';
-      document.documentElement.dir = isAr ? 'rtl' : 'ltr';
-      document.getElementById('langBtn').innerText = isAr ? 'EN' : 'عربي';
-      document.getElementById('syncBtn').innerText = isAr ? 'مزامنة' : 'Sync';
-      document.getElementById('searchInput').placeholder = isAr
-        ? 'بحث باسم الشركة، رقم RFQ، أو المواصفات...'
-        : 'Search company, RFQ number, or specs...';
-      document.getElementById('lblRfqs').innerText = isAr ? 'طلبات الأسعار (RFQs)' : 'RFQs & Tech';
-      document.getElementById('lblQuotes').innerText = isAr ? 'عروض الأسعار' : 'Quotations';
-      document.getElementById('lblOrders').innerText = isAr ? 'الأوامر والمشروعات' : 'Orders & Projects';
-      document.getElementById('lblTasks').innerText = isAr ? 'مهام المتابعة' : 'Follow-ups';
-      document.getElementById('latestTitle').innerText = isAr ? 'أحدث الفرص وطلبات الأسعار' : 'Latest Opportunities & RFQs';
-      document.getElementById('fabBtn').innerText = isAr ? '+ إضافة عنصر' : '+ Add Item';
-      document.getElementById('navDash').innerText = isAr ? 'الرئيسية' : 'Dashboard';
-      document.getElementById('navRfqs').innerText = isAr ? 'الطلبات' : 'RFQs';
-      document.getElementById('navDeals').innerText = isAr ? 'العروض/الأوامر' : 'Deals';
-      document.getElementById('navCust').innerText = isAr ? 'العملاء' : 'Customers';
-      document.getElementById('navTasks').innerText = isAr ? 'المتابعة' : 'Follow-ups';
-      renderAll();
-    }
-
-    function switchTab(tab, btn) {
-      activeTab = tab;
-      ['dashboard', 'rfqs', 'deals', 'customers', 'followups'].forEach(t => {
-        document.getElementById('tab-' + t).classList.toggle('hidden', t !== tab);
-      });
-      document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
-      if (btn) btn.classList.add('active');
-    }
-
-    function setCategoryFilter(cat, btn) {
-      categoryFilter = cat;
-      document.querySelectorAll('.sub-pills .pill').forEach(p => p.classList.remove('active'));
-      if (btn) btn.classList.add('active');
-      renderAll();
-    }
-
-    function openModal() { document.getElementById('modalBg').style.display = 'flex'; }
-    function closeModal() { document.getElementById('modalBg').style.display = 'none'; }
-
-    async function saveRecord() {
-      const type = document.getElementById('inpType').value;
-      const company = document.getElementById('inpCompany').value.trim();
-      const subject = document.getElementById('inpSubject').value.trim();
-      const specs = document.getElementById('inpSpecs').value.trim();
-      if (!company) return;
-
-      if (type === 'RFQ') {
-        const item = {
-          company_name: company,
-          rfq_number: 'RFQ-' + String(Date.now()).slice(-4),
-          subject: subject || 'Inquiry',
-          equipment_specs: specs,
-          category: 'RFQ',
-          draft_reply_created: false
-        };
-        state.rfqs.unshift(item);
-        if (!state.customers.some(c => c.company_name.toLowerCase() === company.toLowerCase())) {
-          state.customers.unshift({ company_name: company, contact_name: '', email: '' });
-        }
-        if (!SUPABASE_URL.includes('YOUR_SUPABASE')) {
-          await fetch(`${SUPABASE_URL}/rest/v1/rfqs`, {
-            method: 'POST',
-            headers: { 'apikey': SUPABASE_KEY, 'Authorization': `Bearer ${SUPABASE_KEY}`, 'Content-Type': 'application/json' },
-            body: JSON.stringify(item)
-          });
-        }
-      } else if (type === 'DEAL') {
-        state.deals.unshift({
-          title: `${subject || 'Quote/Order'} • ${company}`,
-          kind: 'Quote / Order / Project',
-          details: specs
-        });
-      } else {
-        state.followUps.unshift({
-          title: `${company}${subject ? ' - ' + subject : ''}${specs ? ' (' + specs + ')' : ''}`,
-          done: false
-        });
-      }
-
-      document.getElementById('inpCompany').value = '';
-      document.getElementById('inpSubject').value = '';
-      document.getElementById('inpSpecs').value = '';
-      saveLocal();
-      closeModal();
-      renderAll();
-    }
-
-    async function syncData() {
-      if (SUPABASE_URL.includes('YOUR_SUPABASE')) {
-        renderAll();
-        return;
-      }
-      const headers = { 'apikey': SUPABASE_KEY, 'Authorization': `Bearer ${SUPABASE_KEY}` };
-      const r1 = await fetch(`${SUPABASE_URL}/rest/v1/rfqs?order=received_at.desc`, { headers });
-      if (r1.ok) state.rfqs = await r1.json();
-      const r2 = await fetch(`${SUPABASE_URL}/rest/v1/customers?order=created_at.desc`, { headers });
-      if (r2.ok) state.customers = await r2.json();
-      saveLocal();
-      renderAll();
-    }
-
-    function matchesQuery(text, q) {
-      if (!q) return true;
-      return String(text || '').toLowerCase().includes(q.toLowerCase());
-    }
-
-    function rfqCardHtml(r) {
-      return `<div class="card">
-        <div class="card-top">
-          <div class="card-title">${r.company_name}</div>
-          <span class="card-code">${r.rfq_number || r.category || 'RFQ'}</span>
-        </div>
-        <div class="card-sub">${r.subject || ''}</div>
-        ${r.equipment_specs ? `<div class="card-sub">${r.equipment_specs}</div>` : ''}
-        ${r.draft_reply_created ? `<span class="badge">${isAr ? 'مسودة رد جاهزة في Gmail' : 'Draft Ready in Gmail'}</span>` : ''}
-      </div>`;
-    }
-
-    function renderAll() {
-      const q = document.getElementById('searchInput').value.trim();
-
-      document.getElementById('statRfqs').innerText = state.rfqs.length;
-      document.getElementById('statQuotes').innerText = state.deals.filter(d => String(d.title).includes('QT')).length || state.deals.length;
-      document.getElementById('statOrders').innerText = state.deals.length;
-      document.getElementById('statTasks').innerText = state.followUps.filter(t => !t.done).length;
-
-      const filteredRfqs = state.rfqs.filter(r => {
-        const catOk = categoryFilter === 'ALL' || r.category === categoryFilter;
-        const qOk = matchesQuery(`${r.company_name} ${r.rfq_number} ${r.subject} ${r.equipment_specs}`, q);
-        return catOk && qOk;
-      });
-
-      document.getElementById('latestList').innerHTML = filteredRfqs.slice(0, 4).map(rfqCardHtml).join('');
-      document.getElementById('rfqsList').innerHTML = filteredRfqs.map(rfqCardHtml).join('');
-
-      const filteredDeals = state.deals.filter(d => matchesQuery(`${d.title} ${d.details}`, q));
-      document.getElementById('dealsList').innerHTML = filteredDeals.map(d =>
-        `<div class="card">
-          <div class="card-top"><div class="card-title">${d.title}</div><span class="card-code">${d.kind}</span></div>
-          <div class="card-sub">${d.details || ''}</div>
-        </div>`
-      ).join('');
-
-      const filteredCust = state.customers.filter(c => matchesQuery(`${c.company_name} ${c.contact_name} ${c.email}`, q));
-      document.getElementById('customersList').innerHTML = filteredCust.map(c =>
-        `<div class="card">
-          <div class="card-title">${c.company_name}</div>
-          <div class="card-sub">${c.contact_name || ''} ${c.email ? '• ' + c.email : ''}</div>
-        </div>`
-      ).join('');
-
-      const filteredTasks = state.followUps.filter(f => matchesQuery(f.title, q));
-      document.getElementById('followupsList').innerHTML = filteredTasks.map((f, i) =>
-        `<div class="card">
-          <label style="display:flex;align-items:center;gap:10px;cursor:pointer;">
-            <input type="checkbox" ${f.done ? 'checked' : ''} onchange="state.followUps[${i}].done=this.checked;saveLocal();renderAll()">
-            <span style="${f.done ? 'text-decoration:line-through;color:var(--muted)' : 'font-weight:600'}">${f.title}</span>
-          </label>
-        </div>`
-      ).join('');
-    }
-
-    loadLocal();
-    renderAll();
-    syncData();
-  </script>
-</body>
-  </html>
-
-
+      <h3 id="modalTitle" style="margin
