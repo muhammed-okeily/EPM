@@ -1,4 +1,4 @@
-Name: Build EPM Android APK
+name: Build EPM Android APK
 
 on:
   push:
@@ -61,7 +61,7 @@ jobs:
           done
 
           if [ -n "$ICON_SRC" ]; then
-            python3 - << 'EOF'
+            ICON_SRC="$ICON_SRC" python3 - << 'EOF'
           import os, glob, shutil
 
           src = os.environ.get("ICON_SRC", "")
@@ -96,8 +96,6 @@ jobs:
                   with open(manifest_path, "w", encoding="utf-8") as f:
                       f.write(content)
           EOF
-        env:
-          ICON_SRC: ${{ steps.prepare.outputs.icon }}
 
       - name: Build Debug APK
         run: |
