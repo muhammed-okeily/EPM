@@ -1,4 +1,4 @@
-name: Build EPM Android APK
+Name: Build EPM Android APK
 
 on:
   push:
@@ -53,28 +53,51 @@ jobs:
       - name: Apply App Icon and Camera Permissions
         run: |
           ICON_SRC=""
-          if [ -f app-icon.png ]; then
-            ICON_SRC="app-icon.png"
-          elif [ -f ic_launcher.png ]; then
-            ICON_SRC="ic_launcher.png"
-          elif [ -f www/app-icon.png ]; then
-            ICON_SRC="www/app-icon.png"
-          fi
+          for candidate in "app-icon.png" "ic_launcher.png" "app-icon.png.jpg" "www/app-icon.png"; do
+            if [ -f "$candidate" ]; then
+              ICON_SRC="$candidate"
+              break
+            fi
+          done
 
           if [ -n "$ICON_SRC" ]; then
-            for dir in android/app/src/main/res/mipmap-*; do
-              if [ -d "$dir" ]; then
-                cp "$ICON_SRC" "$dir/ic_launcher.png"
-                cp "$ICON_SRC" "$dir/ic_launcher_round.png"
-                cp "$ICON_SRC" "$dir/ic_launcher_foreground.png"
-              fi
-            done
+            python3 - << 'EOF'
+          import os, glob, shutil
+
+          src = os.environ.get("ICON_SRC", "")
+          converted = "/tmp/normalized_icon.png"
+          shutil.copyfile(src, converted)
+
+          try:
+              from PIL import Image
+              with Image.open(src) as img:
+                  img.convert("RGBA").resize((512, 512)).save(converted, format="PNG")
+          except Exception:
+              pass
+
+          for dir_path in glob.glob("android/app/src/main/res/mipmap-*"):
+              if os.path.isdir(dir_path):
+                  for name in ["ic_launcher.png", "ic_launcher_round.png", "ic_launcher_foreground.png"]:
+                      shutil.copyfile(converted, os.path.join(dir_path, name))
+          EOF
           fi
 
-          MANIFEST="android/app/src/main/AndroidManifest.xml"
-          if [ -f "$MANIFEST" ] && ! grep -q "android.permission.CAMERA" "$MANIFEST"; then
-            sed -i 's/<uses-permission android:name="android.permission.INTERNET" \/>/<uses-permission android:name="android.permission.INTERNET" \/>\n    <uses-permission android:name="android.permission.CAMERA" \/>/' "$MANIFEST"
-          fi
+          python3 - << 'EOF'
+          import os
+
+          manifest_path = "android/app/src/main/AndroidManifest.xml"
+          perm = '    <uses-permission android:name="android.permission.CAMERA" />'
+          if os.path.exists(manifest_path):
+              with open(manifest_path, "r", encoding="utf-8") as f:
+                  content = f.read()
+              if "android.permission.CAMERA" not in content:
+                  if "<application" in content:
+                      content = content.replace("<application", perm + "\n\n    <application", 1)
+                  with open(manifest_path, "w", encoding="utf-8") as f:
+                      f.write(content)
+          EOF
+        env:
+          ICON_SRC: ${{ steps.prepare.outputs.icon }}
 
       - name: Build Debug APK
         run: |
