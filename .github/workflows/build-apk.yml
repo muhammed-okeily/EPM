@@ -29,17 +29,42 @@ jobs:
           rm -rf www
           mkdir -p www
           cp index.html www/
-          cp manifest.json www/
-          cp service-worker.js www/
+          if [ -f manifest.json ]; then cp manifest.json www/; fi
+          if [ -f service-worker.js ]; then cp service-worker.js www/; fi
+          if [ -f app-icon.png ]; then cp app-icon.png www/; fi
 
       - name: Install dependencies
         run: npm install
 
       - name: Add Android platform
-        run: npx cap add android
+        run: |
+          if [ ! -d android ]; then
+            npx cap add android
+          fi
 
       - name: Sync Android
         run: npx cap sync android
+
+      - name: Apply App Icon & Permissions
+        run: |
+          ICON_SRC=""
+          if [ -f app-icon.png ]; then ICON_SRC="app-icon.png"; fi
+          if [ -z "$ICON_SRC" ] && [ -f ic_launcher.png ]; then ICON_SRC="ic_launcher.png"; fi
+
+          if [ -n "$ICON_SRC" ]; then
+            for dir in android/app/src/main/res/mipmap-*; do
+              if [ -d "$dir" ]; then
+                cp "$ICON_SRC" "$dir/ic_launcher.png"
+                cp "$ICON_SRC" "$dir/ic_launcher_round.png"
+                cp "$ICON_SRC" "$dir/ic_launcher_foreground.png"
+              fi
+            done
+          fi
+
+          MANIFEST="android/app/src/main/AndroidManifest.xml"
+          if [ -f "$MANIFEST" ] && ! grep -q "android.permission.CAMERA" "$MANIFEST"; then
+            sed -i 's/<uses-permission android:name="android.permission.INTERNET" \/>/<uses-permission android:name="android.permission.INTERNET" \/>\n    <uses-permission android:name="android.permission.CAMERA" \/>/' "$MANIFEST"
+          fi
 
       - name: Build APK
         run: |
@@ -52,4 +77,5 @@ jobs:
         with:
           name: EPM-Android-APK
           path: android/app/build/outputs/apk/debug/app-debug.apk
+          
           
