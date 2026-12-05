@@ -1,6 +1,6 @@
 {
   "appId": "com.epm.businessmanager",
-  "appName": "EPM Business Hub",
+  "appName": "Business Hub",
   "webDir": "www",
   "server": {
     "androidScheme": "https"
